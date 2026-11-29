@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Contact Us — AlphaNet Solutions" }
 
 export default function ContactPage() {
   return (
-    <main className="px-gutter pt-6 sm:pt-8">
+    <main className="claim px-gutter pt-6 pb-24 sm:pt-8" style={{ ["--form" as string]: "#0A4FD6", ["--form-tint" as string]: "#EEF4FF" }}>
       <div className="sheet lg:px-14">
         <Ruled className="border-t-2 lg:grid-cols-12">
           <Box caption="Contact Us" className="bg-form-tint lg:col-span-7">

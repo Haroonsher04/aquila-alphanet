@@ -1,6 +1,10 @@
 @import "tailwindcss";
 
 /*
+ * Two design systems live here.
+ * 1) AlphaNet (company pages): Inter + Montserrat, logo blues, raised 3D cards — the an-* tokens below.
+ * 2) Claim-form (Aquila EHR/PMS + legal): the system below, opted into with the `claim` wrapper class.
+ *
  * Claim-form design system.
  * The site is set like a CMS-1500: boxes ruled in dropout ink, small ink captions,
  * navy "typed" data. Product pages swap the dropout ink via --form / --form-tint.
@@ -22,6 +26,40 @@
   --color-paid: #1b7a4b;
   --color-form: var(--form);
   --color-form-tint: var(--form-tint);
+
+  /* AlphaNet brand (from the logo): navy, royal blue, cyan on ice-white. */
+  --font-body: var(--font-inter), "Inter", system-ui, sans-serif;
+  --font-display: var(--font-montserrat), "Montserrat", var(--font-inter), system-ui, sans-serif;
+  --color-an-navy: #0b1f4b;
+  --color-an-blue: #0a4fd6;
+  --color-an-blue-deep: #06349a;
+  --color-an-cyan: #12b5ea;
+  --color-an-cyan-ink: #0784b5;
+  --color-an-cyan-soft: #5fd3f7;
+  --color-an-ice: #f3f7ff;
+  --color-an-chip: #eef4ff;
+  --color-an-line: #d8e3f5;
+  --color-an-ledge: #e3ecfa;
+  --color-an-ledge-deep: #c9d8f2;
+  --color-an-slate: #4a5878;
+  --color-an-ink: #2b3a5e;
+  --color-an-night: #13306e;
+  --color-an-mist: #b9c7e6;
+}
+
+/* AlphaNet 3D card: white face standing on a solid ledge. */
+@utility an-card {
+  background: #fff;
+  border: 1px solid var(--color-an-line);
+  border-radius: 20px;
+  box-shadow: 0 8px 0 var(--color-an-ledge);
+}
+@utility an-eyebrow {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-an-blue);
 }
 
 /* Condensed Archivo widths used for display + captions */
@@ -72,13 +110,20 @@
   }
 }
 
+/* Pages printed on the claim form opt back into its paper, ink and Archivo type. */
+@utility claim {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
 @layer base {
   html,
   body {
     margin: 0;
-    background: var(--color-paper);
-    color: var(--color-ink);
-    font-family: var(--font-sans);
+    background: #fff;
+    color: var(--color-an-navy);
+    font-family: var(--font-body);
     -webkit-font-smoothing: antialiased;
   }
   html {
