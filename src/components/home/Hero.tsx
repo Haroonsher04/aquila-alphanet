@@ -1,173 +1,80 @@
-"use client";
-
+import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { Box, Caption, Check, Flag, Ruled, Stamp, btnInk, btnOutline } from "@/components/form";
+import { Wrap, anBtnBlue } from "@/components/an";
 
-/*
- * The page's one orchestrated moment: the headline types into box 19, the claim is
- * transmitted as an 837P, the 999 / 277CA / 835 acknowledgements tick, then PAID.
- */
-const H1A = "We Don't Just Build Software.";
-const H1B = "We Build Digital Market Leaders.";
-const HEADLINE = `${H1A} ${H1B}`;
-const TYPE_MS = 26;
-
-const EDI = [
-  "ST*837*0001*005010X222A1~",
-  "BHT*0019*00*AN0001*20261004*1015*CH~",
-  "NM1*85*2*ALPHANET SOLUTIONS*****XX*1234567893~",
-  "CLM*AN-2014*250***11:B:1*Y*A*Y*Y~",
-  "SV1*HC:99213*250*UN*1***1~",
-  "SE*6*0001~",
-];
-const ACKS = [
-  ["999", "Batch accepted"],
-  ["277CA", "Claim accepted"],
-  ["835", "Payment posted"],
-];
 const STATS = [
-  { v: "11+", l: "Years Exp" },
-  { v: "99.8%", l: "Client Retention" },
-  { v: "50+", l: "Enterprise Apps Delivered" },
-  { v: "5", l: "In-house Products" },
+  { v: "11+", l: "Years Exp", pos: "left-0 top-10", tone: "text-an-navy" },
+  { v: "99.8%", l: "Client Retention", pos: "right-0 top-28", tone: "text-an-blue" },
+  { v: "50+", l: "Enterprise Apps Delivered", pos: "left-2 bottom-2", tone: "text-an-cyan-ink" },
+  { v: "5", l: "In-house Products", pos: "right-5 bottom-5", tone: "text-an-navy" },
 ];
+
+/** The 3D stack: three tilted glass layers with the logo mark floating above them. */
+function Stack() {
+  const layer =
+    "absolute inset-0 box-border rounded-[22px] p-[22px] font-display text-[13px] font-bold [backface-visibility:hidden]";
+  return (
+    <div className="relative mx-auto h-[440px] w-full max-w-[520px] [perspective:1400px] sm:h-[500px]">
+      <div
+        aria-hidden="true"
+        className="absolute top-[60%] left-1/2 -mt-[110px] -ml-[150px] h-[200px] w-[300px] [transform:rotateX(58deg)_rotateZ(-42deg)] [transform-style:preserve-3d] sm:-ml-[160px] sm:h-[220px] sm:w-[320px]"
+      >
+        <div className={`${layer} bg-an-navy text-[#8fa6d6] shadow-[0_60px_70px_rgba(11,31,75,.35)]`}>Cloud &amp; DevOps</div>
+        <div className={`${layer} bg-[rgba(10,79,214,.78)] text-[#dcebff] [transform:translateZ(70px)]`}>Custom Software</div>
+        <div className={`${layer} border border-white bg-[rgba(18,181,234,.55)] text-white [transform:translateZ(140px)]`}>
+          AI &amp; Workflow Automation
+        </div>
+      </div>
+      <Image
+        src="/brand/alphanet-mark.png"
+        alt=""
+        width={240}
+        height={179}
+        priority
+        className="absolute top-0 left-1/2 h-[150px] w-auto -translate-x-1/2 drop-shadow-[0_18px_18px_rgba(11,31,75,.3)] sm:h-[160px]"
+      />
+      {STATS.map((s) => (
+        <div key={s.l} className={`an-card absolute !rounded-[16px] px-4 py-3 shadow-[0_8px_0_var(--color-an-ledge-deep)] ${s.pos}`}>
+          <div className={`font-display text-[24px] font-extrabold sm:text-[26px] ${s.tone}`}>{s.v}</div>
+          <div className="text-[12.5px] text-an-slate sm:text-[13px]">{s.l}</div>
+        </div>
+      ))}
+    </div>
+  );
+}
 
 export function Hero() {
-  const [typed, setTyped] = useState(0);
-  const [edi, setEdi] = useState(0);
-  const [acks, setAcks] = useState(0);
-  const [stamped, setStamped] = useState(false);
-
-  useEffect(() => {
-    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
-      setTyped(HEADLINE.length);
-      setEdi(EDI.length);
-      setAcks(ACKS.length);
-      setStamped(true);
-      return;
-    }
-    const timers: ReturnType<typeof setTimeout>[] = [];
-    const at = (ms: number, fn: () => void) => timers.push(setTimeout(fn, ms));
-    const start = 450;
-    for (let i = 1; i <= HEADLINE.length; i++) at(start + i * TYPE_MS, () => setTyped(i));
-    const t1 = start + HEADLINE.length * TYPE_MS + 250;
-    EDI.forEach((_, i) => at(t1 + i * 170, () => setEdi(i + 1)));
-    const t2 = t1 + EDI.length * 170 + 200;
-    ACKS.forEach((_, i) => at(t2 + i * 380, () => setAcks(i + 1)));
-    at(t2 + ACKS.length * 380 + 150, () => setStamped(true));
-    return () => timers.forEach(clearTimeout);
-  }, []);
-
-  const typing = typed < HEADLINE.length;
-  const lineA = HEADLINE.slice(0, Math.min(typed, H1A.length));
-  const lineB = typed > H1A.length + 1 ? HEADLINE.slice(H1A.length + 1, typed) : "";
-
   return (
-    <section className="px-gutter pt-6 pb-16 sm:pt-8">
-      <div className="sheet lg:px-14">
-        <div className="flex flex-wrap items-end justify-between gap-4 pb-3">
-          <div>
-            <div className="text-[26px] leading-none font-extrabold text-form stretch-display sm:text-[30px]">Welcome to AlphaNet Solutions!</div>
-            <Caption className="mt-1.5">Approved by National Uniform Claim Committee (NUCC) 02/12</Caption>
-          </div>
-          <div className="caption flex flex-wrap gap-x-4 gap-y-1" aria-hidden="true">
-            {["Medicare", "Medicaid", "Tricare", "Group health plan", "Other"].map((l) => (
-              <span key={l} className="inline-flex items-center gap-1.5">
-                <Check on={l === "Group health plan"} />
-                {l}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        <Ruled className="border-t-2 lg:grid-cols-12">
-          <Box n="1a" caption="Insured's ID number" className="lg:col-span-4">
-            <div className="mt-1 font-mono text-[15px]">AN-2014-0001</div>
-          </Box>
-          <Box n="2" caption="Patient's name" className="lg:col-span-4">
-            <div className="mt-1 font-mono text-[15px]">Your practice</div>
-          </Box>
-          <Box n="33" caption="Billing provider info & ph #" className="lg:col-span-4">
-            <div className="mt-1 font-mono text-[13px] leading-snug">AlphaNet Solutions – HASH LLC, Kalispell MT 59901 (914)898-9007</div>
-          </Box>
-
-          <Box n="19" caption="Additional claim information" className="bg-form-tint lg:col-span-8">
-            <h1
-              aria-label={HEADLINE}
-              className="m-0 mt-3 text-[clamp(42px,6.2vw,92px)] leading-[.9] font-black tracking-[-.02em] text-ink uppercase stretch-display"
-            >
-              <span aria-hidden="true" className="block">
-                {lineA}
-                {typing && typed <= H1A.length && <Caret />}
-              </span>
-              <span aria-hidden="true" className="block">
-                {lineB}
-                {typing && typed > H1A.length && <Caret />}
-                {!lineB && <span className="invisible">W</span>}
-              </span>
-            </h1>
-          </Box>
-
-          <Box n="837P" caption="Electronic claim transmission" className="lg:col-span-4">
-            <div aria-hidden="true" className="mt-3 min-h-[132px] font-mono text-[11.5px] leading-[1.75] break-all">
-              {EDI.slice(0, edi).map((l) => (
-                <div key={l} className="animate-[typeIn_.25s_ease-out]">
-                  {l}
-                </div>
-              ))}
-            </div>
-            <div aria-hidden="true" className="mt-4 space-y-1.5 border-t border-dashed border-form pt-3 font-mono text-[12.5px]">
-              {ACKS.map(([code, text], i) => (
-                <div key={code} className="flex items-center gap-3">
-                  <span
-                    className="grid h-4 w-4 place-items-center border border-form text-[11px] text-white transition-colors"
-                    style={{ background: i < acks ? "#1B7A4B" : "transparent" }}
-                  >
-                    {i < acks ? "✓" : ""}
-                  </span>
-                  <span className="w-12 font-semibold">{code}</span>
-                  <span className={i < acks ? "" : "opacity-35"}>{text}</span>
-                </div>
-              ))}
-            </div>
-            {stamped && <Stamp label="PAID" sub="835 ERA" className="mt-6 ml-auto" />}
-          </Box>
-
-          <Box n="21" caption="Nature of the engagement" className="lg:col-span-7 xl:col-span-6">
-            <p className="mt-2 mb-0 text-[22px] leading-tight font-bold stretch-head">Your Partner in Innovative Software Solutions</p>
-            <p className="mt-3 mb-0 max-w-[62ch] text-[15.5px] leading-[1.65] text-graphite">
+    <section className="border-b border-[#e1eaf8] bg-an-ice">
+      <Wrap className="grid items-center gap-12 pt-14 pb-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,6fr)] lg:pt-16 lg:pb-20">
+        <div className="flex flex-col gap-6">
+          <div className="font-display text-[18px] font-bold text-an-blue">Welcome to AlphaNet Solutions!</div>
+          <h1 className="m-0 font-display text-[clamp(38px,5vw,58px)] leading-[1.06] font-extrabold tracking-[-.02em] text-an-navy">
+            We Don&apos;t Just Build Software. <span className="text-an-blue">We Build Digital Market Leaders.</span>
+          </h1>
+          <div className="flex flex-col gap-3">
+            <p className="m-0 font-display text-[21px] font-bold text-an-navy">Your Partner in Innovative Software Solutions</p>
+            <p className="m-0 max-w-[60ch] text-[17px] leading-[1.65] text-an-slate">
               At AlphaNet Solutions, we are dedicated to transforming your ideas into reality through cutting-edge
               technology and expert craftsmanship. With over 11+ years of experience in the software and IT industry, we
               provide a comprehensive suite of services designed to meet the diverse needs of our clients.
             </p>
-          </Box>
-          <Box n="24" caption="Next action" className="flex flex-col lg:col-span-5 xl:col-span-6">
-            <div className="mt-4 flex flex-1 flex-wrap content-end items-end gap-3 [&>*]:whitespace-nowrap">
-              <a href="#estimate" className={btnInk}>
-                Launch Your Project
-              </a>
-              <Link href="/products/aquila-ehr" className={btnOutline}>
-                Explore AquilaEHR <Flag>Flagship</Flag>
-              </Link>
-            </div>
-          </Box>
-
-          {STATS.map((s) => (
-            <Box key={s.l} caption={s.l} className="lg:col-span-3">
-              <div className="mt-1 font-mono text-[clamp(26px,2.6vw,36px)] font-semibold">{s.v}</div>
-            </Box>
-          ))}
-        </Ruled>
-        <div className="caption mt-2 flex justify-between gap-4 text-[10.5px]">
-          <span>NUCC instruction manual available at: www.nucc.org</span>
-          <span>Form CMS-1500 (02-12)</span>
+          </div>
+          <div className="flex flex-wrap gap-4">
+            <a href="#estimate" className={anBtnBlue}>
+              Launch Your Project
+            </a>
+            <Link
+              href="/products/aquila-ehr"
+              className="inline-flex items-center gap-2.5 rounded-[14px] border-[1.5px] border-[#d7333f] bg-white px-6 py-4 text-[16px] font-bold text-[#c42b37] shadow-[0_6px_0_#f1c6ca] transition-transform hover:-translate-y-0.5"
+            >
+              Explore AquilaEHR
+              <span className="rounded-[6px] bg-[#c42b37] px-2 py-0.5 text-[11px] text-white">Flagship</span>
+            </Link>
+          </div>
         </div>
-      </div>
+        <Stack />
+      </Wrap>
     </section>
   );
-}
-
-function Caret() {
-  return <span className="ml-1 inline-block h-[.8em] w-[.08em] translate-y-[.06em] animate-[caret_.9s_steps(1)_infinite] bg-form" />;
 }

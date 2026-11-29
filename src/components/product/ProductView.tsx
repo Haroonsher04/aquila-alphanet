@@ -5,9 +5,15 @@ import Link from "next/link";
 import { useState } from "react";
 import { Box, Caption, Check, Heading, Part, Ruled, btnInk, btnOutline, btnPaper } from "@/components/form";
 import { PRODUCTS, PRODUCT_INK, PRODUCT_LINKS, PRODUCT_LOGO, type ProductKey } from "@/content/products";
+import { AlphaNetProductView } from "./AlphaNetProductView";
 
-/** One template for all five products (design: Product.dc.html), printed in the product's own form ink. */
+/** Aquila EHR/PMS keeps its claim-form page; every other product uses the AlphaNet template. */
 export function ProductView({ productKey }: { productKey: ProductKey }) {
+  return productKey === "aquila" ? <ClaimProductView productKey={productKey} /> : <AlphaNetProductView productKey={productKey} />;
+}
+
+/** Claim-form product template (design: Product.dc.html), printed in the product's own form ink. */
+function ClaimProductView({ productKey }: { productKey: ProductKey }) {
   const p = PRODUCTS[productKey];
   const ink = PRODUCT_INK[productKey];
   const logo = PRODUCT_LOGO[productKey];
@@ -23,7 +29,7 @@ export function ProductView({ productKey }: { productKey: ProductKey }) {
   const others = PRODUCT_LINKS.filter((l) => l.key !== productKey);
 
   return (
-    <div style={{ ["--form" as string]: ink.ink, ["--form-tint" as string]: ink.tint }}>
+    <div className="claim" style={{ ["--form" as string]: ink.ink, ["--form-tint" as string]: ink.tint }}>
       {/* Hero form */}
       <section className="px-gutter pt-6 pb-16 sm:pt-8">
         <div className="sheet lg:px-14">

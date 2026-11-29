@@ -6,20 +6,20 @@ export type LegalSection = { id: string; title: string; body: ReactNode };
 type Props = {
   title: string;
   intro: string;
-  /** Privacy is printed in the default red; Terms in blue, like a second form copy. */
+  /** Privacy is printed in AlphaNet blue; Terms in a deeper blue, like a second form copy. */
   tone: "red" | "blue";
   sections: LegalSection[];
 };
 
 const TONES = {
-  red: { "--form": "#D3343B", "--form-tint": "#FDF3F2" },
+  red: { "--form": "#0A4FD6", "--form-tint": "#EEF4FF" },
   blue: { "--form": "#2F5D9E", "--form-tint": "#F1F5FB" },
 };
 
 /** Hero + intro, sticky contents, numbered clauses (design: Privacy.dc.html / Terms.dc.html). */
 export function LegalPage({ title, intro, tone, sections }: Props) {
   return (
-    <main className="px-gutter pt-6 sm:pt-8" style={TONES[tone] as React.CSSProperties}>
+    <main className="claim px-gutter pt-6 pb-24 sm:pt-8" style={TONES[tone] as React.CSSProperties}>
       <div className="sheet lg:px-14">
         <Ruled className="border-t-2 lg:grid-cols-12">
           <Box caption="Legal" className="bg-form-tint lg:col-span-6">

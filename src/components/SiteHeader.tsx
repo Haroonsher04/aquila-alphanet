@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { PRODUCTS, PRODUCT_INK, PRODUCT_LINKS, PRODUCT_LOGO } from "@/content/products";
+import { AlphaNetWordmark, anBtnNavy } from "./an";
 import { btnInk } from "./form";
 
 type NavKey = "home" | "products" | "about" | "contact" | "none";
@@ -19,18 +20,59 @@ function activeKey(path: string): NavKey {
 
 const NAV_PRODUCTS = PRODUCT_LINKS.map((l) => ({ ...l, name: PRODUCTS[l.key].name, ink: PRODUCT_INK[l.key].ink, logo: PRODUCT_LOGO[l.key] }));
 
-const navItem = (on: boolean) =>
-  `relative px-3 py-2 text-[15px] font-semibold stretch-head text-ink hover:text-form ${
-    on ? "after:absolute after:inset-x-3 after:-bottom-[1px] after:h-[2px] after:bg-form" : ""
-  }`;
+/** Aquila EHR/PMS keeps the claim-form look; every other page wears the AlphaNet theme. */
+const AQUILA_PATH = "/products/aquila-ehr";
 
-const mobileLink = "block border-b border-dashed border-form py-3 text-[18px] font-bold text-ink stretch-head";
+const THEMES = {
+  alphanet: {
+    header: "sticky top-0 z-50 border-b border-an-line bg-white/90 backdrop-blur-[8px]",
+    navItem: (on: boolean) =>
+      `relative rounded-[10px] px-3 py-2 text-[15px] font-medium hover:text-an-blue ${on ? "text-an-blue" : "text-an-navy"}`,
+    cta: `${anBtnNavy} ml-3 !px-5 !py-2.5`,
+    panel: "an-card overflow-hidden !rounded-[18px] shadow-[0_18px_40px_rgba(11,31,75,.14)]",
+    panelHead: "border-b border-an-line px-4 py-2.5 text-[12px] font-bold tracking-[.14em] text-an-blue uppercase",
+    panelItem: "border-an-line hover:bg-an-ice",
+    itemName: "block font-display text-[15px] font-bold text-an-navy",
+    itemTag: "mt-1 block text-[13px] leading-[1.45] text-an-slate",
+    burger: "grid h-11 w-11 place-items-center rounded-[12px] border border-an-line",
+    burgerInk: "#0B1F4B",
+    mobile: "border-t border-an-line bg-white px-5 pt-2 pb-6 sm:px-8",
+    mobileLink: "block border-b border-an-line py-3 text-[18px] font-semibold text-an-navy",
+    mobileCaption: "pt-4 pb-1 text-[12px] font-bold tracking-[.14em] text-an-blue uppercase",
+    mobileCta: `${anBtnNavy} mt-4 w-full`,
+    wrap: "mx-auto flex w-full max-w-[1240px] items-center justify-between gap-5 px-5 py-3 sm:px-8",
+  },
+  claim: {
+    header: "claim sticky top-0 z-50 border-b-2 border-form bg-paper/95 backdrop-blur-[6px]",
+    navItem: (on: boolean) =>
+      `relative px-3 py-2 text-[15px] font-semibold stretch-head text-ink hover:text-form ${
+        on ? "after:absolute after:inset-x-3 after:-bottom-[1px] after:h-[2px] after:bg-form" : ""
+      }`,
+    cta: `${btnInk} ml-3 !px-5 !py-2.5 !text-[15px]`,
+    panel: "border-2 border-form bg-paper shadow-[0_18px_40px_rgba(23,35,63,.14)]",
+    panelHead: "caption border-b border-form px-4 py-2",
+    panelItem: "border-form hover:bg-form-tint",
+    itemName: "block text-[16px] font-bold text-ink stretch-head",
+    itemTag: "mt-1 block text-[13.5px] leading-[1.45] text-muted",
+    burger: "grid h-11 w-11 place-items-center border-2 border-form",
+    burgerInk: "#17233F",
+    mobile: "claim border-t border-form bg-paper px-gutter pt-2 pb-6",
+    mobileLink: "block border-b border-dashed border-form py-3 text-[18px] font-bold text-ink stretch-head",
+    mobileCaption: "caption pt-4 pb-1",
+    mobileCta: `${btnInk} mt-4 w-full`,
+    wrap: "sheet flex items-center justify-between gap-5 px-gutter py-3 lg:px-14",
+  },
+};
 
-export function Wordmark() {
+/** Aquila's own wordmark for its claim-form product page. */
+function AquilaWordmark() {
   return (
     <span className="flex items-center gap-2.5">
-      <Image src="/brand/alphanet-mark.png" alt="" width={48} height={36} priority className="h-9 w-auto" />
-      <span className="text-[19px] leading-none font-extrabold tracking-[-.01em] text-ink stretch-head">AlphaNet Solutions</span>
+      <Image src="/brand/aquila-mark.png" alt="" width={480} height={444} priority className="h-10 w-auto" />
+      <span className="leading-none">
+        <span className="block text-[20px] font-extrabold tracking-[-.01em] text-ink stretch-head">Aquila EHR/PMS</span>
+        <span className="mt-1 block text-[12px] text-form">by AlphaNet Solutions</span>
+      </span>
     </span>
   );
 }
@@ -38,6 +80,10 @@ export function Wordmark() {
 export function SiteHeader() {
   const pathname = usePathname();
   const active = activeKey(pathname);
+  const isAquila = pathname.startsWith(AQUILA_PATH);
+  const t = isAquila ? THEMES.claim : THEMES.alphanet;
+  const navItem = t.navItem;
+  const mobileLink = t.mobileLink;
   const [open, setOpen] = useState(false);
   const [mobile, setMobile] = useState(false);
   const closeT = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -49,11 +95,17 @@ export function SiteHeader() {
   useEffect(() => () => clearTimeout(closeT.current), []);
 
   return (
-    <header className="sticky top-0 z-50 border-b-2 border-form bg-paper/95 backdrop-blur-[6px]">
-      <div className="sheet flex items-center justify-between gap-5 px-gutter py-3 lg:px-14">
-        <Link href="/" aria-label="AlphaNet Solutions home">
-          <Wordmark />
-        </Link>
+    <header className={t.header}>
+      <div className={t.wrap}>
+        {isAquila ? (
+          <Link href={AQUILA_PATH} aria-label="Aquila EHR/PMS">
+            <AquilaWordmark />
+          </Link>
+        ) : (
+          <Link href="/" aria-label="AlphaNet Solutions home">
+            <AlphaNetWordmark />
+          </Link>
+        )}
 
         <nav className="hidden items-center gap-1 min-[940px]:flex" aria-label="Main">
           <Link href="/" className={navItem(active === "home")}>
@@ -83,14 +135,14 @@ export function SiteHeader() {
             </button>
             {open && (
               <div className="absolute top-full left-1/2 z-50 w-[min(640px,92vw)] -translate-x-1/2 pt-3">
-                <div className="border-2 border-form bg-paper shadow-[0_18px_40px_rgba(23,35,63,.14)]">
-                  <div className="caption border-b border-form px-4 py-2">Our products</div>
+                <div className={t.panel}>
+                  <div className={t.panelHead}>Our products</div>
                   <div className="grid sm:grid-cols-2">
                     {NAV_PRODUCTS.map((p, i) => (
                       <Link
                         key={p.key}
                         href={p.href}
-                        className={`flex gap-3 border-form p-4 hover:bg-form-tint ${i % 2 === 0 ? "sm:border-r" : ""} ${i < NAV_PRODUCTS.length - 1 ? "border-b" : ""}`}
+                        className={`flex gap-3 p-4 ${t.panelItem} ${i % 2 === 0 ? "sm:border-r" : ""} ${i < NAV_PRODUCTS.length - 1 ? "border-b" : ""}`}
                       >
                         {p.logo ? (
                           <Image src={p.logo} alt="" width={24} height={22} className="mt-0.5 h-[22px] w-6 flex-none object-contain" />
@@ -98,8 +150,8 @@ export function SiteHeader() {
                           <span className="mt-1 h-3 w-3 flex-none" style={{ background: p.ink }} />
                         )}
                         <span>
-                          <span className="block text-[16px] font-bold text-ink stretch-head">{p.name}</span>
-                          <span className="mt-1 block text-[13.5px] leading-[1.45] text-muted">{p.tag}</span>
+                          <span className={t.itemName}>{p.name}</span>
+                          <span className={t.itemTag}>{p.tag}</span>
                         </span>
                       </Link>
                     ))}
@@ -114,7 +166,7 @@ export function SiteHeader() {
           <Link href="/contact" className={navItem(active === "contact")}>
             Contact Us
           </Link>
-          <Link href="/contact" className={`${btnInk} ml-3 !px-5 !py-2.5 !text-[15px]`}>
+          <Link href="/contact" className={t.cta}>
             Request Demo
           </Link>
         </nav>
@@ -124,23 +176,23 @@ export function SiteHeader() {
           aria-label="Menu"
           aria-expanded={mobile}
           onClick={() => setMobile((m) => !m)}
-          className="grid h-11 w-11 place-items-center border-2 border-form min-[940px]:hidden"
+          className={`${t.burger} min-[940px]:hidden`}
         >
           <svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true">
-            <path d={mobile ? "M3 1l14 12M17 1L3 13" : "M0 1h20M0 7h20M0 13h13"} stroke="#17233F" strokeWidth="2" />
+            <path d={mobile ? "M3 1l14 12M17 1L3 13" : "M0 1h20M0 7h20M0 13h13"} stroke={t.burgerInk} strokeWidth="2" />
           </svg>
         </button>
       </div>
 
       {mobile && (
-        <nav aria-label="Main" className="border-t border-form bg-paper px-gutter pt-2 pb-6 min-[940px]:hidden">
+        <nav aria-label="Main" className={`${t.mobile} min-[940px]:hidden`}>
           <Link href="/" className={mobileLink}>
             Home
           </Link>
-          <div className="border-b border-dashed border-form pb-2">
-            <div className="caption pt-4 pb-1">Our Products</div>
+          <div className={`border-b pb-2 ${isAquila ? "border-dashed border-form" : "border-an-line"}`}>
+            <div className={t.mobileCaption}>Our Products</div>
             {NAV_PRODUCTS.map((p) => (
-              <Link key={p.key} href={p.href} className="flex items-center gap-3 py-2.5 text-[16px] font-semibold text-ink">
+              <Link key={p.key} href={p.href} className={`flex items-center gap-3 py-2.5 text-[16px] font-semibold ${isAquila ? "text-ink" : "text-an-navy"}`}>
                 {p.logo ? (
                   <Image src={p.logo} alt="" width={20} height={18} className="h-[18px] w-5 object-contain" />
                 ) : (
@@ -156,7 +208,7 @@ export function SiteHeader() {
           <Link href="/contact" className={mobileLink}>
             Contact Us
           </Link>
-          <Link href="/contact" className={`${btnInk} mt-4 w-full`}>
+          <Link href="/contact" className={t.mobileCta}>
             Request Demo
           </Link>
         </nav>
