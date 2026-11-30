@@ -2,7 +2,9 @@
 
 import { useState } from "react";
 import { CUBES, Cube, Eyebrow, H2, Section } from "@/components/an";
+import Link from "next/link";
 import { SERVICES } from "@/content/home";
+import { serviceHref } from "@/content/services";
 
 export function Services() {
   const [svc, setSvc] = useState(0);
@@ -69,11 +71,16 @@ export function Services() {
               </li>
             ))}
           </ul>
-          {s.isRcm && (
-            <a href="#rcm" className="text-[15px] font-bold text-an-blue underline-offset-4 hover:underline">
-              See the full RCM lifecycle ↓
-            </a>
-          )}
+          <div className="flex flex-wrap gap-x-6 gap-y-2">
+            <Link href={serviceHref(s.title)} className="text-[15px] font-bold text-an-blue underline-offset-4 hover:underline">
+              Learn more about {s.title} →
+            </Link>
+            {s.isRcm && (
+              <a href="#rcm" className="text-[15px] font-bold text-an-blue underline-offset-4 hover:underline">
+                See the full RCM lifecycle ↓
+              </a>
+            )}
+          </div>
         </div>
       </div>
     </Section>

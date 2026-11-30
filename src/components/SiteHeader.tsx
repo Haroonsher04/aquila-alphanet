@@ -8,10 +8,11 @@ import { PRODUCTS, PRODUCT_INK, PRODUCT_LINKS, PRODUCT_LOGO } from "@/content/pr
 import { AlphaNetWordmark, anBtnNavy } from "./an";
 import { btnInk } from "./form";
 
-type NavKey = "home" | "products" | "about" | "contact" | "none";
+type NavKey = "home" | "services" | "products" | "about" | "contact" | "none";
 
 function activeKey(path: string): NavKey {
   if (path === "/") return "home";
+  if (path.startsWith("/services") || path.startsWith("/medical-billing-services")) return "services";
   if (path.startsWith("/products")) return "products";
   if (path.startsWith("/about")) return "about";
   if (path.startsWith("/contact")) return "contact";
@@ -160,6 +161,9 @@ export function SiteHeader() {
               </div>
             )}
           </div>
+          <Link href="/services" className={navItem(active === "services")}>
+            Services
+          </Link>
           <Link href="/about" className={navItem(active === "about")}>
             About Us
           </Link>
@@ -202,6 +206,12 @@ export function SiteHeader() {
               </Link>
             ))}
           </div>
+          <Link href="/services" className={mobileLink}>
+            Services
+          </Link>
+          <Link href="/medical-billing-services" className={mobileLink}>
+            Medical Billing &amp; RCM
+          </Link>
           <Link href="/about" className={mobileLink}>
             About Us
           </Link>

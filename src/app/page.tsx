@@ -7,6 +7,24 @@ import { Rcm } from "@/components/home/Rcm";
 import { Services, Tracks } from "@/components/home/Services";
 import { WhyUs } from "@/components/home/WhyUs";
 import { MARQUEE } from "@/content/home";
+import { pageMeta } from "@/lib/seo";
+
+export const metadata = pageMeta({
+  title: "AlphaNet Solutions — Software Development & Healthcare Technology Company",
+  absoluteTitle: true,
+  description:
+    "Custom software development, web & mobile apps, healthcare software & EHR/PM solutions, RCM, cloud & DevOps and AI automation. 11+ years, 50+ apps delivered, clients worldwide.",
+  path: "/",
+  keywords: [
+    "software development company",
+    "custom software development",
+    "healthcare software development",
+    "EHR development company",
+    "offshore software development",
+    "software house in Pakistan",
+    "software development company USA",
+  ],
+});
 
 /** Standards we work in, as a row of chips. */
 function Standards() {

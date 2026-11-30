@@ -1,4 +1,5 @@
 import { H2, Section } from "@/components/an";
+import Link from "next/link";
 import { RCM } from "@/content/home";
 
 /** The 16-step RCM lifecycle, set as raised tiles on navy with their EDI transaction codes. */
@@ -21,6 +22,12 @@ export function Rcm() {
             analytics to help practices improve collections, reduce claim delays, and maintain greater visibility into
             their financial performance.
           </p>
+          <Link
+            href="/medical-billing-services"
+            className="self-start rounded-[14px] bg-an-cyan px-6 py-3.5 text-[15px] font-bold text-[#04233a] shadow-[0_6px_0_var(--color-an-cyan-ink)] transition-transform hover:-translate-y-0.5"
+          >
+            Medical billing &amp; RCM services →
+          </Link>
         </div>
 
         <ol className="m-0 grid list-none gap-2.5 p-0 sm:grid-cols-2" aria-label="Our RCM Services Include">

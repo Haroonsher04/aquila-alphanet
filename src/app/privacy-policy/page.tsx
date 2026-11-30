@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { Bullets, LegalPage, type LegalSection } from "@/components/LegalPage";
 import { CONTACT } from "@/content/site";
 
-export const metadata: Metadata = { title: "Privacy Policy — AlphaNet Solutions" };
+export const metadata: Metadata = pageMeta({
+  title: "Privacy Policy",
+  description: "Privacy Policy for alphanetssolutions.com — AlphaNet Solutions – HASH LLC.",
+  path: "/privacy-policy",
+});
 
 const mail = <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>;
 

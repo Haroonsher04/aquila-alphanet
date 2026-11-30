@@ -12,17 +12,19 @@ export const CONTACT = {
 
 export const FOOTER_SERVICES: { label: string; href: string }[][] = [
   [
-    { label: "Healthcare Software & EHR/PM Solutions", href: "/#services" },
-    { label: "EHR/PM Deployment, Customization & Re-branding", href: "/#services" },
-    { label: "Cloud & DevOps Services", href: "/#services" },
-    { label: "API & System Integration", href: "/#services" },
-    { label: "AI & Workflow Automation", href: "/#services" },
+    { label: "Custom Software Development", href: "/services/custom-software-development" },
+    { label: "Web & Mobile Application Development", href: "/services/web-mobile-app-development" },
+    { label: "Healthcare Software & EHR/PM Solutions", href: "/services/healthcare-software-development" },
+    { label: "EHR/PM Deployment, Customization & Re-branding", href: "/services/ehr-white-label-deployment" },
+    { label: "Cloud & DevOps Services", href: "/services/cloud-devops-services" },
+    { label: "API & System Integration", href: "/services/api-system-integration" },
+    { label: "AI & Workflow Automation", href: "/services/ai-workflow-automation" },
   ],
   [
-    { label: "UI/UX Design & Product Modernization", href: "/#services" },
-    { label: "Branding & Logo Design", href: "/#services" },
-    { label: "Software Support & Maintenance", href: "/#services" },
-    { label: "End-to-End Revenue Cycle Management (RCM)", href: "/#rcm" },
+    { label: "UI/UX Design & Product Modernization", href: "/services/ui-ux-design-modernization" },
+    { label: "Branding & Logo Design", href: "/services/branding-logo-design" },
+    { label: "Software Support & Maintenance", href: "/services/software-support-maintenance" },
+    { label: "End-to-End Revenue Cycle Management (RCM)", href: "/medical-billing-services" },
   ],
 ];
 

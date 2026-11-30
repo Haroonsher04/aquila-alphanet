@@ -1,8 +1,14 @@
 import type { Metadata } from "next";
 import { Box, Caption, Check, Heading, Part, Ruled } from "@/components/form";
 import { CONTACT } from "@/content/site";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "About Us — AlphaNet Solutions" };
+export const metadata: Metadata = pageMeta({
+  title: "About Us — 11+ Years of Software & Healthcare IT",
+  description:
+    "AlphaNet Solutions — HASH LLC: a software and healthcare technology company with 11+ years of experience, 50+ apps delivered and 5 in-house products, including Aquila EHR/PMS.",
+  path: "/about",
+});
 
 const EXPERTISE = [
   "Healthcare Software & EHR/PM Solutions",
