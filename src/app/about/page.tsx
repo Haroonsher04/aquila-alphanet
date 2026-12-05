@@ -47,6 +47,7 @@ const TEAM: { i: string; name: string; role: string; bio?: string[]; photo?: str
     i: "BR",
     name: "Bilal Rashid",
     role: "Chief Innovation Officer",
+    photo: "/team/bilal-rashid.jpg",
     bio: [
       "A Software Engineer with 8+ years of experience in React.js, Next.js, Vue.js, .NET Core, and Microsoft Power Platform. Specialized in full-stack development, EHR systems, SaaS applications, and enterprise solutions.",
     ],
@@ -66,6 +67,15 @@ const TEAM: { i: string; name: string; role: string; bio?: string[]; photo?: str
   { i: "MM", name: "Mekaeel Mehmoud", role: "Channel Partner" },
   { i: "MA", name: "Muhammad Asif", role: "Chief Information Officer" },
   { i: "RB", name: "Raeesa Babar", role: "Chief Operating Officer", photo: "/team/raeesa-babar.jpg" },
+  {
+    i: "UB",
+    name: "Umer Bashir",
+    role: "Senior Software Engineer",
+    photo: "/team/umer-bashir.jpg",
+    bio: [
+      "A passionate Software Engineer and .NET Developer with over 4 years of experience in building modern, scalable software solutions. He specializes in .NET Core, C#, Web APIs, SQL Server, and healthcare technology, with strong expertise in backend development and system architecture. Umar brings technical knowledge, problem-solving skills, and a commitment to delivering reliable solutions that create real business value.",
+    ],
+  },
 ];
 
 const link = "underline underline-offset-4 decoration-form hover:text-form";
