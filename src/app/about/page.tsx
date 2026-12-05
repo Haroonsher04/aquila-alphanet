@@ -33,9 +33,12 @@ const WHY = [
 ];
 
 const TEAM = [
-  { i: "AJ", name: "Ahmed Jehanzaib", role: "Chief Technical Officer" },
-  { i: "FA", name: "Faizan Ahmad", role: "Chief Development Officer" },
-  { i: "BR", name: "Bilal Rashid", role: "Chief Operating Officer" },
+  { i: "AJ", name: "Ahmed Jehanzaib", role: "Chief Technology Officer" },
+  { i: "FA", name: "Faizan Ahmad", role: "Chief Artificial Intelligence Officer" },
+  { i: "BR", name: "Bilal Rashid", role: "Chief Innovation Officer" },
+  { i: "UM", name: "Umer Masood", role: "Chief Product Officer" },
+  { i: "AS", name: "Abdullah Sher", role: "Chief Financial Officer" },
+  { i: "MM", name: "Mekaeel Mehmoud", role: "Channel Partner" },
 ];
 
 const link = "underline underline-offset-4 decoration-form hover:text-form";
@@ -125,17 +128,20 @@ export default function AboutPage() {
           <Box caption="Owner & CEO">
             <h3 className="m-0 mt-3 text-[clamp(34px,4vw,56px)] leading-[.95] font-black text-ink uppercase stretch-display">Haroon Sher</h3>
             <p className="mt-5 mb-0 max-w-[66ch] text-[16px] leading-[1.7] text-graphite">
-              Haroon Sher is the Owner and CEO of AlphaNet Solutions, bringing over 11 years of experience in the
-              software and IT industry. With a strong background in software development, additionally, Haroon has honed
-              his expertise in Electronic Health Records (EHR) and Practice Management software, positioning him as a
-              leader in the healthcare technology sector.
+              Haroon Sher is the Owner and CEO of AlphaNets Solutions and the founder behind Aquila EHR/PM. With more
+              than 11 years in software and IT, and over a decade of hands-on work in healthcare technology, he has
+              built, implemented and certified Electronic Health Record (EHR) and Practice Management systems used by
+              healthcare providers across the United States.
             </p>
             <p className="mt-4 mb-0 max-w-[66ch] text-[16px] leading-[1.7] text-graphite">
-              His vision for AlphaNet Solutions is rooted in a commitment to innovation and excellence, driving the
-              company to deliver cutting-edge solutions that empower businesses and enhance user experiences.
-              Haroon&apos;s passion for technology and his dedication to client success have established him as a trusted
-              partner in the industry. Under his leadership, AlphaNet Solutions continues to thrive, providing
-              exceptional services tailored to meet the unique needs of clients across various sectors.
+              Aquila EHR/PM is his visionary dream project: an AI-powered platform shaped by everything he learned in
+              real clinics, billing teams and implementation rooms over those years, and now brought to life to make
+              care documentation, practice management and revenue cycle simpler for every practice.
+            </p>
+            <p className="mt-4 mb-0 max-w-[66ch] text-[16px] leading-[1.7] text-graphite">
+              Under his leadership, AlphaNets Solutions combines deep healthcare expertise with modern engineering to
+              deliver innovative, reliable software for clients worldwide. His commitment to client success and
+              excellence has made him a trusted technology partner for businesses and healthcare organizations alike.
             </p>
           </Box>
         </Ruled>
