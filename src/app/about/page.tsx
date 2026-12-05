@@ -57,6 +57,8 @@ const TEAM: { i: string; name: string; role: string; bio?: string[]; photo?: str
   },
   { i: "AS", name: "Abdullah Sher", role: "Chief Financial Officer" },
   { i: "MM", name: "Mekaeel Mehmoud", role: "Channel Partner" },
+  { i: "MA", name: "Muhammad Asif", role: "Chief Information Officer" },
+  { i: "RB", name: "Raeesa Babar", role: "Chief Operating Officer", photo: "/team/raeesa-babar.jpg" },
 ];
 
 const link = "underline underline-offset-4 decoration-form hover:text-form";
