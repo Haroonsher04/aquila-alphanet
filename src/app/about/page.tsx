@@ -48,6 +48,7 @@ const TEAM: { i: string; name: string; role: string; bio?: string[]; photo?: str
     i: "UM",
     name: "Umer Masood",
     role: "Chief Product Officer",
+    photo: "/team/umer-masood.jpg",
     bio: [
       "Meet our CPO, who owns the product vision with 12+ years of diversified product leadership across EHR/EMR, PMS, Provider Credentialing, AI, ERP, NEMT, and Fintech.",
       "He leads product strategy, design, and execution — building secure, connected, and intelligent platforms that simplify healthcare operations, streamline financial workflows, and deliver better experiences for providers, businesses, and patients.",
@@ -167,8 +168,8 @@ export default function AboutPage() {
             <div key={m.name} className="p-4 sm:p-5">
               <div className="flex items-center gap-4">
                 {m.photo ? (
-                  <span className="relative h-14 w-14 flex-none overflow-hidden border-2 border-form">
-                    <Image src={m.photo} alt={m.name} fill sizes="56px" className="object-cover" />
+                  <span className="relative h-24 w-24 flex-none overflow-hidden border-2 border-form">
+                    <Image src={m.photo} alt={m.name} fill sizes="96px" className="object-cover" />
                   </span>
                 ) : (
                   <span className="grid h-14 w-14 flex-none place-items-center border-2 border-form font-mono text-[18px] font-semibold text-ink">{m.i}</span>
