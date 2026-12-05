@@ -37,7 +37,7 @@ const TEAM: { i: string; name: string; role: string; bio?: string[]; photo?: str
   {
     i: "FA",
     name: "Faizan Ahmad",
-    role: "Chief Artificial Intelligence Officer",
+    role: "Chief AI Officer",
     photo: "/team/faizan-ahmad.jpg",
     bio: [
       "A Senior Software Engineer and AI Engineering specialist with 9+ years of experience delivering scalable, production-grade solutions across the US, Europe, and South Africa. His expertise spans full-stack development, AI-powered applications, LLM integration, RAG, real-time data processing, and distributed system architecture. He specializes in TypeScript, Node.js, PostgreSQL, React, Next.js, Kafka, and Redis. As a technical leader at Aquila EHR/PM, he drives system architecture, engineering innovation, and the development of scalable, multi-tenant healthcare solutions for US medical practices. Passionate about AI innovation and engineering excellence, he focuses on building intelligent, secure, and high-performance software solutions that deliver measurable business value.",
