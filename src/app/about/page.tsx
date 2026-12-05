@@ -32,12 +32,13 @@ const WHY = [
   },
 ];
 
-const TEAM: { i: string; name: string; role: string; bio?: string[] }[] = [
+const TEAM: { i: string; name: string; role: string; bio?: string[]; photo?: string }[] = [
   { i: "AJ", name: "Ahmed Jehanzaib", role: "Chief Technology Officer" },
   {
     i: "FA",
     name: "Faizan Ahmad",
     role: "Chief Artificial Intelligence Officer",
+    photo: "/team/faizan-ahmad.jpg",
     bio: [
       "A Senior Software Engineer and AI Engineering specialist with 9+ years of experience delivering scalable, production-grade solutions across the US, Europe, and South Africa. His expertise spans full-stack development, AI-powered applications, LLM integration, RAG, real-time data processing, and distributed system architecture. He specializes in TypeScript, Node.js, PostgreSQL, React, Next.js, Kafka, and Redis. As a technical leader at Aquila EHR/PM, he drives system architecture, engineering innovation, and the development of scalable, multi-tenant healthcare solutions for US medical practices. Passionate about AI innovation and engineering excellence, he focuses on building intelligent, secure, and high-performance software solutions that deliver measurable business value.",
     ],
@@ -165,7 +166,13 @@ export default function AboutPage() {
           {TEAM.map((m) => (
             <div key={m.name} className="p-4 sm:p-5">
               <div className="flex items-center gap-4">
-                <span className="grid h-14 w-14 flex-none place-items-center border-2 border-form font-mono text-[18px] font-semibold text-ink">{m.i}</span>
+                {m.photo ? (
+                  <span className="relative h-14 w-14 flex-none overflow-hidden border-2 border-form">
+                    <Image src={m.photo} alt={m.name} fill sizes="56px" className="object-cover" />
+                  </span>
+                ) : (
+                  <span className="grid h-14 w-14 flex-none place-items-center border-2 border-form font-mono text-[18px] font-semibold text-ink">{m.i}</span>
+                )}
                 <div>
                   <div className="text-[20px] leading-tight font-extrabold text-ink stretch-head">{m.name}</div>
                   <div className="mt-1 font-mono text-[13px] text-muted">{m.role}</div>
