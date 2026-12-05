@@ -32,11 +32,28 @@ const WHY = [
   },
 ];
 
-const TEAM = [
+const TEAM: { i: string; name: string; role: string; bio?: string[]; photo?: string }[] = [
   { i: "AJ", name: "Ahmed Jehanzaib", role: "Chief Technology Officer" },
-  { i: "FA", name: "Faizan Ahmad", role: "Chief Artificial Intelligence Officer" },
+  {
+    i: "FA",
+    name: "Faizan Ahmad",
+    role: "Chief Artificial Intelligence Officer",
+    photo: "/team/faizan-ahmad.jpg",
+    bio: [
+      "A Senior Software Engineer and AI Engineering specialist with 9+ years of experience delivering scalable, production-grade solutions across the US, Europe, and South Africa. His expertise spans full-stack development, AI-powered applications, LLM integration, RAG, real-time data processing, and distributed system architecture. He specializes in TypeScript, Node.js, PostgreSQL, React, Next.js, Kafka, and Redis. As a technical leader at Aquila EHR/PM, he drives system architecture, engineering innovation, and the development of scalable, multi-tenant healthcare solutions for US medical practices. Passionate about AI innovation and engineering excellence, he focuses on building intelligent, secure, and high-performance software solutions that deliver measurable business value.",
+    ],
+  },
   { i: "BR", name: "Bilal Rashid", role: "Chief Innovation Officer" },
-  { i: "UM", name: "Umer Masood", role: "Chief Product Officer" },
+  {
+    i: "UM",
+    name: "Umer Masood",
+    role: "Chief Product Officer",
+    bio: [
+      "Meet our CPO, who owns the product vision with 12+ years of diversified product leadership across EHR/EMR, PMS, Provider Credentialing, AI, ERP, NEMT, and Fintech.",
+      "He leads product strategy, design, and execution — building secure, connected, and intelligent platforms that simplify healthcare operations, streamline financial workflows, and deliver better experiences for providers, businesses, and patients.",
+      "From clinical systems and AI-powered automation to payments and financial infrastructure, his focus is simple: build products that are scalable, compliant, and built to perform.",
+    ],
+  },
   { i: "AS", name: "Abdullah Sher", role: "Chief Financial Officer" },
   { i: "MM", name: "Mekaeel Mehmoud", role: "Channel Partner" },
 ];
@@ -147,12 +164,25 @@ export default function AboutPage() {
         </Ruled>
         <Ruled className="!border-t-0 md:grid-cols-3">
           {TEAM.map((m) => (
-            <div key={m.name} className="flex items-center gap-4 p-4 sm:p-5">
-              <span className="grid h-14 w-14 flex-none place-items-center border-2 border-form font-mono text-[18px] font-semibold text-ink">{m.i}</span>
-              <div>
-                <div className="text-[20px] leading-tight font-extrabold text-ink stretch-head">{m.name}</div>
-                <div className="mt-1 font-mono text-[13px] text-muted">{m.role}</div>
+            <div key={m.name} className="p-4 sm:p-5">
+              <div className="flex items-center gap-4">
+                {m.photo ? (
+                  <span className="relative h-14 w-14 flex-none overflow-hidden border-2 border-form">
+                    <Image src={m.photo} alt={m.name} fill sizes="56px" className="object-cover" />
+                  </span>
+                ) : (
+                  <span className="grid h-14 w-14 flex-none place-items-center border-2 border-form font-mono text-[18px] font-semibold text-ink">{m.i}</span>
+                )}
+                <div>
+                  <div className="text-[20px] leading-tight font-extrabold text-ink stretch-head">{m.name}</div>
+                  <div className="mt-1 font-mono text-[13px] text-muted">{m.role}</div>
+                </div>
               </div>
+              {m.bio?.map((para) => (
+                <p key={para.slice(0, 24)} className="mt-3 mb-0 text-[14px] leading-[1.65] text-graphite">
+                  {para}
+                </p>
+              ))}
             </div>
           ))}
         </Ruled>
@@ -160,7 +190,7 @@ export default function AboutPage() {
 
       <Part label="Company Info">
         <Heading>AlphaNet Solutions – HASH LLC</Heading>
-        <Ruled className="mt-6 lg:grid-cols-3">
+        <Ruled className="mt-6 lg:grid-cols-2">
           <Box caption="USA Address">
             <p className="mt-3 mb-0 text-[19px] leading-[1.35] font-bold text-ink stretch-head">{CONTACT.address}</p>
             <div className="mt-4 space-y-1 font-mono text-[14px] text-ink">
@@ -171,21 +201,6 @@ export default function AboutPage() {
                 </a>
               </div>
               <div>Fax # +19148989216</div>
-            </div>
-          </Box>
-          <Box caption="Main Address">
-            <p className="mt-3 mb-0 text-[19px] leading-[1.35] font-bold text-ink stretch-head">
-              CB-42/5 Elahi Street Lane No.8 New Afshan Colony Range Road Rawalpindi, Pakistan, 46000
-            </p>
-            <div className="mt-4 font-mono text-[14px] text-ink">
-              Contact #{" "}
-              <a className={link} href="tel:+923392226520">
-                +923392226520
-              </a>{" "}
-              ·{" "}
-              <a className={link} href="tel:+923159873987">
-                +923159873987
-              </a>
             </div>
           </Box>
           <Box caption="Online">
