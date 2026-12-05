@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Box, Caption, Check, Heading, Part, Ruled } from "@/components/form";
 import { CONTACT } from "@/content/site";
 
@@ -110,10 +111,15 @@ export default function AboutPage() {
         <Ruled className="mt-6 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
           <div className="p-4 sm:p-5">
             <Caption>Photograph</Caption>
-            {/* Portrait placeholder — replace with the CEO photo. */}
-            <div className="relative mt-3 grid aspect-[4/5] w-full max-w-[340px] place-items-center border-2 border-dashed border-form bg-form-tint">
-              <span className="font-mono text-[72px] font-semibold text-ink">HS</span>
-              <span className="absolute bottom-3 left-3 font-mono text-[11px] text-muted">portrait placeholder</span>
+            <div className="relative mt-3 aspect-square w-full max-w-[340px] overflow-hidden border-2 border-form bg-form-tint">
+              <Image
+                src="/team/haroon-sher.jpg"
+                alt="Haroon Sher, Owner & CEO of AlphaNet Solutions"
+                fill
+                sizes="(min-width: 1024px) 340px, 90vw"
+                className="object-cover"
+                priority
+              />
             </div>
           </div>
           <Box caption="Owner & CEO">
