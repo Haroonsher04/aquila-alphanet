@@ -66,7 +66,19 @@ const TEAM: { i: string; name: string; role: string; bio?: string[]; photo?: str
   { i: "AS", name: "Abdullah Sher", role: "Chief Financial Officer" },
   { i: "MM", name: "Mekaeel Mehmoud", role: "Channel Partner" },
   { i: "MA", name: "Muhammad Asif", role: "Chief Information Officer" },
-  { i: "RB", name: "Raeesa Babar", role: "Chief Operating Officer", photo: "/team/raeesa-babar.jpg" },
+  {
+    i: "RB",
+    name: "Raeesa Babar",
+    role: "Chief Operating Officer",
+    photo: "/team/raeesa-babar.jpg",
+    bio: [
+      "Raeesa Babar is an accomplished healthcare operations and Revenue Cycle Management (RCM) professional with a career spanning over two decades in the healthcare industry. She brings extensive expertise in medical billing, operational management, revenue optimization, medical coding oversight, provider credentialing, and client relationship management.",
+      "Throughout her professional journey, she has held key leadership and operational roles at renowned healthcare organizations, including DocsMedicalBilling, Physicians Revenue Group, BellMedEX, iMark Consulting, and Medical Transcription and Billing Corporation (MTBC).",
+      "Her expertise encompasses end-to-end revenue cycle management, insurance verification, payment posting, accounts receivable management, denial and rejection management, financial analysis, regulatory compliance, and operational excellence. She also possesses specialized experience in Personal Injury Protection (PIP), Workers’ Compensation (WC), litigation, and arbitration-related billing matters.",
+      "With hands-on experience across leading healthcare technology platforms, including Epic, AdvancedMD, eClinicalWorks, Athenahealth, Kareo, and Practice Fusion, she combines operational expertise with a strong understanding of healthcare technology.",
+      "Holding a Master’s degree in English Literature from the University of the Punjab, Raeesa brings exceptional communication, strategic leadership, and organizational management skills. Her professional approach is focused on empowering healthcare providers, improving financial performance, building high-performing teams, and delivering sustainable operational excellence.",
+    ],
+  },
   {
     i: "UB",
     name: "Umer Bashir",
