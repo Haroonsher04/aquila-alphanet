@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { PRODUCTS, PRODUCT_INK, PRODUCT_LINKS, PRODUCT_LOGO } from "@/content/products";
+import { serviceSlug } from "@/content/home";
 import { TECHNOLOGIES } from "@/content/technologies";
 import { AlphaNetWordmark, anBtnNavy } from "./an";
 import { btnInk } from "./form";
@@ -23,16 +24,18 @@ function activeKey(path: string): NavKey {
 const NAV_PRODUCTS = PRODUCT_LINKS.map((l) => ({ ...l, name: PRODUCTS[l.key].name, ink: PRODUCT_INK[l.key].ink, logo: PRODUCT_LOGO[l.key] }));
 
 const NAV_SERVICES = [
-  { name: "Healthcare Software & EHR/PM Solutions", icon: "health", href: "/#services" },
-  { name: "End-to-End Revenue Cycle Management (RCM)", icon: "rcm", href: "/#rcm" },
-  { name: "EHR/PM Deployment, Customization & Re-branding", icon: "deploy", href: "/#services" },
-  { name: "Cloud & DevOps Services", icon: "cloud", href: "/#services" },
-  { name: "API & System Integration", icon: "api", href: "/#services" },
-  { name: "AI & Workflow Automation", icon: "ai", href: "/#services" },
-  { name: "UI/UX Design & Product Modernization", icon: "uiux", href: "/#services" },
-  { name: "Branding & Logo Design", icon: "branding", href: "/#services" },
-  { name: "Software Support & Maintenance", icon: "support", href: "/#services" },
+  { name: "Healthcare Software & EHR/PM Solutions", icon: "health" },
+  { name: "End-to-End Revenue Cycle Management (RCM)", icon: "rcm" },
+  { name: "EHR/PM Deployment, Customization & Re-branding", icon: "deploy" },
+  { name: "Cloud & DevOps Services", icon: "cloud" },
+  { name: "API & System Integration", icon: "api" },
+  { name: "AI & Workflow Automation", icon: "ai" },
+  { name: "UI/UX Design & Product Modernization", icon: "uiux" },
+  { name: "Branding & Logo Design", icon: "branding" },
+  { name: "Software Support & Maintenance", icon: "support" },
 ];
+
+const NAV_SERVICES_LINKS = NAV_SERVICES.map((x) => ({ ...x, href: `/#services-${serviceSlug(x.name)}` }));
 
 const NAV_TECH = TECHNOLOGIES.map((x) => ({ name: x.name, icon: x.icon, tag: x.items.join(", "), href: `/#technologies-${x.slug}` }));
 
@@ -203,15 +206,16 @@ export function SiteHeader() {
                 <div className={t.panel}>
                   <div className={t.panelHead}>Services</div>
                   <div className="grid sm:grid-cols-2">
-                    {NAV_SERVICES.map((sv, i) => (
-                      <Link
+                    {NAV_SERVICES_LINKS.map((sv, i) => (
+                      <a
                         key={sv.name}
                         href={sv.href}
+                        onClick={() => setOpen(null)}
                         className={`flex items-center gap-3 px-4 py-3 ${t.panelItem} ${i % 2 === 0 ? "sm:border-r" : ""} ${i < NAV_SERVICES.length - 1 ? "border-b" : ""}`}
                       >
                         <NavIcon name={sv.icon} className={iconInk} />
                         <span className={t.itemName}>{sv.name}</span>
-                      </Link>
+                      </a>
                     ))}
                   </div>
                 </div>
@@ -297,11 +301,11 @@ export function SiteHeader() {
           </div>
           <div className={`border-b pb-2 ${isAquila ? "border-dashed border-form" : "border-an-line"}`}>
             <div className={t.mobileCaption}>Services</div>
-            {NAV_SERVICES.map((sv) => (
-              <Link key={sv.name} href={sv.href} className={`flex items-center gap-3 py-2.5 text-[16px] font-semibold ${isAquila ? "text-ink" : "text-an-navy"}`}>
+            {NAV_SERVICES_LINKS.map((sv) => (
+              <a key={sv.name} href={sv.href} onClick={() => setMobile(false)} className={`flex items-center gap-3 py-2.5 text-[16px] font-semibold ${isAquila ? "text-ink" : "text-an-navy"}`}>
                 <NavIcon name={sv.icon} className={iconInk} />
                 {sv.name}
-              </Link>
+              </a>
             ))}
           </div>
           <div className={`border-b pb-2 ${isAquila ? "border-dashed border-form" : "border-an-line"}`}>
