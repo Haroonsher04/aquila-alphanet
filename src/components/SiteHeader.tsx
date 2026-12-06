@@ -20,6 +20,27 @@ function activeKey(path: string): NavKey {
 
 const NAV_PRODUCTS = PRODUCT_LINKS.map((l) => ({ ...l, name: PRODUCTS[l.key].name, ink: PRODUCT_INK[l.key].ink, logo: PRODUCT_LOGO[l.key] }));
 
+const NAV_SERVICES = [
+  { name: "Healthcare Software & EHR/PM Solutions", href: "/#services" },
+  { name: "End-to-End Revenue Cycle Management (RCM)", href: "/#rcm" },
+  { name: "EHR/PM Deployment, Customization & Re-branding", href: "/#services" },
+  { name: "Cloud & DevOps Services", href: "/#services" },
+  { name: "API & System Integration", href: "/#services" },
+  { name: "AI & Workflow Automation", href: "/#services" },
+  { name: "UI/UX Design & Product Modernization", href: "/#services" },
+  { name: "Branding & Logo Design", href: "/#services" },
+  { name: "Software Support & Maintenance", href: "/#services" },
+];
+
+const NAV_TECH = [
+  { name: "Frontend Development", tag: "React.js, Next.js, React Native, TypeScript, JavaScript, Tailwind CSS" },
+  { name: "Backend Development", tag: "Node.js, ASP.NET, Java, Spring Boot, Express.js, Python" },
+  { name: "Database Technologies", tag: "PostgreSQL, DynamoDB, MongoDB, MySQL, Redis" },
+  { name: "Cloud & Infrastructure", tag: "AWS, Azure, Digital Ocean and Docker" },
+];
+
+type Menu = "products" | "services" | "tech" | null;
+
 /** Aquila EHR/PMS keeps the claim-form look; every other page wears the AlphaNet theme. */
 const AQUILA_PATH = "/products/aquila-ehr";
 
@@ -64,6 +85,14 @@ const THEMES = {
   },
 };
 
+function Caret({ on }: { on: boolean }) {
+  return (
+    <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" className={`transition-transform ${on ? "rotate-180" : ""}`}>
+      <path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.6" />
+    </svg>
+  );
+}
+
 /** Aquila's own wordmark for its claim-form product page. */
 function AquilaWordmark() {
   return (
@@ -84,15 +113,26 @@ export function SiteHeader() {
   const t = isAquila ? THEMES.claim : THEMES.alphanet;
   const navItem = t.navItem;
   const mobileLink = t.mobileLink;
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState<Menu>(null);
   const [mobile, setMobile] = useState(false);
   const closeT = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   useEffect(() => {
-    setOpen(false);
+    setOpen(null);
     setMobile(false);
   }, [pathname]);
   useEffect(() => () => clearTimeout(closeT.current), []);
+
+  const hover = (key: Exclude<Menu, null>) => ({
+    className: "relative",
+    onMouseEnter: () => {
+      clearTimeout(closeT.current);
+      setOpen(key);
+    },
+    onMouseLeave: () => {
+      closeT.current = setTimeout(() => setOpen(null), 140);
+    },
+  });
 
   return (
     <header className={t.header}>
@@ -107,36 +147,25 @@ export function SiteHeader() {
           </Link>
         )}
 
-        <nav className="hidden items-center gap-1 min-[940px]:flex" aria-label="Main">
+        <nav className="hidden items-center gap-1 min-[1080px]:flex" aria-label="Main">
           <Link href="/" className={navItem(active === "home")}>
             Home
           </Link>
-          <div
-            className="relative"
-            onMouseEnter={() => {
-              clearTimeout(closeT.current);
-              setOpen(true);
-            }}
-            onMouseLeave={() => {
-              closeT.current = setTimeout(() => setOpen(false), 140);
-            }}
-          >
+          <div {...hover("products")}>
             <button
               type="button"
-              aria-expanded={open}
+              aria-expanded={open === "products"}
               aria-haspopup="true"
-              onClick={() => setOpen((o) => !o)}
+              onClick={() => setOpen((o) => (o === "products" ? null : "products"))}
               className={`flex items-center gap-1.5 ${navItem(active === "products")}`}
             >
-              Our Products
-              <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" className={`transition-transform ${open ? "rotate-180" : ""}`}>
-                <path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.6" />
-              </svg>
+              Products
+              <Caret on={open === "products"} />
             </button>
-            {open && (
+            {open === "products" && (
               <div className="absolute top-full left-1/2 z-50 w-[min(640px,92vw)] -translate-x-1/2 pt-3">
                 <div className={t.panel}>
-                  <div className={t.panelHead}>Our products</div>
+                  <div className={t.panelHead}>Products</div>
                   <div className="grid sm:grid-cols-2">
                     {NAV_PRODUCTS.map((p, i) => (
                       <Link
@@ -160,6 +189,66 @@ export function SiteHeader() {
               </div>
             )}
           </div>
+          <div {...hover("services")}>
+            <button
+              type="button"
+              aria-expanded={open === "services"}
+              aria-haspopup="true"
+              onClick={() => setOpen((o) => (o === "services" ? null : "services"))}
+              className={`flex items-center gap-1.5 ${navItem(false)}`}
+            >
+              Services
+              <Caret on={open === "services"} />
+            </button>
+            {open === "services" && (
+              <div className="absolute top-full left-1/2 z-50 w-[min(640px,92vw)] -translate-x-1/2 pt-3">
+                <div className={t.panel}>
+                  <div className={t.panelHead}>Services</div>
+                  <div className="grid sm:grid-cols-2">
+                    {NAV_SERVICES.map((sv, i) => (
+                      <Link
+                        key={sv.name}
+                        href={sv.href}
+                        className={`block px-4 py-3 ${t.panelItem} ${i % 2 === 0 ? "sm:border-r" : ""} ${i < NAV_SERVICES.length - 1 ? "border-b" : ""}`}
+                      >
+                        <span className={t.itemName}>{sv.name}</span>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+          <div {...hover("tech")}>
+            <button
+              type="button"
+              aria-expanded={open === "tech"}
+              aria-haspopup="true"
+              onClick={() => setOpen((o) => (o === "tech" ? null : "tech"))}
+              className={`flex items-center gap-1.5 ${navItem(false)}`}
+            >
+              Technologies
+              <Caret on={open === "tech"} />
+            </button>
+            {open === "tech" && (
+              <div className="absolute top-full left-1/2 z-50 w-[min(560px,92vw)] -translate-x-1/2 pt-3">
+                <div className={t.panel}>
+                  <div className={t.panelHead}>Technologies</div>
+                  <div className="grid sm:grid-cols-2">
+                    {NAV_TECH.map((tc, i) => (
+                      <div
+                        key={tc.name}
+                        className={`p-4 ${t.panelItem} ${i % 2 === 0 ? "sm:border-r" : ""} ${i < NAV_TECH.length - 1 ? "border-b" : ""}`}
+                      >
+                        <span className={t.itemName}>{tc.name}</span>
+                        <span className={t.itemTag}>{tc.tag}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
           <Link href="/about" className={navItem(active === "about")}>
             About Us
           </Link>
@@ -176,7 +265,7 @@ export function SiteHeader() {
           aria-label="Menu"
           aria-expanded={mobile}
           onClick={() => setMobile((m) => !m)}
-          className={`${t.burger} min-[940px]:hidden`}
+          className={`${t.burger} min-[1080px]:hidden`}
         >
           <svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true">
             <path d={mobile ? "M3 1l14 12M17 1L3 13" : "M0 1h20M0 7h20M0 13h13"} stroke={t.burgerInk} strokeWidth="2" />
@@ -185,12 +274,12 @@ export function SiteHeader() {
       </div>
 
       {mobile && (
-        <nav aria-label="Main" className={`${t.mobile} min-[940px]:hidden`}>
+        <nav aria-label="Main" className={`${t.mobile} min-[1080px]:hidden`}>
           <Link href="/" className={mobileLink}>
             Home
           </Link>
           <div className={`border-b pb-2 ${isAquila ? "border-dashed border-form" : "border-an-line"}`}>
-            <div className={t.mobileCaption}>Our Products</div>
+            <div className={t.mobileCaption}>Products</div>
             {NAV_PRODUCTS.map((p) => (
               <Link key={p.key} href={p.href} className={`flex items-center gap-3 py-2.5 text-[16px] font-semibold ${isAquila ? "text-ink" : "text-an-navy"}`}>
                 {p.logo ? (
@@ -200,6 +289,23 @@ export function SiteHeader() {
                 )}
                 {p.name}
               </Link>
+            ))}
+          </div>
+          <div className={`border-b pb-2 ${isAquila ? "border-dashed border-form" : "border-an-line"}`}>
+            <div className={t.mobileCaption}>Services</div>
+            {NAV_SERVICES.map((sv) => (
+              <Link key={sv.name} href={sv.href} className={`block py-2.5 text-[16px] font-semibold ${isAquila ? "text-ink" : "text-an-navy"}`}>
+                {sv.name}
+              </Link>
+            ))}
+          </div>
+          <div className={`border-b pb-2 ${isAquila ? "border-dashed border-form" : "border-an-line"}`}>
+            <div className={t.mobileCaption}>Technologies</div>
+            {NAV_TECH.map((tc) => (
+              <div key={tc.name} className="py-2.5">
+                <div className={`text-[16px] font-semibold ${isAquila ? "text-ink" : "text-an-navy"}`}>{tc.name}</div>
+                <div className={`mt-0.5 text-[13px] ${isAquila ? "text-muted" : "text-an-slate"}`}>{tc.tag}</div>
+              </div>
             ))}
           </div>
           <Link href="/about" className={mobileLink}>
