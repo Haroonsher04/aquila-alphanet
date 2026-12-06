@@ -15,7 +15,6 @@ export function Technologies() {
       const i = TECHNOLOGIES.findIndex((x) => x.slug === slug);
       if (i >= 0) {
         setTab(i);
-        document.getElementById("technologies")?.scrollIntoView({ behavior: "smooth" });
       }
     };
     sync();
@@ -25,6 +24,9 @@ export function Technologies() {
 
   return (
     <Section id="technologies">
+      {TECHNOLOGIES.map((x) => (
+        <span key={x.slug} id={`technologies-${x.slug}`} className="block scroll-mt-24" aria-hidden="true" />
+      ))}
       <div className="flex flex-col gap-3">
         <Eyebrow>Our Technologies</Eyebrow>
         <H2>The stack we build with.</H2>

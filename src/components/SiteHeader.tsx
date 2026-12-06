@@ -8,6 +8,7 @@ import { PRODUCTS, PRODUCT_INK, PRODUCT_LINKS, PRODUCT_LOGO } from "@/content/pr
 import { TECHNOLOGIES } from "@/content/technologies";
 import { AlphaNetWordmark, anBtnNavy } from "./an";
 import { btnInk } from "./form";
+import { NavIcon } from "./NavIcon";
 
 type NavKey = "home" | "products" | "about" | "contact" | "none";
 
@@ -22,18 +23,18 @@ function activeKey(path: string): NavKey {
 const NAV_PRODUCTS = PRODUCT_LINKS.map((l) => ({ ...l, name: PRODUCTS[l.key].name, ink: PRODUCT_INK[l.key].ink, logo: PRODUCT_LOGO[l.key] }));
 
 const NAV_SERVICES = [
-  { name: "Healthcare Software & EHR/PM Solutions", href: "/#services" },
-  { name: "End-to-End Revenue Cycle Management (RCM)", href: "/#rcm" },
-  { name: "EHR/PM Deployment, Customization & Re-branding", href: "/#services" },
-  { name: "Cloud & DevOps Services", href: "/#services" },
-  { name: "API & System Integration", href: "/#services" },
-  { name: "AI & Workflow Automation", href: "/#services" },
-  { name: "UI/UX Design & Product Modernization", href: "/#services" },
-  { name: "Branding & Logo Design", href: "/#services" },
-  { name: "Software Support & Maintenance", href: "/#services" },
+  { name: "Healthcare Software & EHR/PM Solutions", icon: "health", href: "/#services" },
+  { name: "End-to-End Revenue Cycle Management (RCM)", icon: "rcm", href: "/#rcm" },
+  { name: "EHR/PM Deployment, Customization & Re-branding", icon: "deploy", href: "/#services" },
+  { name: "Cloud & DevOps Services", icon: "cloud", href: "/#services" },
+  { name: "API & System Integration", icon: "api", href: "/#services" },
+  { name: "AI & Workflow Automation", icon: "ai", href: "/#services" },
+  { name: "UI/UX Design & Product Modernization", icon: "uiux", href: "/#services" },
+  { name: "Branding & Logo Design", icon: "branding", href: "/#services" },
+  { name: "Software Support & Maintenance", icon: "support", href: "/#services" },
 ];
 
-const NAV_TECH = TECHNOLOGIES.map((x) => ({ name: x.name, tag: x.items.join(", "), href: `/#technologies-${x.slug}` }));
+const NAV_TECH = TECHNOLOGIES.map((x) => ({ name: x.name, icon: x.icon, tag: x.items.join(", "), href: `/#technologies-${x.slug}` }));
 
 type Menu = "products" | "services" | "tech" | null;
 
@@ -109,6 +110,7 @@ export function SiteHeader() {
   const t = isAquila ? THEMES.claim : THEMES.alphanet;
   const navItem = t.navItem;
   const mobileLink = t.mobileLink;
+  const iconInk = isAquila ? "text-form" : "text-an-blue";
   const [open, setOpen] = useState<Menu>(null);
   const [mobile, setMobile] = useState(false);
   const closeT = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -205,8 +207,9 @@ export function SiteHeader() {
                       <Link
                         key={sv.name}
                         href={sv.href}
-                        className={`block px-4 py-3 ${t.panelItem} ${i % 2 === 0 ? "sm:border-r" : ""} ${i < NAV_SERVICES.length - 1 ? "border-b" : ""}`}
+                        className={`flex items-center gap-3 px-4 py-3 ${t.panelItem} ${i % 2 === 0 ? "sm:border-r" : ""} ${i < NAV_SERVICES.length - 1 ? "border-b" : ""}`}
                       >
+                        <NavIcon name={sv.icon} className={iconInk} />
                         <span className={t.itemName}>{sv.name}</span>
                       </Link>
                     ))}
@@ -232,14 +235,18 @@ export function SiteHeader() {
                   <div className={t.panelHead}>Technologies</div>
                   <div className="grid sm:grid-cols-2">
                     {NAV_TECH.map((tc, i) => (
-                      <Link
+                      <a
                         key={tc.name}
                         href={tc.href}
-                        className={`block p-4 ${t.panelItem} ${i % 2 === 0 ? "sm:border-r" : ""} ${i < NAV_TECH.length - 1 ? "border-b" : ""}`}
+                        onClick={() => setOpen(null)}
+                        className={`flex gap-3 p-4 ${t.panelItem} ${i % 2 === 0 ? "sm:border-r" : ""} ${i < NAV_TECH.length - 1 ? "border-b" : ""}`}
                       >
-                        <span className={t.itemName}>{tc.name}</span>
-                        <span className={t.itemTag}>{tc.tag}</span>
-                      </Link>
+                        <NavIcon name={tc.icon} className={`mt-0.5 ${iconInk}`} />
+                        <span>
+                          <span className={t.itemName}>{tc.name}</span>
+                          <span className={t.itemTag}>{tc.tag}</span>
+                        </span>
+                      </a>
                     ))}
                   </div>
                 </div>
@@ -291,7 +298,8 @@ export function SiteHeader() {
           <div className={`border-b pb-2 ${isAquila ? "border-dashed border-form" : "border-an-line"}`}>
             <div className={t.mobileCaption}>Services</div>
             {NAV_SERVICES.map((sv) => (
-              <Link key={sv.name} href={sv.href} className={`block py-2.5 text-[16px] font-semibold ${isAquila ? "text-ink" : "text-an-navy"}`}>
+              <Link key={sv.name} href={sv.href} className={`flex items-center gap-3 py-2.5 text-[16px] font-semibold ${isAquila ? "text-ink" : "text-an-navy"}`}>
+                <NavIcon name={sv.icon} className={iconInk} />
                 {sv.name}
               </Link>
             ))}
@@ -299,10 +307,13 @@ export function SiteHeader() {
           <div className={`border-b pb-2 ${isAquila ? "border-dashed border-form" : "border-an-line"}`}>
             <div className={t.mobileCaption}>Technologies</div>
             {NAV_TECH.map((tc) => (
-              <Link key={tc.name} href={tc.href} className="block py-2.5">
-                <div className={`text-[16px] font-semibold ${isAquila ? "text-ink" : "text-an-navy"}`}>{tc.name}</div>
-                <div className={`mt-0.5 text-[13px] ${isAquila ? "text-muted" : "text-an-slate"}`}>{tc.tag}</div>
-              </Link>
+              <a key={tc.name} href={tc.href} onClick={() => setMobile(false)} className="flex gap-3 py-2.5">
+                <NavIcon name={tc.icon} className={`mt-0.5 ${iconInk}`} />
+                <span>
+                  <span className={`block text-[16px] font-semibold ${isAquila ? "text-ink" : "text-an-navy"}`}>{tc.name}</span>
+                  <span className={`mt-0.5 block text-[13px] ${isAquila ? "text-muted" : "text-an-slate"}`}>{tc.tag}</span>
+                </span>
+              </a>
             ))}
           </div>
           <Link href="/about" className={mobileLink}>
