@@ -5,6 +5,7 @@ import { Hero } from "@/components/home/Hero";
 import { Products } from "@/components/home/Products";
 import { Rcm } from "@/components/home/Rcm";
 import { Services, Tracks } from "@/components/home/Services";
+import { Technologies } from "@/components/home/Technologies";
 import { WhyUs } from "@/components/home/WhyUs";
 import { MARQUEE } from "@/content/home";
 
@@ -64,6 +65,7 @@ export default function Home() {
         <Standards />
         <Services />
         <Tracks />
+        <Technologies />
         <Rcm />
         <Products />
         <WhyUs />

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { PRODUCTS, PRODUCT_INK, PRODUCT_LINKS, PRODUCT_LOGO } from "@/content/products";
+import { TECHNOLOGIES } from "@/content/technologies";
 import { AlphaNetWordmark, anBtnNavy } from "./an";
 import { btnInk } from "./form";
 
@@ -32,12 +33,7 @@ const NAV_SERVICES = [
   { name: "Software Support & Maintenance", href: "/#services" },
 ];
 
-const NAV_TECH = [
-  { name: "Frontend Development", tag: "React.js, Next.js, React Native, TypeScript, JavaScript, Tailwind CSS" },
-  { name: "Backend Development", tag: "Node.js, ASP.NET, Java, Spring Boot, Express.js, Python" },
-  { name: "Database Technologies", tag: "PostgreSQL, DynamoDB, MongoDB, MySQL, Redis" },
-  { name: "Cloud & Infrastructure", tag: "AWS, Azure, Digital Ocean and Docker" },
-];
+const NAV_TECH = TECHNOLOGIES.map((x) => ({ name: x.name, tag: x.items.join(", "), href: `/#technologies-${x.slug}` }));
 
 type Menu = "products" | "services" | "tech" | null;
 
@@ -236,13 +232,14 @@ export function SiteHeader() {
                   <div className={t.panelHead}>Technologies</div>
                   <div className="grid sm:grid-cols-2">
                     {NAV_TECH.map((tc, i) => (
-                      <div
+                      <Link
                         key={tc.name}
-                        className={`p-4 ${t.panelItem} ${i % 2 === 0 ? "sm:border-r" : ""} ${i < NAV_TECH.length - 1 ? "border-b" : ""}`}
+                        href={tc.href}
+                        className={`block p-4 ${t.panelItem} ${i % 2 === 0 ? "sm:border-r" : ""} ${i < NAV_TECH.length - 1 ? "border-b" : ""}`}
                       >
                         <span className={t.itemName}>{tc.name}</span>
                         <span className={t.itemTag}>{tc.tag}</span>
-                      </div>
+                      </Link>
                     ))}
                   </div>
                 </div>
@@ -302,10 +299,10 @@ export function SiteHeader() {
           <div className={`border-b pb-2 ${isAquila ? "border-dashed border-form" : "border-an-line"}`}>
             <div className={t.mobileCaption}>Technologies</div>
             {NAV_TECH.map((tc) => (
-              <div key={tc.name} className="py-2.5">
+              <Link key={tc.name} href={tc.href} className="block py-2.5">
                 <div className={`text-[16px] font-semibold ${isAquila ? "text-ink" : "text-an-navy"}`}>{tc.name}</div>
                 <div className={`mt-0.5 text-[13px] ${isAquila ? "text-muted" : "text-an-slate"}`}>{tc.tag}</div>
-              </div>
+              </Link>
             ))}
           </div>
           <Link href="/about" className={mobileLink}>
