@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Box, Caption, Check, Heading, Part, Ruled } from "@/components/form";
+import { Box, Check, Heading, Part, Ruled } from "@/components/form";
 import { CONTACT } from "@/content/site";
 
 export const metadata: Metadata = { title: "About Us — AlphaNet Solutions" };
@@ -63,7 +63,15 @@ const TEAM: { i: string; name: string; role: string; bio?: string[]; photo?: str
       "From clinical systems and AI-powered automation to payments and financial infrastructure, his focus is simple: build products that are scalable, compliant, and built to perform.",
     ],
   },
-  { i: "AS", name: "Abdullah Sher", role: "Chief Financial Officer" },
+  {
+    i: "AS",
+    name: "Abdullah Sher",
+    role: "Chief Financial Officer",
+    photo: "/team/abdullah-sher.jpg",
+    bio: [
+      "US tax specialist and IRS Enrolled Agent with 8+ years across Big Four and boutique practice, currently a Senior Tax Advisor at EY London. Focused on US–UK cross-border compliance and advisory: federal and multi-state returns for corporations, partnerships, S-corps and trusts, alongside the full international reporting suite (5471/5472, 8865, 8858, 8621, FBAR/FATCA) and treaty analysis. Combines technical depth with hands-on accounting delivery — US GAAP reporting, entity structuring, and IRS controversy — for clients in real estate, healthcare and digital services.",
+    ],
+  },
   { i: "MM", name: "Mekaeel Mehmoud", role: "Channel Partner" },
   { i: "MA", name: "Muhammad Asif", role: "Chief Information Officer" },
   {
@@ -162,7 +170,6 @@ export default function AboutPage() {
         <Heading>Our Team</Heading>
         <Ruled className="mt-6 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
           <div className="p-4 sm:p-5">
-            <Caption>Photograph</Caption>
             <div className="relative mt-3 aspect-square w-full max-w-[340px] overflow-hidden border-2 border-form bg-form-tint">
               <Image
                 src="/team/haroon-sher.jpg"
