@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { type MouseEvent, useEffect, useRef, useState } from "react";
 import { PRODUCTS, PRODUCT_INK, PRODUCT_LINKS, PRODUCT_LOGO } from "@/content/products";
 import { serviceSlug } from "@/content/home";
 import { TECHNOLOGIES } from "@/content/technologies";
@@ -126,6 +126,16 @@ export function SiteHeader() {
   }, [pathname]);
   useEffect(() => () => clearTimeout(closeT.current), []);
 
+  // Home always lands at the top of the home page, even when already on it.
+  const goHome = (e: MouseEvent) => {
+    setMobile(false);
+    if (pathname === "/") {
+      e.preventDefault();
+      if (window.location.hash) history.replaceState(null, "", "/");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
   const hover = (key: Exclude<Menu, null>) => ({
     className: "relative",
     onMouseEnter: () => {
@@ -151,7 +161,7 @@ export function SiteHeader() {
         )}
 
         <nav className="hidden items-center gap-1 min-[1080px]:flex" aria-label="Main">
-          <Link href="/" className={navItem(active === "home")}>
+          <Link href="/" onClick={goHome} className={navItem(active === "home")}>
             Home
           </Link>
           <div {...hover("products")}>
@@ -285,7 +295,7 @@ export function SiteHeader() {
 
       {mobile && (
         <nav aria-label="Main" className={`${t.mobile} min-[1080px]:hidden`}>
-          <Link href="/" className={mobileLink}>
+          <Link href="/" onClick={goHome} className={mobileLink}>
             Home
           </Link>
           <button
