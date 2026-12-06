@@ -116,11 +116,13 @@ export function SiteHeader() {
   const iconInk = isAquila ? "text-form" : "text-an-blue";
   const [open, setOpen] = useState<Menu>(null);
   const [mobile, setMobile] = useState(false);
+  const [sub, setSub] = useState<Menu>(null);
   const closeT = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   useEffect(() => {
     setOpen(null);
     setMobile(false);
+    setSub(null);
   }, [pathname]);
   useEffect(() => () => clearTimeout(closeT.current), []);
 
@@ -286,8 +288,16 @@ export function SiteHeader() {
           <Link href="/" className={mobileLink}>
             Home
           </Link>
-          <div className={`border-b pb-2 ${isAquila ? "border-dashed border-form" : "border-an-line"}`}>
-            <div className={t.mobileCaption}>Products</div>
+          <button
+            type="button"
+            aria-expanded={sub === "products"}
+            onClick={() => setSub((v) => (v === "products" ? null : "products"))}
+            className={`flex w-full items-center justify-between text-left ${mobileLink}`}
+          >
+            Products
+            <Caret on={sub === "products"} />
+          </button>
+          <div className={`border-b pb-2 ${isAquila ? "border-dashed border-form" : "border-an-line"} ${sub === "products" ? "" : "hidden"}`}>
             {NAV_PRODUCTS.map((p) => (
               <Link key={p.key} href={p.href} className={`flex items-center gap-3 py-2.5 text-[16px] font-semibold ${isAquila ? "text-ink" : "text-an-navy"}`}>
                 {p.logo ? (
@@ -299,8 +309,16 @@ export function SiteHeader() {
               </Link>
             ))}
           </div>
-          <div className={`border-b pb-2 ${isAquila ? "border-dashed border-form" : "border-an-line"}`}>
-            <div className={t.mobileCaption}>Services</div>
+          <button
+            type="button"
+            aria-expanded={sub === "services"}
+            onClick={() => setSub((v) => (v === "services" ? null : "services"))}
+            className={`flex w-full items-center justify-between text-left ${mobileLink}`}
+          >
+            Services
+            <Caret on={sub === "services"} />
+          </button>
+          <div className={`border-b pb-2 ${isAquila ? "border-dashed border-form" : "border-an-line"} ${sub === "services" ? "" : "hidden"}`}>
             {NAV_SERVICES_LINKS.map((sv) => (
               <a key={sv.name} href={sv.href} onClick={() => setMobile(false)} className={`flex items-center gap-3 py-2.5 text-[16px] font-semibold ${isAquila ? "text-ink" : "text-an-navy"}`}>
                 <NavIcon name={sv.icon} className={iconInk} />
@@ -308,8 +326,16 @@ export function SiteHeader() {
               </a>
             ))}
           </div>
-          <div className={`border-b pb-2 ${isAquila ? "border-dashed border-form" : "border-an-line"}`}>
-            <div className={t.mobileCaption}>Technologies</div>
+          <button
+            type="button"
+            aria-expanded={sub === "tech"}
+            onClick={() => setSub((v) => (v === "tech" ? null : "tech"))}
+            className={`flex w-full items-center justify-between text-left ${mobileLink}`}
+          >
+            Technologies
+            <Caret on={sub === "tech"} />
+          </button>
+          <div className={`border-b pb-2 ${isAquila ? "border-dashed border-form" : "border-an-line"} ${sub === "tech" ? "" : "hidden"}`}>
             {NAV_TECH.map((tc) => (
               <a key={tc.name} href={tc.href} onClick={() => setMobile(false)} className="flex gap-3 py-2.5">
                 <NavIcon name={tc.icon} className={`mt-0.5 ${iconInk}`} />
