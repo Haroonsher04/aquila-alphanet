@@ -1,15 +1,30 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CUBES, Cube, Eyebrow, H2, Section } from "@/components/an";
-import { SERVICES } from "@/content/home";
+import { SERVICES, serviceSlug } from "@/content/home";
 
 export function Services() {
   const [svc, setSvc] = useState(0);
   const s = SERVICES[svc];
 
+  // Open the matching tab when arriving from the header menu (e.g. /#services-cloud-devops-services).
+  useEffect(() => {
+    const sync = () => {
+      const slug = window.location.hash.replace("#services-", "");
+      const i = SERVICES.findIndex((x) => serviceSlug(x.title) === slug);
+      if (i >= 0) setSvc(i);
+    };
+    sync();
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, []);
+
   return (
     <Section id="services">
+      {SERVICES.map((x) => (
+        <span key={x.title} id={`services-${serviceSlug(x.title)}`} className="block scroll-mt-24" aria-hidden="true" />
+      ))}
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div className="flex flex-col gap-3">
           <Eyebrow>Our Services</Eyebrow>

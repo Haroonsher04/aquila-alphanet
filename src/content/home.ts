@@ -55,3 +55,7 @@ export const HOME_PRODUCTS = [
   { name: 'PersonicEMR', tag: 'Modern, configurable Electronic Medical Record and Practice Management platform.', href: '/products/personic-emr', accent: '#C77DFF', spot: 'rgba(199,125,255,.15)', mods: ['Template designer', 'SOAP notes', 'Integrations'] },
   { name: 'WoundWise EHR/PMS', tag: 'Specialized Electronic Health Record and Practice Management platform for wound care.', href: '/products/woundwise', accent: '#FF7A93', spot: 'rgba(255,122,147,.14)', mods: ['Wound assessment', 'Photography', 'Debridement'] }
 ];
+
+/** URL-safe id for a service tab, used by the header menu (e.g. /#services-cloud-devops-services). */
+export const serviceSlug = (title: string) =>
+  title.toLowerCase().replace(/&/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
