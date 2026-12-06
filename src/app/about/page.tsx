@@ -32,8 +32,28 @@ const WHY = [
   },
 ];
 
-const TEAM: { i: string; name: string; role: string; bio?: string[]; photo?: string }[] = [
-  { i: "AJ", name: "Ahmed Jehanzaib", role: "Chief Technology Officer" },
+const TEAM: { i: string; name: string; role: string; bio?: (string | string[])[]; photo?: string }[] = [
+  {
+    i: "AJ",
+    name: "Ahmed Jehanzaib",
+    role: "Chief Technology Officer",
+    bio: [
+      "A highly skilled Senior Software Engineer with 13+ years of experience and extensive expertise in designing, developing, and delivering scalable, secure, and high-performance software solutions. His technical proficiency spans full-stack development, backend engineering, distributed systems, cloud infrastructure, and modern software architecture.",
+      "With a strong understanding of the end-to-end software development lifecycle, he specializes in transforming complex business requirements into reliable, maintainable, and innovative technology solutions.",
+      "His expertise includes leveraging AI-powered development tools to accelerate software engineering, optimize development workflows, and enhance productivity while maintaining high standards of code quality and system reliability.",
+      "Core Technical Expertise",
+      [
+        "Frontend Development: React, React Native, TypeScript, JavaScript",
+        "Backend Development: Node.js, ASP.NET, Java, Spring Boot, Express.js",
+        "Database Technologies: PostgreSQL, DynamoDB, MongoDB, MySQL, Redis",
+        "Cloud & Infrastructure: AWS, Azure, Digital Ocean and Docker",
+        "Software Architecture: Microservices, Distributed Systems, Kafka",
+        "AI-Native Engineering: AI-Assisted Development, OpenAI Codex, Claude",
+        "Product Engineering: End-to-End Software Development, Technical Architecture, Performance Optimization",
+      ],
+      "Driven by innovation, technical excellence, and continuous learning, he is committed to building future-ready digital products that solve complex business challenges, enhance operational efficiency, and deliver sustainable business value.",
+    ],
+  },
   {
     i: "FA",
     name: "Faizan Ahmad",
@@ -229,11 +249,19 @@ export default function AboutPage() {
                   <div className="mt-1 font-mono text-[13px] text-muted">{m.role}</div>
                 </div>
               </div>
-              {m.bio?.map((para) => (
-                <p key={para.slice(0, 24)} className="mt-3 mb-0 text-[14px] leading-[1.65] text-graphite">
-                  {para}
-                </p>
-              ))}
+              {m.bio?.map((para, idx) =>
+                Array.isArray(para) ? (
+                  <ul key={idx} className="mt-2 mb-0 list-disc space-y-1 pl-5 text-[14px] leading-[1.6] text-graphite">
+                    {para.map((li) => (
+                      <li key={li}>{li}</li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p key={idx} className="mt-3 mb-0 text-[14px] leading-[1.65] text-graphite">
+                    {para}
+                  </p>
+                ),
+              )}
             </div>
           ))}
         </Ruled>
