@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Box, Heading, Part, Ruled } from "@/components/form";
 import { SPECIALTIES } from "@/content/specialties";
 
-export const metadata: Metadata = { title: "Specialties — Aquila EHR/PM & Medical Billing | AlphaNet Solutions" };
+export const metadata: Metadata = { title: "Specialties — Aquila EHR/PM" };
 
 function List({ items }: { items: string[] }) {
   return (
@@ -27,9 +27,9 @@ export default function SpecialtiesPage() {
             </Box>
             <Box caption="EHR and Billing">
               <p className="mt-3 mb-0 max-w-[72ch] text-[clamp(16px,1.4vw,19px)] leading-[1.7] text-graphite">
-                Every specialty documents and bills differently. Aquila EHR/PM and our Revenue Cycle Management
-                services are set up for each specialty&apos;s clinical workflows, coding rules and payer requirements, so
-                providers chart faster and claims get paid the first time.
+                Every specialty documents and bills differently. Aquila EHR/PM is set up for each specialty&apos;s
+                clinical workflows, coding rules and payer requirements, so providers chart faster and claims get paid
+                the first time.
               </p>
             </Box>
           </Ruled>
