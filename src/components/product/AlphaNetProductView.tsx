@@ -26,12 +26,12 @@ export function AlphaNetProductView({ productKey }: { productKey: ProductKey }) 
   const others = PRODUCT_LINKS.filter((l) => l.key !== productKey);
 
   const accentBtn =
-    "inline-flex items-center justify-center rounded-[14px] px-7 py-4 text-[16px] font-semibold text-white shadow-[0_6px_0_var(--color-an-navy)] transition-transform hover:-translate-y-0.5";
+    "inline-flex items-center justify-center rounded-[14px] px-7 py-4 text-[16px] font-semibold text-white shadow-[0_6px_0_var(--color-an-deep)] transition-transform hover:-translate-y-0.5";
 
   return (
     <div style={{ ["--accent" as string]: accent }}>
       {/* Hero */}
-      <section className="border-b border-[#e1eaf8] bg-an-ice">
+      <section className="border-b border-an-line bg-an-ice">
         <Wrap className="pt-8 pb-16">
           <nav aria-label="Breadcrumb" className="mb-7 flex items-center gap-2 text-[14px] text-an-slate">
             <Link href="/#products" className="hover:text-an-blue">
@@ -48,7 +48,7 @@ export function AlphaNetProductView({ productKey }: { productKey: ProductKey }) 
                 ) : (
                   <span
                     aria-hidden="true"
-                    className="grid h-[52px] w-[52px] place-items-center rounded-[14px] bg-[var(--accent)] font-display text-[22px] font-extrabold text-white shadow-[5px_5px_0_var(--color-an-navy)]"
+                    className="grid h-[52px] w-[52px] place-items-center rounded-[14px] bg-[var(--accent)] font-display text-[22px] font-extrabold text-white shadow-[5px_5px_0_var(--color-an-deep)]"
                   >
                     {p.name.charAt(0)}
                   </span>
@@ -106,7 +106,7 @@ export function AlphaNetProductView({ productKey }: { productKey: ProductKey }) 
       </section>
 
       {/* Capabilities */}
-      <section id="features" className="scroll-mt-24 bg-white">
+      <section id="features" className="scroll-mt-24 bg-an-surface">
         <Wrap className="py-20">
           <div className="text-[13px] font-bold tracking-[.14em] text-[var(--accent)] uppercase">Capabilities</div>
           <h2 className="mt-3 mb-0 font-display text-[clamp(30px,3.6vw,40px)] leading-[1.1] font-extrabold text-an-navy">
@@ -114,7 +114,7 @@ export function AlphaNetProductView({ productKey }: { productKey: ProductKey }) 
           </h2>
 
           {all.length > 1 && (
-            <div role="tablist" aria-label="Capability categories" className="sticky top-[76px] z-20 mt-7 -mx-1 flex flex-wrap gap-2.5 bg-white/95 px-1 py-2 backdrop-blur-[6px]">
+            <div role="tablist" aria-label="Capability categories" className="sticky top-[76px] z-20 mt-7 -mx-1 flex flex-wrap gap-2.5 bg-an-surface/95 px-1 py-2 backdrop-blur-[6px]">
               {tabs.map((t) => {
                 const on = t.label === tab;
                 return (
@@ -126,8 +126,8 @@ export function AlphaNetProductView({ productKey }: { productKey: ProductKey }) 
                     onClick={() => setTab(t.label)}
                     className={`min-h-[46px] rounded-[12px] px-5 py-2.5 text-[15px] font-semibold ${
                       on
-                        ? "bg-an-navy text-white shadow-[0_5px_0_var(--accent)]"
-                        : "border border-an-line bg-white text-an-navy hover:border-[var(--accent)]"
+                        ? "bg-an-deep text-white shadow-[0_5px_0_var(--accent)]"
+                        : "border border-an-line bg-an-surface text-an-navy hover:border-[var(--accent)]"
                     }`}
                   >
                     {t.label} · {t.count}
@@ -166,9 +166,9 @@ export function AlphaNetProductView({ productKey }: { productKey: ProductKey }) 
       </section>
 
       {/* Closing statement */}
-      <section className="bg-white">
+      <section className="bg-an-surface">
         <Wrap className="pb-20">
-          <div className="grid gap-8 rounded-[28px] bg-[var(--accent)] p-8 text-white shadow-[0_14px_0_var(--color-an-navy)] sm:p-12 lg:grid-cols-[minmax(0,8fr)_minmax(0,3fr)] lg:items-center">
+          <div className="grid gap-8 rounded-[28px] bg-[var(--accent)] p-8 text-white shadow-[0_14px_0_var(--color-an-deep)] sm:p-12 lg:grid-cols-[minmax(0,8fr)_minmax(0,3fr)] lg:items-center">
             <div className="flex flex-col gap-4">
               <h2 className="m-0 font-display text-[clamp(26px,3vw,34px)] leading-[1.15] font-extrabold">{p.closingKicker}</h2>
               {p.closing.map((cl) => (
@@ -180,7 +180,7 @@ export function AlphaNetProductView({ productKey }: { productKey: ProductKey }) 
             <div className="flex flex-col gap-3">
               <Link
                 href="/contact"
-                className="inline-flex items-center justify-center rounded-[14px] bg-white px-6 py-4 text-[16px] font-bold text-an-navy shadow-[0_5px_0_var(--color-an-navy)] focus-visible:outline-white"
+                className="inline-flex items-center justify-center rounded-[14px] bg-an-surface px-6 py-4 text-[16px] font-bold text-an-navy shadow-[0_5px_0_var(--color-an-deep)] focus-visible:outline-white"
               >
                 Request a Demo
               </Link>
@@ -196,7 +196,7 @@ export function AlphaNetProductView({ productKey }: { productKey: ProductKey }) 
       </section>
 
       {/* Cross-links */}
-      <section className="bg-white">
+      <section className="bg-an-surface">
         <Wrap className="pb-24">
           <h3 className="m-0 font-display text-[26px] font-extrabold text-an-navy">More from AlphaNet</h3>
           <div className="mt-6 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">

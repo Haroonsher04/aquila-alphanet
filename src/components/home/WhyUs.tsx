@@ -56,7 +56,7 @@ export function WhyUs() {
               aria-controls="stage-panel"
               onClick={() => setStage(i)}
               className={`flex flex-col gap-2 rounded-[18px] p-6 text-left transition-transform hover:-translate-y-0.5 ${
-                on ? "bg-an-navy text-white shadow-[0_8px_0_var(--color-an-cyan)]" : "an-card"
+                on ? "bg-an-deep text-white shadow-[0_8px_0_var(--color-an-cyan)]" : "an-card"
               }`}
             >
               <span className={`font-display text-[44px] leading-none font-extrabold text-an-cyan ${EXTRUDE}`}>{p.n}</span>
