@@ -58,8 +58,9 @@ const TEAM: { i: string; name: string; role: string; hidden?: boolean; bio?: (st
   },
   {
     i: "AS",
-    name: "Asadulah Sher",
-    role: "",
+    name: "Asadullah Sher",
+    role: "Chief Investment Officer",
+    photo: "/team/asadullah-sher.jpg",
     bio: [
       "Asad brings over six years of capital markets and investment banking experience to the role. He currently leads Capital Markets product strategy at Jazz, Pakistan's largest digital payments provider, where he owns the roadmap for its suite of digital investment products. Before moving into fintech, he spent his career in corporate and investment banking and debt capital markets at HBL, UBL, Meezan Bank, and Askari Bank, advising and structuring across sectors including energy, power, telecom, cement, and fertilizer. That blend of traditional banking rigor and frontier digital-assets work is what he brings to the investment function here.",
       "He holds the CFA Level II designation and an MS in Financial Management from LUMS, alongside certifications including FMVA, Moody's CICC, and EDHEC. He earned his bachelor's in Accounting and Finance from NUST Business School. Asad combines disciplined financial analysis with a sharp read on where markets and technology are converging; exactly the perspective needed to steer investment strategy for a company building something new.",
