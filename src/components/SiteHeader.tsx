@@ -11,11 +11,13 @@ import { AlphaNetWordmark, anBtnNavy } from "./an";
 import { btnInk } from "./form";
 import { NavIcon } from "./NavIcon";
 
-type NavKey = "home" | "products" | "about" | "contact" | "none";
+type NavKey = "home" | "products" | "integrations" | "partners" | "about" | "contact" | "none";
 
 function activeKey(path: string): NavKey {
   if (path === "/") return "home";
   if (path.startsWith("/products")) return "products";
+  if (path.startsWith("/integrations")) return "integrations";
+  if (path.startsWith("/channel-partners")) return "partners";
   if (path.startsWith("/about")) return "about";
   if (path.startsWith("/contact")) return "contact";
   return "none";
@@ -48,7 +50,7 @@ const THEMES = {
   alphanet: {
     header: "sticky top-0 z-50 border-b border-an-line bg-white/90 backdrop-blur-[8px]",
     navItem: (on: boolean) =>
-      `relative rounded-[10px] px-3 py-2 text-[15px] font-medium hover:text-an-blue ${on ? "text-an-blue" : "text-an-navy"}`,
+      `relative rounded-[10px] px-2 py-2 text-[14.5px] font-medium hover:text-an-blue ${on ? "text-an-blue" : "text-an-navy"}`,
     cta: `${anBtnNavy} ml-3 !px-5 !py-2.5`,
     panel: "an-card overflow-hidden !rounded-[18px] shadow-[0_18px_40px_rgba(11,31,75,.14)]",
     panelHead: "border-b border-an-line px-4 py-2.5 text-[12px] font-bold tracking-[.14em] text-an-blue uppercase",
@@ -61,13 +63,13 @@ const THEMES = {
     mobileLink: "block border-b border-an-line py-3 text-[18px] font-semibold text-an-navy",
     mobileCaption: "pt-4 pb-1 text-[12px] font-bold tracking-[.14em] text-an-blue uppercase",
     mobileCta: `${anBtnNavy} mt-4 w-full`,
-    wrap: "mx-auto flex w-full max-w-[1240px] items-center justify-between gap-5 px-5 py-3 sm:px-8",
+    wrap: "mx-auto flex w-full max-w-[1320px] items-center justify-between gap-5 px-5 py-3 sm:px-8",
   },
   claim: {
     header: "claim sticky top-0 z-50 border-b-2 border-form bg-paper/95 backdrop-blur-[6px]",
     navItem: (on: boolean) =>
-      `relative px-3 py-2 text-[15px] font-semibold stretch-head text-ink hover:text-form ${
-        on ? "after:absolute after:inset-x-3 after:-bottom-[1px] after:h-[2px] after:bg-form" : ""
+      `relative px-2 py-2 text-[14.5px] font-semibold stretch-head text-ink hover:text-form ${
+        on ? "after:absolute after:inset-x-2 after:-bottom-[1px] after:h-[2px] after:bg-form" : ""
       }`,
     cta: `${btnInk} ml-3 !px-5 !py-2.5 !text-[15px]`,
     panel: "border-2 border-form bg-paper shadow-[0_18px_40px_rgba(23,35,63,.14)]",
@@ -160,7 +162,7 @@ export function SiteHeader() {
           </Link>
         )}
 
-        <nav className="hidden items-center gap-1 min-[1080px]:flex" aria-label="Main">
+        <nav className="hidden items-center gap-0.5 min-[1280px]:flex" aria-label="Main">
           <Link href="/" onClick={goHome} className={navItem(active === "home")}>
             Home
           </Link>
@@ -269,6 +271,12 @@ export function SiteHeader() {
               </div>
             )}
           </div>
+          <Link href="/integrations" className={navItem(active === "integrations")}>
+            Integrations
+          </Link>
+          <Link href="/channel-partners" className={navItem(active === "partners")}>
+            Channel Partners
+          </Link>
           <Link href="/about" className={navItem(active === "about")}>
             About Us
           </Link>
@@ -285,7 +293,7 @@ export function SiteHeader() {
           aria-label="Menu"
           aria-expanded={mobile}
           onClick={() => setMobile((m) => !m)}
-          className={`${t.burger} min-[1080px]:hidden`}
+          className={`${t.burger} min-[1280px]:hidden`}
         >
           <svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true">
             <path d={mobile ? "M3 1l14 12M17 1L3 13" : "M0 1h20M0 7h20M0 13h13"} stroke={t.burgerInk} strokeWidth="2" />
@@ -294,7 +302,7 @@ export function SiteHeader() {
       </div>
 
       {mobile && (
-        <nav aria-label="Main" className={`${t.mobile} min-[1080px]:hidden`}>
+        <nav aria-label="Main" className={`${t.mobile} min-[1280px]:hidden`}>
           <Link href="/" onClick={goHome} className={mobileLink}>
             Home
           </Link>
@@ -356,6 +364,12 @@ export function SiteHeader() {
               </a>
             ))}
           </div>
+          <Link href="/integrations" className={mobileLink}>
+            Integrations
+          </Link>
+          <Link href="/channel-partners" className={mobileLink}>
+            Channel Partners
+          </Link>
           <Link href="/about" className={mobileLink}>
             About Us
           </Link>

@@ -32,7 +32,39 @@ const WHY = [
   },
 ];
 
-const TEAM: { i: string; name: string; role: string; bio?: (string | string[])[]; photo?: string }[] = [
+/** Order shown on the page. Set hidden: true to hide a member without deleting them. */
+const TEAM: { i: string; name: string; role: string; hidden?: boolean; bio?: (string | string[])[]; photo?: string }[] = [
+  {
+    i: "RB",
+    name: "Raeesa Babar",
+    role: "Chief Operating Officer",
+    photo: "/team/raeesa-babar.jpg",
+    bio: [
+      "Raeesa Babar is an accomplished healthcare operations and Revenue Cycle Management (RCM) professional with a career spanning over two decades in the healthcare industry. She brings extensive expertise in medical billing, operational management, revenue optimization, medical coding oversight, provider credentialing, and client relationship management.",
+      "Throughout her professional journey, she has held key leadership and operational roles at renowned healthcare organizations, including DocsMedicalBilling, Physicians Revenue Group, BellMedEX, iMark Consulting, and Medical Transcription and Billing Corporation (MTBC).",
+      "Her expertise encompasses end-to-end revenue cycle management, insurance verification, payment posting, accounts receivable management, denial and rejection management, financial analysis, regulatory compliance, and operational excellence. She also possesses specialized experience in Personal Injury Protection (PIP), Workers’ Compensation (WC), litigation, and arbitration-related billing matters.",
+      "With hands-on experience across leading healthcare technology platforms, including Epic, AdvancedMD, eClinicalWorks, Athenahealth, Kareo, and Practice Fusion, she combines operational expertise with a strong understanding of healthcare technology.",
+      "Holding a Master’s degree in English Literature from the University of the Punjab, Raeesa brings exceptional communication, strategic leadership, and organizational management skills. Her professional approach is focused on empowering healthcare providers, improving financial performance, building high-performing teams, and delivering sustainable operational excellence.",
+    ],
+  },
+  {
+    i: "AS",
+    name: "Abdullah Sher",
+    role: "Chief Financial Officer",
+    photo: "/team/abdullah-sher.jpg",
+    bio: [
+      "US tax specialist and IRS Enrolled Agent with 8+ years across Big Four and boutique practice, currently a Senior Tax Advisor at EY London. Focused on US–UK cross-border compliance and advisory: federal and multi-state returns for corporations, partnerships, S-corps and trusts, alongside the full international reporting suite (5471/5472, 8865, 8858, 8621, FBAR/FATCA) and treaty analysis. Combines technical depth with hands-on accounting delivery — US GAAP reporting, entity structuring, and IRS controversy — for clients in real estate, healthcare and digital services.",
+    ],
+  },
+  {
+    i: "AS",
+    name: "Asadulah Sher",
+    role: "",
+    bio: [
+      "Asad brings over six years of capital markets and investment banking experience to the role. He currently leads Capital Markets product strategy at Jazz, Pakistan's largest digital payments provider, where he owns the roadmap for its suite of digital investment products. Before moving into fintech, he spent his career in corporate and investment banking and debt capital markets at HBL, UBL, Meezan Bank, and Askari Bank, advising and structuring across sectors including energy, power, telecom, cement, and fertilizer. That blend of traditional banking rigor and frontier digital-assets work is what he brings to the investment function here.",
+      "He holds the CFA Level II designation and an MS in Financial Management from LUMS, alongside certifications including FMVA, Moody's CICC, and EDHEC. He earned his bachelor's in Accounting and Finance from NUST Business School. Asad combines disciplined financial analysis with a sharp read on where markets and technology are converging; exactly the perspective needed to steer investment strategy for a company building something new.",
+    ],
+  },
   {
     i: "AJ",
     name: "Ahmed Jehanzaib",
@@ -66,6 +98,7 @@ const TEAM: { i: string; name: string; role: string; bio?: (string | string[])[]
   {
     i: "BR",
     name: "Bilal Rashid",
+    hidden: true,
     role: "Chief Innovation Officer",
     photo: "/team/bilal-rashid.jpg",
     bio: [
@@ -75,6 +108,7 @@ const TEAM: { i: string; name: string; role: string; bio?: (string | string[])[]
   {
     i: "UM",
     name: "Umer Masood",
+    hidden: true,
     role: "Chief Product Officer",
     photo: "/team/umer-masood.jpg",
     bio: [
@@ -83,45 +117,11 @@ const TEAM: { i: string; name: string; role: string; bio?: (string | string[])[]
       "From clinical systems and AI-powered automation to payments and financial infrastructure, his focus is simple: build products that are scalable, compliant, and built to perform.",
     ],
   },
-  {
-    i: "AS",
-    name: "Abdullah Sher",
-    role: "Chief Financial Officer",
-    photo: "/team/abdullah-sher.jpg",
-    bio: [
-      "US tax specialist and IRS Enrolled Agent with 8+ years across Big Four and boutique practice, currently a Senior Tax Advisor at EY London. Focused on US–UK cross-border compliance and advisory: federal and multi-state returns for corporations, partnerships, S-corps and trusts, alongside the full international reporting suite (5471/5472, 8865, 8858, 8621, FBAR/FATCA) and treaty analysis. Combines technical depth with hands-on accounting delivery — US GAAP reporting, entity structuring, and IRS controversy — for clients in real estate, healthcare and digital services.",
-    ],
-  },
-  {
-    i: "MM",
-    name: "Mekaeel Mehmoud",
-    role: "Channel Partner",
-    photo: "/team/mekaeel-mehmoud.jpg",
-    bio: [
-      "Evolution Medical, founded by Mekaael Mahmoud, OT, is a healthcare solutions and consulting company dedicated to bridging the gap between clinical excellence and operational efficiency.",
-      "With a strong understanding of the challenges healthcare providers face, Evolution Medical helps medical practices streamline administrative operations, optimize revenue cycles, address credentialing challenges, and strengthen compliance — allowing clinicians to focus on delivering quality patient care.",
-      "As a strategic channel partner of AlphaNets Solutions – HASH LLC, Evolution Medical actively supports the market expansion of Aquila EHR/PM, an AI-powered Electronic Health Records and Practice Management solution.",
-      "Through client engagement, business development, healthcare provider networking, and product promotion, Evolution Medical connects healthcare organizations with innovative technology solutions designed to improve clinical workflows, operational productivity, and financial performance.",
-      "Together, AlphaNets Solutions and Evolution Medical aim to empower healthcare organizations through technology, clinical expertise, and operational excellence.",
-    ],
-  },
-  { i: "MA", name: "Muhammad Asif", role: "Chief Information Officer" },
-  {
-    i: "RB",
-    name: "Raeesa Babar",
-    role: "Chief Operating Officer",
-    photo: "/team/raeesa-babar.jpg",
-    bio: [
-      "Raeesa Babar is an accomplished healthcare operations and Revenue Cycle Management (RCM) professional with a career spanning over two decades in the healthcare industry. She brings extensive expertise in medical billing, operational management, revenue optimization, medical coding oversight, provider credentialing, and client relationship management.",
-      "Throughout her professional journey, she has held key leadership and operational roles at renowned healthcare organizations, including DocsMedicalBilling, Physicians Revenue Group, BellMedEX, iMark Consulting, and Medical Transcription and Billing Corporation (MTBC).",
-      "Her expertise encompasses end-to-end revenue cycle management, insurance verification, payment posting, accounts receivable management, denial and rejection management, financial analysis, regulatory compliance, and operational excellence. She also possesses specialized experience in Personal Injury Protection (PIP), Workers’ Compensation (WC), litigation, and arbitration-related billing matters.",
-      "With hands-on experience across leading healthcare technology platforms, including Epic, AdvancedMD, eClinicalWorks, Athenahealth, Kareo, and Practice Fusion, she combines operational expertise with a strong understanding of healthcare technology.",
-      "Holding a Master’s degree in English Literature from the University of the Punjab, Raeesa brings exceptional communication, strategic leadership, and organizational management skills. Her professional approach is focused on empowering healthcare providers, improving financial performance, building high-performing teams, and delivering sustainable operational excellence.",
-    ],
-  },
+  { i: "MA", name: "Muhammad Asif", hidden: true, role: "Chief Information Officer" },
   {
     i: "UB",
     name: "Umer Bashir",
+    hidden: true,
     role: "Senior Software Engineer",
     photo: "/team/umer-bashir.jpg",
     bio: [
@@ -234,7 +234,7 @@ export default function AboutPage() {
           </Box>
         </Ruled>
         <Ruled className="!border-t-0 md:grid-cols-3">
-          {TEAM.map((m) => (
+          {TEAM.filter((m) => !m.hidden).map((m) => (
             <div key={m.name} className="p-4 sm:p-5">
               <div className="flex items-center gap-4">
                 {m.photo ? (
