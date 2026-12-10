@@ -52,7 +52,7 @@ export function Services() {
                 className={`min-h-12 rounded-[12px] px-[18px] py-3.5 text-left text-[15px] font-semibold transition-colors ${
                   on
                     ? "bg-an-blue text-white shadow-[0_5px_0_var(--color-an-blue-deep)]"
-                    : "border border-an-line bg-white text-an-navy hover:border-an-blue hover:text-an-blue"
+                    : "border border-an-line bg-an-surface text-an-navy hover:border-an-blue hover:text-an-blue"
                 }`}
               >
                 {x.title}

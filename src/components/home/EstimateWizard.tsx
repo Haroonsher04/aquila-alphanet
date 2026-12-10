@@ -31,7 +31,7 @@ function Tick({ on }: { on: boolean }) {
   return (
     <span
       aria-hidden="true"
-      className={`grid h-5 w-5 flex-none place-items-center rounded-[6px] border-2 text-[12px] font-bold text-white ${on ? "border-an-blue bg-an-blue" : "border-an-line bg-white"}`}
+      className={`grid h-5 w-5 flex-none place-items-center rounded-[6px] border-2 text-[12px] font-bold text-white ${on ? "border-an-blue bg-an-blue" : "border-an-line bg-an-surface"}`}
     >
       {on ? "✓" : ""}
     </span>
@@ -39,7 +39,7 @@ function Tick({ on }: { on: boolean }) {
 }
 
 const input =
-  "mt-1.5 block w-full rounded-[10px] border border-an-line bg-white px-3 py-3 text-[15px] text-an-navy outline-none placeholder:text-[#8a95ad] focus:border-an-blue focus:ring-2 focus:ring-an-blue/20";
+  "mt-1.5 block w-full rounded-[10px] border border-an-line bg-an-surface px-3 py-3 text-[15px] text-an-navy outline-none placeholder:text-[#8a95ad] focus:border-an-blue focus:ring-2 focus:ring-an-blue/20";
 
 export function EstimateWizard() {
   const [step, setStep] = useState(1);
@@ -122,7 +122,7 @@ export function EstimateWizard() {
                       aria-pressed={on}
                       onClick={() => set({ scope: on ? form.scope.filter((k) => k !== x.key) : form.scope.concat(x.key) })}
                       className={`flex gap-3 rounded-[14px] p-4 text-left transition-colors ${
-                        on ? "border-2 border-an-blue bg-an-chip" : "border border-an-line bg-white hover:border-an-blue"
+                        on ? "border-2 border-an-blue bg-an-chip" : "border border-an-line bg-an-surface hover:border-an-blue"
                       }`}
                     >
                       <Tick on={on} />
@@ -160,7 +160,7 @@ export function EstimateWizard() {
                             aria-checked={on}
                             onClick={() => set({ [key]: o })}
                             className={`flex w-full items-center gap-3 rounded-[12px] px-4 py-3 text-left text-[15px] text-an-navy ${
-                              on ? "border-2 border-an-blue bg-an-chip" : "border border-an-line bg-white hover:border-an-blue"
+                              on ? "border-2 border-an-blue bg-an-chip" : "border border-an-line bg-an-surface hover:border-an-blue"
                             }`}
                           >
                             <Radio on={on} />
@@ -172,7 +172,7 @@ export function EstimateWizard() {
                   </div>
                 ))}
               </div>
-              <div className="mt-6 flex flex-wrap items-baseline justify-between gap-3 rounded-[14px] bg-an-navy px-5 py-5 text-white shadow-[0_6px_0_var(--color-an-cyan)]">
+              <div className="mt-6 flex flex-wrap items-baseline justify-between gap-3 rounded-[14px] bg-an-deep px-5 py-5 text-white shadow-[0_6px_0_var(--color-an-cyan)]">
                 <span className="text-[15px] text-an-mist">Indicative build window for what you picked</span>
                 <span aria-live="polite" className="font-display text-[26px] font-extrabold">
                   {estimate}
@@ -219,7 +219,7 @@ export function EstimateWizard() {
                 ))}
               </dl>
               {failed && (
-                <p role="alert" className="mt-4 mb-0 text-[15px] font-semibold text-[#c42b37]">
+                <p role="alert" className="mt-4 mb-0 text-[15px] font-semibold text-[#ff8a94]">
                   Something went wrong. Please try again or email{" "}
                   <a className="underline" href={`mailto:${CONTACT.email}`}>
                     {CONTACT.email}

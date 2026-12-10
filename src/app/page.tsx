@@ -12,7 +12,7 @@ import { MARQUEE } from "@/content/home";
 /** Standards we work in, as a row of chips. */
 function Standards() {
   return (
-    <section aria-label="Interoperability" className="bg-white">
+    <section aria-label="Interoperability">
       <Wrap className="flex flex-wrap items-center gap-x-3 gap-y-2.5 py-7">
         <span className="mr-2 text-[12px] font-bold tracking-[.14em] text-an-blue uppercase">Interoperability</span>
         {MARQUEE.map((m) => (
@@ -30,9 +30,9 @@ function Standards() {
 
 function GetStarted() {
   return (
-    <section className="bg-white">
+    <section className="bg-an-surface">
       <Wrap className="pb-24">
-        <div className="grid gap-8 rounded-[28px] bg-an-blue p-8 text-white shadow-[0_14px_0_var(--color-an-navy)] sm:p-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] lg:items-center">
+        <div className="grid gap-8 rounded-[28px] bg-an-blue p-8 text-white shadow-[0_14px_0_var(--color-an-deep)] sm:p-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] lg:items-center">
           <div>
             <h2 className="m-0 font-display text-[clamp(32px,4vw,44px)] leading-[1.1] font-extrabold">Get Started Today!</h2>
             <p className="mt-4 mb-0 max-w-[52ch] text-[17px] leading-[1.6] text-[#dcebff]">
@@ -43,7 +43,7 @@ function GetStarted() {
           <div className="flex flex-col items-start gap-4">
             <Link
               href="/contact"
-              className="inline-flex items-center rounded-[14px] bg-white px-8 py-4 text-[16px] font-bold text-an-navy shadow-[0_6px_0_var(--color-an-cyan)] transition-transform hover:-translate-y-0.5 focus-visible:outline-white"
+              className="inline-flex items-center rounded-[14px] bg-an-surface px-8 py-4 text-[16px] font-bold text-an-navy shadow-[0_6px_0_var(--color-an-cyan)] transition-transform hover:-translate-y-0.5 focus-visible:outline-white"
             >
               Contact Us
             </Link>
@@ -74,7 +74,7 @@ export default function Home() {
       </main>
       <a
         href="#estimate"
-        className="fixed right-4 bottom-4 z-40 inline-flex items-center gap-2 rounded-[14px] bg-an-navy px-5 py-3 text-[15px] font-semibold text-white shadow-[0_5px_0_var(--color-an-cyan),0_14px_30px_rgba(11,31,75,.3)] transition-transform hover:-translate-y-0.5 sm:right-6 sm:bottom-6"
+        className="fixed right-4 bottom-4 z-40 inline-flex items-center gap-2 rounded-[14px] bg-an-deep px-5 py-3 text-[15px] font-semibold text-white shadow-[0_5px_0_var(--color-an-cyan),0_14px_30px_rgba(11,31,75,.3)] transition-transform hover:-translate-y-0.5 sm:right-6 sm:bottom-6"
       >
         Get an estimate
       </a>
