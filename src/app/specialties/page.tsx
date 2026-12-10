@@ -16,7 +16,7 @@ function List({ items }: { items: string[] }) {
 
 export default function SpecialtiesPage() {
   return (
-    <main className="claim" style={{ ["--form" as string]: "#0A4FD6", ["--form-tint" as string]: "#EEF4FF" }}>
+    <main className="claim">
       <section className="px-gutter pt-6 pb-16 sm:pt-8">
         <div className="sheet lg:px-14">
           <Ruled className="border-t-2">

@@ -17,19 +17,25 @@
 @theme inline {
   --font-sans: var(--font-archivo), "Archivo", system-ui, sans-serif;
   --font-mono: var(--font-plex), "IBM Plex Mono", ui-monospace, monospace;
+  --font-body: var(--font-inter), "Inter", system-ui, sans-serif;
+  --font-display: var(--font-montserrat), "Montserrat", var(--font-inter), system-ui, sans-serif;
+  --color-form: var(--form);
+  --color-form-tint: var(--form-tint);
+}
 
+/*
+ * Colour tokens are real CSS variables (not inlined) so a whole subtree can switch palette:
+ * every AlphaNet page sits inside .theme-dark (see ThemeShell); the Aquila EHR/PMS page does not.
+ */
+@theme {
   --color-paper: #fcfdfc;
   --color-ink: #17233f; /* typed navy */
   --color-ink-deep: #0c1530;
   --color-graphite: #3c4458; /* body */
   --color-muted: #5a6270;
   --color-paid: #1b7a4b;
-  --color-form: var(--form);
-  --color-form-tint: var(--form-tint);
 
   /* AlphaNet brand (from the logo): navy, royal blue, cyan on ice-white. */
-  --font-body: var(--font-inter), "Inter", system-ui, sans-serif;
-  --font-display: var(--font-montserrat), "Montserrat", var(--font-inter), system-ui, sans-serif;
   --color-an-navy: #0b1f4b;
   --color-an-blue: #0a4fd6;
   --color-an-blue-deep: #06349a;
@@ -45,11 +51,51 @@
   --color-an-ink: #2b3a5e;
   --color-an-night: #13306e;
   --color-an-mist: #b9c7e6;
+  --color-an-surface: #ffffff; /* cards, panels, inputs */
+  --color-an-deep: #0b1f4b; /* dark blocks: navy buttons, navy sections */
+}
+
+/* AlphaNet dark theme: deep night background, glowing blues and cyan. */
+.theme-dark {
+  --color-an-navy: #eaf2ff; /* headings and strong text */
+  --color-an-blue: #3d8bff;
+  --color-an-blue-deep: #1a4fc4;
+  --color-an-cyan: #22d3ee;
+  --color-an-cyan-ink: #5fd3f7;
+  --color-an-cyan-soft: #7fe3fa;
+  --color-an-ice: rgb(9 16 33 / 0.7);
+  --color-an-chip: rgb(61 139 255 / 0.16);
+  --color-an-line: rgb(120 170 255 / 0.2);
+  --color-an-ledge: rgb(61 139 255 / 0.18);
+  --color-an-ledge-deep: rgb(61 139 255 / 0.3);
+  --color-an-slate: #9fb2d4;
+  --color-an-ink: #c7d5ef;
+  --color-an-night: #0b1530;
+  --color-an-mist: #6d82a8;
+  --color-an-surface: rgb(12 21 42 / 0.86);
+  --color-an-deep: #0f2152;
+
+  /* claim-style pages (About, Contact, Specialties, …) inside the dark site */
+  --color-paper: rgb(5 9 19 / 0.72);
+  --color-ink: #e8f1ff;
+  --color-ink-deep: #ffffff;
+  --color-graphite: #b4c3df;
+  --color-muted: #8ea3c7;
+  --form: #4f8dff;
+  --form-tint: rgb(79 141 255 / 0.1);
+
+  min-height: 100vh;
+  background: #04070f;
+  color: var(--color-an-navy);
+  color-scheme: dark;
+}
+.theme-dark ::selection {
+  background: rgb(34 211 238 / 0.3);
 }
 
 /* AlphaNet 3D card: white face standing on a solid ledge. */
 @utility an-card {
-  background: #fff;
+  background: var(--color-an-surface);
   border: 1px solid var(--color-an-line);
   border-radius: 20px;
   box-shadow: 0 8px 0 var(--color-an-ledge);
@@ -169,4 +215,10 @@
     animation-duration: 0.001ms !important;
     animation-delay: 0ms !important;
   }
+}
+
+/* Keep overscroll and the page edge dark on AlphaNet pages. */
+html:has(.theme-dark),
+html:has(.theme-dark) body {
+  background: #04070f;
 }

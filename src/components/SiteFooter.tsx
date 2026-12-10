@@ -21,12 +21,12 @@ export function SiteFooter() {
 
 const anLink = "text-an-slate hover:text-an-blue";
 const anSocial =
-  "grid h-10 w-10 place-items-center rounded-[10px] border border-an-line bg-white text-an-navy shadow-[0_4px_0_var(--color-an-ledge)] hover:text-an-blue";
+  "grid h-10 w-10 place-items-center rounded-[10px] border border-an-line bg-an-surface text-an-navy shadow-[0_4px_0_var(--color-an-ledge)] hover:text-an-blue";
 
 function AlphaNetFooter() {
   const mtTime = useMountainTime();
   return (
-    <footer className="border-t border-[#e1eaf8] bg-an-ice">
+    <footer className="border-t border-an-line bg-an-ice">
       <Wrap className="grid gap-10 pt-16 pb-10 md:grid-cols-2 lg:grid-cols-[minmax(0,5fr)_minmax(0,4fr)_minmax(0,3fr)_minmax(0,3fr)]">
         <div className="flex flex-col gap-4">
           <div className="font-display text-[15px] font-bold text-an-navy">AlphaNet Solutions – HASH LLC</div>
@@ -41,7 +41,7 @@ function AlphaNetFooter() {
             alt="AlphaNet Solutions – HASH LLC: Ideas, Technology, Impact"
             width={900}
             height={729}
-            className="h-auto w-[170px]"
+            className="h-auto w-[170px] rounded-[14px] bg-white/95 p-3"
           />
         </div>
         <div className="flex flex-col gap-2 text-[14.5px]">

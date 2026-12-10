@@ -9,9 +9,9 @@ import type { ReactNode } from "react";
 export const anBtnBlue =
   "inline-flex items-center justify-center gap-2 rounded-[14px] bg-an-blue px-7 py-4 text-[16px] font-semibold text-white shadow-[0_6px_0_var(--color-an-blue-deep),0_20px_40px_-14px_rgba(10,79,214,.55)] transition-transform hover:-translate-y-0.5 active:translate-y-0.5 active:shadow-[0_2px_0_var(--color-an-blue-deep)] disabled:opacity-60";
 export const anBtnNavy =
-  "inline-flex items-center justify-center gap-2 rounded-[12px] bg-an-navy px-6 py-3.5 text-[15px] font-semibold text-white shadow-[0_5px_0_var(--color-an-cyan)] transition-transform hover:-translate-y-0.5 active:translate-y-0.5 disabled:opacity-60";
+  "inline-flex items-center justify-center gap-2 rounded-[12px] bg-an-deep px-6 py-3.5 text-[15px] font-semibold text-white shadow-[0_5px_0_var(--color-an-cyan)] transition-transform hover:-translate-y-0.5 active:translate-y-0.5 disabled:opacity-60";
 export const anBtnWhite =
-  "inline-flex items-center justify-center gap-2 rounded-[14px] border border-an-line bg-white px-7 py-4 text-[16px] font-semibold text-an-navy shadow-[0_6px_0_var(--color-an-ledge-deep)] transition-transform hover:-translate-y-0.5 active:translate-y-0.5";
+  "inline-flex items-center justify-center gap-2 rounded-[14px] border border-an-line bg-an-surface px-7 py-4 text-[16px] font-semibold text-an-navy shadow-[0_6px_0_var(--color-an-ledge-deep)] transition-transform hover:-translate-y-0.5 active:translate-y-0.5";
 
 export const anCard = "an-card";
 
@@ -21,9 +21,9 @@ export function Wrap({ className = "", children }: { className?: string; childre
 }
 
 const TONES = {
-  white: "bg-white",
-  ice: "bg-an-ice border-y border-[#e1eaf8]",
-  navy: "bg-an-navy text-white",
+  white: "",
+  ice: "bg-an-ice border-y border-an-line",
+  navy: "bg-an-deep text-white",
 } as const;
 
 export function Section({

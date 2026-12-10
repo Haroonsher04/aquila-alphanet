@@ -32,29 +32,29 @@ export function Products() {
 
       <Link
         href="/products/aquila-ehr"
-        className="group mt-10 grid gap-8 rounded-[24px] border-[1.5px] border-[#d7333f] bg-[#fdf2f2] p-7 text-[#1b2440] shadow-[0_12px_0_#f1c6ca] transition-transform hover:-translate-y-1 sm:p-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center"
+        className="group mt-10 grid gap-8 rounded-[24px] border-[1.5px] border-[#e0414d]/70 bg-[#e0414d]/[.08] p-7 text-an-navy shadow-[0_0_40px_rgba(224,65,77,.18)] transition-transform hover:-translate-y-1 sm:p-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center"
       >
         <div className="flex flex-col gap-3">
           <div className="flex flex-wrap items-center gap-3">
             <span className="rounded-[6px] bg-[#c42b37] px-2.5 py-1 text-[12px] font-bold text-white">Flagship</span>
-            <span className="text-[13px] font-bold text-[#c42b37]">EHR · PMS · RCM · AI</span>
+            <span className="text-[13px] font-bold text-[#ff8a94]">EHR · PMS · RCM · AI</span>
           </div>
           <div className="flex items-center gap-4">
             <Image src="/brand/aquila-mark.png" alt="" width={480} height={444} className="h-[clamp(52px,5vw,72px)] w-auto flex-none" />
-            <h3 className="m-0 font-sans text-[clamp(30px,3.6vw,42px)] leading-none font-black text-[#d7333f]">Aquila EHR/PMS</h3>
+            <h3 className="m-0 font-sans text-[clamp(30px,3.6vw,42px)] leading-none font-black text-[#ff6b77]">Aquila EHR/PMS</h3>
           </div>
-          <p className="m-0 max-w-[56ch] text-[17px] leading-[1.6] text-[#3b4565]">
+          <p className="m-0 max-w-[56ch] text-[17px] leading-[1.6] text-an-slate">
             A comprehensive healthcare technology platform designed to help medical practices manage clinical care,
             administrative workflows, patient engagement, billing, and revenue cycle operations through a single
             integrated solution.
           </p>
-          <span className="text-[16px] font-bold text-[#c42b37] underline-offset-4 group-hover:underline">Explore Aquila EHR/PMS →</span>
+          <span className="text-[16px] font-bold text-[#ff8a94] underline-offset-4 group-hover:underline">Explore Aquila EHR/PMS →</span>
         </div>
         <div className="grid grid-cols-2 gap-2.5">
           {AQUILA_MODULES.map((m) => (
-            <div key={m.t} className="rounded-[14px] border border-[#f1c6ca] bg-white p-4">
+            <div key={m.t} className="rounded-[14px] border border-[#e0414d]/30 bg-an-surface p-4">
               <div className="font-bold">{m.t}</div>
-              <div className="mt-1 text-[14px] leading-[1.45] text-[#3b4565]">{m.d}</div>
+              <div className="mt-1 text-[14px] leading-[1.45] text-an-slate">{m.d}</div>
             </div>
           ))}
         </div>
@@ -72,7 +72,7 @@ export function Products() {
               <div className="flex items-center gap-2.5">
                 <span
                   aria-hidden="true"
-                  className="grid h-9 w-9 place-items-center rounded-[10px] font-display text-[15px] font-extrabold text-white shadow-[3px_3px_0_var(--color-an-navy)]"
+                  className="grid h-9 w-9 place-items-center rounded-[10px] font-display text-[15px] font-extrabold text-white shadow-[3px_3px_0_var(--color-an-deep)]"
                   style={{ background: ink.ink }}
                 >
                   {p.name.charAt(0)}

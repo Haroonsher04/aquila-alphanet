@@ -57,7 +57,7 @@ export function ContactForm() {
   if (sent) {
     return (
       <div role="status" className="border-2 border-form p-6 sm:p-8">
-        <Stamp label="RECEIVED" sub={new Date().toLocaleDateString("en-US")} rot={-6} />
+        <Stamp label="RECEIVED" sub={new Date().toLocaleDateString("en-US")} rot={-6} className="!mix-blend-normal" />
         <Heading as="h3" className="mt-6">
           Thanks — message received.
         </Heading>
@@ -139,7 +139,7 @@ export function ContactForm() {
           </Link>
           .
         </p>
-        <button type="submit" disabled={busy} className={btnInk}>
+        <button type="submit" disabled={busy} className={`${btnInk} !bg-form hover:!brightness-110`}>
           Send message
         </button>
       </div>

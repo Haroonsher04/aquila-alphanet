@@ -12,8 +12,9 @@ type Props = {
 };
 
 const TONES = {
-  red: { "--form": "#0A4FD6", "--form-tint": "#EEF4FF" },
-  blue: { "--form": "#2F5D9E", "--form-tint": "#F1F5FB" },
+  /* Dark site: Privacy uses the site's blue ink (from .theme-dark); Terms a slightly deeper blue. */
+  red: {},
+  blue: { "--form": "#6f9be0", "--form-tint": "rgb(111 155 224 / 0.1)" },
 };
 
 /** Hero + intro, sticky contents, numbered clauses (design: Privacy.dc.html / Terms.dc.html). */
