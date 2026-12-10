@@ -69,8 +69,8 @@ const THEMES = {
   claim: {
     header: "claim sticky top-0 z-50 border-b-2 border-form bg-paper/95 backdrop-blur-[6px]",
     navItem: (on: boolean) =>
-      `relative px-1.5 py-2 text-[14px] font-semibold stretch-head text-ink hover:text-form ${
-        on ? "after:absolute after:inset-x-1.5 after:-bottom-[1px] after:h-[2px] after:bg-form" : ""
+      `relative px-3 py-2 text-[15px] font-semibold stretch-head text-ink hover:text-form ${
+        on ? "after:absolute after:inset-x-3 after:-bottom-[1px] after:h-[2px] after:bg-form" : ""
       }`,
     cta: `${btnInk} ml-3 !px-5 !py-2.5 !text-[15px]`,
     panel: "border-2 border-form bg-paper shadow-[0_18px_40px_rgba(23,35,63,.14)]",
@@ -84,7 +84,7 @@ const THEMES = {
     mobileLink: "block border-b border-dashed border-form py-3 text-[18px] font-bold text-ink stretch-head",
     mobileCaption: "caption pt-4 pb-1",
     mobileCta: `${btnInk} mt-4 w-full`,
-    wrap: "sheet flex items-center justify-between gap-5 px-gutter py-3 lg:px-14",
+    wrap: "sheet flex flex-wrap items-center justify-between gap-x-5 px-gutter py-3 lg:px-14",
   },
 };
 
@@ -163,21 +163,12 @@ export function SiteHeader() {
           </Link>
         )}
 
-        {!isAquila && (
-          <Link href="/contact" className={`${t.cta} !ml-auto hidden min-[1080px]:inline-flex`}>
-            Request Demo
-          </Link>
-        )}
+        <Link href="/contact" className={`${t.cta} !ml-auto hidden min-[1080px]:inline-flex`}>
+          Request Demo
+        </Link>
 
-        {/* AlphaNet pages: the menu sits on its own row under the logo. Aquila keeps its single-row menu. */}
-        <nav
-          className={
-            isAquila
-              ? "hidden items-center gap-0.5 min-[1300px]:flex"
-              : "order-last -ml-3 hidden w-full basis-full items-center gap-0.5 pt-2 min-[1080px]:flex"
-          }
-          aria-label="Main"
-        >
+        {/* The menu sits on its own row under the logo, centred on the page. */}
+        <nav className="order-last hidden w-full basis-full items-center justify-center gap-0.5 pt-2 min-[1080px]:flex" aria-label="Main">
           <Link href="/" onClick={goHome} className={navItem(active === "home")}>
             Home
           </Link>
@@ -193,7 +184,7 @@ export function SiteHeader() {
               <Caret on={open === "products"} />
             </button>
             {open === "products" && (
-              <div className={`absolute top-full z-50 w-[min(640px,92vw)] pt-3 ${isAquila ? "left-1/2 -translate-x-1/2" : "left-0"}`}>
+              <div className="absolute top-full left-0 z-50 w-[min(640px,92vw)] pt-3">
                 <div className={t.panel}>
                   <div className={t.panelHead}>Products</div>
                   <div className="grid sm:grid-cols-2">
@@ -234,7 +225,7 @@ export function SiteHeader() {
               <Caret on={open === "services"} />
             </button>
             {open === "services" && (
-              <div className={`absolute top-full z-50 w-[min(640px,92vw)] pt-3 ${isAquila ? "left-1/2 -translate-x-1/2" : "left-0"}`}>
+              <div className={`absolute top-full z-50 w-[min(640px,92vw)] pt-3 left-1/2 -translate-x-1/2`}>
                 <div className={t.panel}>
                   <div className={t.panelHead}>Services</div>
                   <div className="grid sm:grid-cols-2">
@@ -266,7 +257,7 @@ export function SiteHeader() {
               <Caret on={open === "tech"} />
             </button>
             {open === "tech" && (
-              <div className={`absolute top-full z-50 w-[min(560px,92vw)] pt-3 ${isAquila ? "left-1/2 -translate-x-1/2" : "left-0"}`}>
+              <div className={`absolute top-full z-50 w-[min(560px,92vw)] pt-3 left-1/2 -translate-x-1/2`}>
                 <div className={t.panel}>
                   <div className={t.panelHead}>Technologies</div>
                   <div className="grid sm:grid-cols-2">
@@ -301,11 +292,6 @@ export function SiteHeader() {
           <Link href="/contact" className={navItem(active === "contact")}>
             Contact Us
           </Link>
-          {isAquila && (
-            <Link href="/contact" className={t.cta}>
-              Request Demo
-            </Link>
-          )}
         </nav>
 
         <button
@@ -313,7 +299,7 @@ export function SiteHeader() {
           aria-label="Menu"
           aria-expanded={mobile}
           onClick={() => setMobile((m) => !m)}
-          className={`${t.burger} ${isAquila ? "min-[1300px]:hidden" : "min-[1080px]:hidden"}`}
+          className={`${t.burger} min-[1080px]:hidden`}
         >
           <svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true">
             <path d={mobile ? "M3 1l14 12M17 1L3 13" : "M0 1h20M0 7h20M0 13h13"} stroke={t.burgerInk} strokeWidth="2" />
@@ -322,7 +308,7 @@ export function SiteHeader() {
       </div>
 
       {mobile && (
-        <nav aria-label="Main" className={`${t.mobile} ${isAquila ? "min-[1300px]:hidden" : "min-[1080px]:hidden"}`}>
+        <nav aria-label="Main" className={`${t.mobile} min-[1080px]:hidden`}>
           <Link href="/" onClick={goHome} className={mobileLink}>
             Home
           </Link>
