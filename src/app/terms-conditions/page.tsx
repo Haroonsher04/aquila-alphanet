@@ -1,9 +1,15 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { LegalPage, type LegalSection } from "@/components/LegalPage";
 import { CONTACT } from "@/content/site";
 
-export const metadata: Metadata = { title: "Terms & Conditions — AlphaNet Solutions" };
+export const metadata: Metadata = pageMeta({
+  title: "Terms & Conditions | AlphaNets Solutions",
+  description:
+    "The terms that apply when you use the AlphaNets Solutions – HASH LLC website and services.",
+  path: "/terms-conditions",
+});
 
 const p = (text: React.ReactNode) => <p className="mt-[14px] mb-0">{text}</p>;
 

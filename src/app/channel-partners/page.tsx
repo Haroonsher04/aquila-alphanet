@@ -1,9 +1,15 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import { Box, Part, Ruled } from "@/components/form";
 import { PARTNERS } from "@/content/partners";
 
-export const metadata: Metadata = { title: "Channel Partners — AlphaNet Solutions" };
+export const metadata: Metadata = pageMeta({
+  title: "Channel Partners | Aquila EHR/PMS by AlphaNets Solutions",
+  description:
+    "Our channel partners help US medical practices adopt Aquila EHR/PMS, the AI-powered EHR and practice management platform. Meet Evolution Medical and partner with us.",
+  path: "/channel-partners",
+});
 
 export default function ChannelPartnersPage() {
   return (
