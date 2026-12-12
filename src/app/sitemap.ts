@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { PRODUCT_LINKS } from "@/content/products";
+import { SPECIALTIES, specialtyHref } from "@/content/specialties";
 import { SITE_URL } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -14,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/", 1, "weekly"),
     ...PRODUCT_LINKS.map((l) => page(l.href, l.key === "aquila" ? 0.9 : 0.7)),
     page("/specialties", 0.8),
+    ...SPECIALTIES.map((s) => page(specialtyHref(s), 0.8)),
     page("/integrations", 0.8),
     page("/about", 0.6),
     page("/contact", 0.7),

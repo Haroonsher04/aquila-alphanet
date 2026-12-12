@@ -80,7 +80,13 @@ export const aquilaJsonLd = {
     "AI scribe and AI agents",
     "Payment processing",
   ],
-  areaServed: { "@type": "Country", name: "United States" },
+  countriesSupported: "US",
   audience: { "@type": "Audience", audienceType: "Physicians, clinics, hospitals and medical practices" },
   publisher: { "@id": `${SITE_URL}/#organization` },
 };
+
+export const breadcrumbJsonLd = (items: { name: string; path: string }[]) => ({
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.name, item: `${SITE_URL}${it.path}` })),
+});
