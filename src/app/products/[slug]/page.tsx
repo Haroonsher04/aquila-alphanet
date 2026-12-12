@@ -30,16 +30,6 @@ const PRODUCT_SEO: Record<string, { title: string; description: string }> = {
     description:
       "Help desk and ticketing software for support teams: ticket routing, SLAs and escalation, customer responses and analytics, built by AlphaNets Solutions.",
   },
-  personic: {
-    title: "PersonicEMR | Configurable EMR & Practice Management Software",
-    description:
-      "PersonicEMR is a modern, configurable EMR and practice management platform with a template designer, SOAP notes and integrations.",
-  },
-  woundwise: {
-    title: "WoundWise EHR/PMS | Wound Care EHR & Practice Management",
-    description:
-      "Wound care EHR and practice management: wound assessment, wound photography, debridement and graft documentation, and AI-assisted notes.",
-  },
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

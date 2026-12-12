@@ -26,7 +26,7 @@ export function Products() {
           <H2>Platforms we build, own and run.</H2>
         </div>
         <p className="m-0 max-w-[44ch] text-[16px] leading-[1.65] text-an-slate">
-          Five in-house products spanning clinical care, practice operations, credentialing and support.
+          Three in-house products spanning clinical care, practice operations, credentialing and support.
         </p>
       </div>
 
@@ -60,7 +60,7 @@ export function Products() {
         </div>
       </Link>
 
-      <div className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="mt-8 grid gap-5 sm:grid-cols-2">
         {HOME_PRODUCTS.map((p) => {
           const ink = inkFor(p.href);
           return (

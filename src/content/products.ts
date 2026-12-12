@@ -1,7 +1,7 @@
 // Ported verbatim from design_handoff_alphanet_website/Product.dc.html (`P` object).
 export type FeatureGroup = { t: string; d: string; items: string[]; note: string };
 export type FeatureSection = { cat: string; d?: string; groups: FeatureGroup[] };
-export type ProductKey = "aquila" | "credentialing" | "ticketing" | "personic" | "woundwise";
+export type ProductKey = "aquila" | "credentialing" | "ticketing";
 export type Product = {
   name: string;
   accent: string;
@@ -138,73 +138,6 @@ export const PRODUCTS: Record<ProductKey, Product> = {
           G('Notifications & Workflow Automation', '', 'Automatic ticket acknowledgments|Assignment notifications|Status-change notifications|Escalation alerts|Customer follow-up reminders|Resolution notifications|Overdue-ticket reminders')
         ]}
       ]
-    },
-
-    personic: {
-      name: 'PersonicEMR', accent: '#C77DFF', glow: 'rgba(199,125,255,.28)', spot: 'rgba(199,125,255,.14)',
-      tagline: 'Modern, configurable Electronic Medical Record and Practice Management platform',
-      intro: [
-        'PersonicEMR is a modern Electronic Medical Record and Practice Management platform designed to support the complete clinical and administrative workflow of healthcare organizations.',
-        'The platform combines patient management, encounter documentation, scheduling, practice operations, configurable clinical templates, and healthcare integrations within a streamlined and adaptable system.'
-      ],
-      badges: ['Template designer', 'HL7 · FHIR', 'White-label ready'],
-      closingKicker: 'PersonicEMR',
-      closing: ['PersonicEMR provides healthcare organizations with a configurable digital platform that brings clinical documentation, patient management, practice operations, and healthcare integrations together in one modern environment.'],
-      sections: [
-        { cat: 'Clinical', groups: [
-          G('Patient Management', '', 'Patient registration and demographics|Insurance and contact information|Medical and clinical history|Encounter history|Patient documents and attachments|Appointments and provider information|Patient account information'),
-          G('Encounter & SOAP Note Management', '', 'Subjective documentation|Objective findings|Assessment and Plan|Review of Systems|Physical Examination|Diagnoses and medications|Procedures and clinical instructions|Allergies and medical notes|Structured fields with free-text documentation support'),
-          G('Specialty-Specific Clinical Templates', '', 'Specialty-specific SOAP notes|Configurable clinical templates|Structured clinical forms|Procedure documentation|Assessment and treatment templates|Custom clinical fields|Template-based encounter workflows'),
-          G('Advanced Template Designer', '', 'Configurable clinical sections and layouts|Text fields, dropdowns, checkboxes, and structured responses|Required-field configuration|Custom field and value management|Specialty and organization-specific workflows|Reusable templates for different encounter types'),
-          G('Clinical Workflow Management', '', 'Patient registration and appointment scheduling|Encounter creation|Template selection|Clinical documentation|Provider review and note completion|Electronic sign-off|Superbill generation|Billing workflow initiation')
-        ]},
-        { cat: 'Practice', groups: [
-          G('Practice Management', '', 'Appointment scheduling|Provider management|Location management|Patient registration|Insurance management|Visit management|Multi-provider and multi-location workflows|Clinical and administrative dashboards'),
-          G('Document & Communication Management', '', 'Patient document storage|Clinical attachments|Electronic fax workflows|Secure messaging|Provider and staff communication|Referral documentation|Internal notes')
-        ]},
-        { cat: 'Platform', groups: [
-          G('Healthcare Integrations', '', 'E-Prescribing integrations|Laboratory integrations|Electronic faxing|Clearinghouse connectivity|Payment gateways|Healthcare APIs|HL7 and FHIR interfaces|EDI and SFTP-based integrations'),
-          G('Modern UI & Product Customization', '', 'Modern responsive user interface|Organization and product branding|Logo and color-theme customization|Navigation configuration|Custom clinical templates|Organization-specific workflows and terminology'),
-          G('Cloud Deployment & Scalability', '', 'Development, testing, and production environments|Cloud hosting and infrastructure configuration|Database setup and migration|CI/CD pipelines|Secure environment configuration|Monitoring and backups|Scalable deployment architecture')
-        ]}
-      ]
-    },
-
-    woundwise: {
-      name: 'WoundWise EHR/PMS', accent: '#FF7A93', glow: 'rgba(255,122,147,.26)', spot: 'rgba(255,122,147,.13)',
-      tagline: 'Specialized Electronic Health Record and Practice Management platform for wound care',
-      intro: [
-        'WoundWise EHR / PMS is a specialized Electronic Health Record and Practice Management platform designed for wound-care organizations, providers, and clinics managing complex and long-term wound-treatment workflows.',
-        'The platform combines detailed wound documentation, clinical assessments, treatment tracking, procedure management, scheduling, billing, revenue-cycle workflows, and intelligent automation within one specialized healthcare solution.'
-      ],
-      badges: ['Wound photography', '837P · 835', 'AI Scribe'],
-      closingKicker: 'WoundWise EHR / PMS',
-      closing: ['WoundWise EHR / PMS brings specialized wound documentation, treatment management, clinical workflows, practice management, billing, AI assistance, and workflow automation into one connected platform for the complete wound-care journey.'],
-      sections: [
-        { cat: 'Wound Care', groups: [
-          G('Comprehensive Wound Assessment', '', 'Wound location and type|Length, width, depth, surface area, and volume|Wound stage and tissue type|Drainage, odor, and periwound condition|Wound edges, undermining, and tunneling|Pain level and infection indicators|Healing status and clinical observations|Independent documentation of multiple wounds for the same patient'),
-          G('Wound Progress Tracking', '', 'Historical wound measurements|Wound-size and healing comparisons|Previous assessment review|Treatment history|Clinical progress notes|Wound-status monitoring over multiple visits'),
-          G('Wound Photography', '', 'Wound image capture and upload|Date-based wound photographs|Wound-specific image association|Historical image comparison|Secure image storage within the patient record'),
-          G('Wound Debridement Documentation', '', 'Debridement type and selected wound|Tissue removed and instruments used|Pre- and post-procedure measurements|Anesthesia information|Procedure notes|Provider documentation and procedure outcome'),
-          G('Cellular & Tissue-Based Product Management', '', 'Product and manufacturer selection|Product size and quantity applied|Amount discarded|Application site|Lot and expiration information|Procedure documentation|Supporting clinical details'),
-          G('Factors Affecting Wound Healing', '', 'Diabetes and vascular disease|Infection and nutritional factors|Smoking|Mobility limitations|Pressure-related factors|Comorbid conditions|Medication-related factors')
-        ]},
-        { cat: 'Clinical', groups: [
-          G('Wound-Specific SOAP Notes', '', 'Subjective information|Review of Systems|Objective findings|Physical Examination|Wound Assessment|Assessment and diagnoses|Plan and wound-care procedures|Patient instructions and follow-up plan'),
-          G('Treatment Planning', '', 'Dressing selection|Wound-care instructions|Treatment frequency|Offloading instructions|Compression therapy|Medication recommendations|Follow-up schedules|Patient education and care-plan documentation'),
-          G('AI-Assisted Wound Documentation', '', 'AI-assisted SOAP note generation|Wound-note summarization|Structured data extraction|Clinical documentation suggestions|Visit-summary generation|AI Scribe integration with provider review and approval')
-        ]},
-        { cat: 'Practice & Revenue', groups: [
-          G('Practice Management', '', 'Patient registration|Provider and location management|Appointment scheduling|Visit management|Insurance information|Eligibility verification|Billing workflows|Claims and payment tracking|Operational reporting'),
-          G('Revenue Cycle & Billing', '', 'Superbill creation|CPT and ICD-10 coding workflows|Claim generation and electronic submission|Claim status tracking|ERA processing and payment posting|Denial management|Accounts Receivable follow-up|Patient balances|EDI workflows including 837P, 837I, 999, 277CA, and 835'),
-          G('Patient Portal', '', 'Appointment information|Clinical summaries|Patient documents|Digital intake forms|Provider communication|Patient education|Account and billing information')
-        ]},
-        { cat: 'Platform', groups: [
-          G('Workflow Automation', '', 'Appointment reminders|Patient follow-up workflows|Wound reassessment reminders|Document routing|Insurance verification|Claim submission and acknowledgment processing|Provider task creation|Treatment follow-up notifications'),
-          G('Reporting & Analytics', '', 'Wound-healing progress reports|Patient treatment history|Provider activity and procedure utilization|Appointment statistics|Claims, denials, and payments|Accounts Receivable and revenue-cycle performance'),
-          G('Security & Scalable Architecture', '', 'Role-based access and user permissions|Secure authentication|Audit logging|Encrypted communication|Cloud hosting|Automated backups|Secure APIs|Multi-location support|Scalable infrastructure')
-        ]}
-      ]
     }
 };
 
@@ -220,8 +153,6 @@ export const PRODUCT_LINKS: ProductLink[] = [
   { key: "aquila", slug: "aquila-ehr", href: "/products/aquila-ehr", tag: "EHR, practice management, patient engagement, billing and RCM in one platform." },
   { key: "credentialing", slug: "credentialing", href: "/products/credentialing", tag: "Provider credentials, payer enrollment and compliance tracking." },
   { key: "ticketing", slug: "ticketing", href: "/products/ticketing", tag: "Centralized support, service management and issue resolution." },
-  { key: "personic", slug: "personic-emr", href: "/products/personic-emr", tag: "Modern, configurable EMR and practice management platform." },
-  { key: "woundwise", slug: "woundwise", href: "/products/woundwise", tag: "Specialized EHR and practice management for wound care." },
 ];
 
 /** Product logos in /public/brand; products without one fall back to their ink swatch. */
@@ -239,6 +170,4 @@ export const PRODUCT_INK: Record<ProductKey, { ink: string; tint: string }> = {
   aquila: { ink: "#D3343B", tint: "#FDF3F2" },
   credentialing: { ink: "#2F5D9E", tint: "#F1F5FB" },
   ticketing: { ink: "#1D6E74", tint: "#EFF7F7" },
-  personic: { ink: "#7A3E8E", tint: "#F7F1F9" },
-  woundwise: { ink: "#B04A12", tint: "#FCF3EE" },
 };
