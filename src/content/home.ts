@@ -51,9 +51,7 @@ export const MARQUEE = ['HL7', 'FHIR', 'EDI', '837P · 837I · 837D', '999 · 27
 
 export const HOME_PRODUCTS = [
   { name: 'Credentialing Management System', tag: 'Centralized healthcare credentialing platform for provider credentials, enrollment and compliance documentation.', href: '/products/credentialing', accent: '#8B7CFF', spot: 'rgba(139,124,255,.15)', mods: ['Provider profiles', 'Payer enrollment', 'Expiration tracking'] },
-  { name: 'Ticketing Management System', tag: 'Centralized support, service management, and issue resolution platform.', href: '/products/ticketing', accent: '#4BE3A6', spot: 'rgba(75,227,166,.13)', mods: ['Routing', 'SLA & escalation', 'Analytics'] },
-  { name: 'PersonicEMR', tag: 'Modern, configurable Electronic Medical Record and Practice Management platform.', href: '/products/personic-emr', accent: '#C77DFF', spot: 'rgba(199,125,255,.15)', mods: ['Template designer', 'SOAP notes', 'Integrations'] },
-  { name: 'WoundWise EHR/PMS', tag: 'Specialized Electronic Health Record and Practice Management platform for wound care.', href: '/products/woundwise', accent: '#FF7A93', spot: 'rgba(255,122,147,.14)', mods: ['Wound assessment', 'Photography', 'Debridement'] }
+  { name: 'Ticketing Management System', tag: 'Centralized support, service management, and issue resolution platform.', href: '/products/ticketing', accent: '#4BE3A6', spot: 'rgba(75,227,166,.13)', mods: ['Routing', 'SLA & escalation', 'Analytics'] }
 ];
 
 /** URL-safe id for a service tab, used by the header menu (e.g. /#services-cloud-devops-services). */
