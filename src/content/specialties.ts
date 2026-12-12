@@ -175,3 +175,8 @@ export const SPECIALTIES: Specialty[] = [
     ],
   },
 ];
+
+/** Each specialty's own page, e.g. /specialties/wound-care-ehr. */
+export const specialtySlug = (s: Specialty) => `${s.id}-ehr`;
+export const specialtyHref = (s: Specialty) => `/specialties/${specialtySlug(s)}`;
+export const specialtyBySlug = (slug: string) => SPECIALTIES.find((s) => specialtySlug(s) === slug);
