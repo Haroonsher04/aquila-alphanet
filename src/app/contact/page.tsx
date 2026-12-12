@@ -1,8 +1,14 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { ContactDetails, ContactForm } from "@/components/ContactForm";
 import { Box, Ruled } from "@/components/form";
 
-export const metadata: Metadata = { title: "Contact Us — AlphaNet Solutions" };
+export const metadata: Metadata = pageMeta({
+  title: "Contact AlphaNets Solutions | Software Project Estimate & Demo",
+  description:
+    "Talk to AlphaNets Solutions about custom software, healthcare IT or an Aquila EHR/PMS demo. Kalispell, MT office · (914) 898-9007 · sales@alphanetssolutions.com.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (

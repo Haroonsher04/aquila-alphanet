@@ -1,8 +1,14 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { Box, Heading, Part, Ruled } from "@/components/form";
 import { INTEGRATIONS, type Integration } from "@/content/integrations";
 
-export const metadata: Metadata = { title: "Integrations — Aquila EHR/PM | AlphaNet Solutions" };
+export const metadata: Metadata = pageMeta({
+  title: "Aquila EHR Integrations | Clearinghouse, eRx, eFax, AI, Payments",
+  description:
+    "Aquila EHR/PMS integrates with Office Ally, Waystar, Stedi and Apex EDI clearinghouses, MDToolbox EPCS e-prescribing, Humble Fax, Sully AI agents and Stripe payments.",
+  path: "/integrations",
+});
 
 function Card({ item }: { item: Integration }) {
   return (
