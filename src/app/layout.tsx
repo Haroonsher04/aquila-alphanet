@@ -21,6 +21,7 @@ export const metadata: Metadata = {
     path: "/",
   }),
   applicationName: BRAND,
+  verification: { google: "YFsVu9tCCn9SpGosVz3YpzgXom-olwgsDoiHSpI03eg" },
   robots: { index: true, follow: true },
 };
 
