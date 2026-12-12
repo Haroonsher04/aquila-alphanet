@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import { Box, Heading, Part, Ruled } from "@/components/form";
-import { SPECIALTIES } from "@/content/specialties";
+import Link from "next/link";
+import { SPECIALTIES, specialtyHref } from "@/content/specialties";
 
 export const metadata: Metadata = pageMeta({
   title: "Specialty EHR & Billing Software for US Practices | Aquila EHR",
@@ -41,9 +42,9 @@ export default function SpecialtiesPage() {
           </Ruled>
           <nav aria-label="Specialties" className="mt-6 flex flex-wrap gap-2">
             {SPECIALTIES.map((s) => (
-              <a key={s.id} href={`#${s.id}`} className="border border-form px-3 py-1.5 text-[14px] font-semibold text-form hover:bg-form-tint">
+              <Link key={s.id} href={specialtyHref(s)} className="border border-form px-3 py-1.5 text-[14px] font-semibold text-form hover:bg-form-tint">
                 {s.name}
-              </a>
+              </Link>
             ))}
           </nav>
         </div>
@@ -51,7 +52,11 @@ export default function SpecialtiesPage() {
 
       {SPECIALTIES.map((s) => (
         <Part key={s.id} id={s.id} label={s.name} className="pb-16">
-          <Heading as="h2">{s.name}</Heading>
+          <Heading as="h2">
+            <Link href={specialtyHref(s)} className="hover:underline underline-offset-4">
+              {s.name}
+            </Link>
+          </Heading>
           <p className="mt-3 mb-0 max-w-[72ch] text-[16px] leading-[1.7] text-graphite">{s.intro}</p>
           <Ruled className="mt-6 md:grid-cols-2">
             <Box caption="EHR">
