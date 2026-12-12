@@ -11,8 +11,6 @@ const OPTIONS = [
   "Aquila EHR/PMS demo",
   "Credentialing",
   "Ticketing",
-  "PersonicEMR",
-  "WoundWise",
   "Custom software",
   "Web & mobile app",
   "EHR/PM deployment",
