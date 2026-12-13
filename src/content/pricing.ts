@@ -56,7 +56,6 @@ export const PLANS: Plan[] = [
       "Follow-Up & Denial Management",
       "Reports",
     ],
-    addOns: ["Real-Time Eligibility – $0.30 per transaction"],
   },
   {
     name: "PM Pro",
@@ -72,7 +71,6 @@ export const PLANS: Plan[] = [
       "AI Claim Scrubbing – raises clean-claim rates",
       "API Integrations",
     ],
-    addOns: ["Coordination of Benefits – $1.25 per transaction", "MBI Look Up – $0.75 per transaction"],
   },
 ];
 
@@ -89,8 +87,6 @@ export const ADD_ONS: { name: string; price: string }[] = [
   { name: "SMS Reminders", price: "$0.20 per reminder" },
   { name: "E-Faxing (sent or received)", price: "$0.80 per page" },
   { name: "Real-Time Eligibility", price: "$0.30 per transaction" },
-  { name: "Coordination of Benefits", price: "$1.25 per transaction" },
-  { name: "MBI Look Up", price: "$0.75 per transaction" },
 ];
 
 export const SERVICES_FEES: { name: string; price: string }[] = [
