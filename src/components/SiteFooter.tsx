@@ -65,10 +65,15 @@ function AlphaNetFooter() {
             · Fax: {CONTACT.fax}
           </div>
           <div className="mt-6 font-display text-[15px] font-bold text-an-navy">Our Services</div>
-          {FOOTER_SERVICES.flat().map((l) => (
-            <Link key={l.label} href={l.href} className={anLink}>
-              {l.label}
-            </Link>
+          {FOOTER_SERVICES.map((g) => (
+            <div key={g.title} className="flex flex-col gap-2">
+              <div className="mt-2 text-[12px] font-bold tracking-[.14em] text-an-blue uppercase">{g.title}</div>
+              {g.links.map((l) => (
+                <Link key={l.label} href={l.href} className={anLink}>
+                  {l.label}
+                </Link>
+              ))}
+            </div>
           ))}
         </div>
         <div className="flex flex-col gap-2 text-[14.5px]">
@@ -161,11 +166,16 @@ function ClaimFooter() {
           </Box>
 
           <Box caption="Our Services" className="lg:col-span-5">
-            <div className="mt-3 grid gap-x-6 gap-y-2 text-[14.5px] sm:grid-cols-2">
-              {FOOTER_SERVICES.flat().map((l) => (
-                <Link key={l.label} href={l.href} className={link}>
-                  {l.label}
-                </Link>
+            <div className="mt-3 grid gap-x-6 gap-y-4 text-[14.5px] sm:grid-cols-2">
+              {FOOTER_SERVICES.map((g) => (
+                <div key={g.title} className="flex flex-col gap-2">
+                  <div className="caption">{g.title}</div>
+                  {g.links.map((l) => (
+                    <Link key={l.label} href={l.href} className={link}>
+                      {l.label}
+                    </Link>
+                  ))}
+                </div>
               ))}
             </div>
           </Box>

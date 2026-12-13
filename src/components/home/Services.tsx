@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { CUBES, Cube, Eyebrow, H2, Section } from "@/components/an";
-import { SERVICES, serviceSlug } from "@/content/home";
+import Link from "next/link";
+import { SERVICES, SERVICE_GROUPS, serviceSlug } from "@/content/home";
 
 export function Services() {
   const [svc, setSvc] = useState(0);
@@ -13,7 +14,15 @@ export function Services() {
     const sync = () => {
       const slug = window.location.hash.replace("#services-", "");
       const i = SERVICES.findIndex((x) => serviceSlug(x.title) === slug);
-      if (i >= 0) setSvc(i);
+      if (i < 0) return;
+      setSvc(i);
+      // Desktop: centre the chosen tab (its detail panel sits beside it). Mobile: jump to the detail panel below the list.
+      requestAnimationFrame(() => {
+        const desktop = window.innerWidth >= 1024;
+        document
+          .getElementById(desktop ? `svc-tab-${i}` : "svc-panel")
+          ?.scrollIntoView({ block: desktop ? "center" : "start" });
+      });
     };
     sync();
     window.addEventListener("hashchange", sync);
@@ -22,9 +31,6 @@ export function Services() {
 
   return (
     <Section id="services">
-      {SERVICES.map((x) => (
-        <span key={x.title} id={`services-${serviceSlug(x.title)}`} className="block scroll-mt-24" aria-hidden="true" />
-      ))}
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div className="flex flex-col gap-3">
           <Eyebrow>Our Services</Eyebrow>
@@ -38,31 +44,38 @@ export function Services() {
 
       <div className="mt-10 grid items-start gap-7 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <div role="tablist" aria-label="Our Services" aria-orientation="vertical" className="flex flex-col gap-2">
-          {SERVICES.map((x, i) => {
-            const on = i === svc;
-            return (
-              <button
-                key={x.title}
-                type="button"
-                role="tab"
-                id={`svc-tab-${i}`}
-                aria-selected={on}
-                aria-controls="svc-panel"
-                onClick={() => setSvc(i)}
-                className={`min-h-12 rounded-[12px] px-[18px] py-3.5 text-left text-[15px] font-semibold transition-colors ${
-                  on
-                    ? "bg-an-blue text-white shadow-[0_5px_0_var(--color-an-blue-deep)]"
-                    : "border border-an-line bg-an-surface text-an-navy hover:border-an-blue hover:text-an-blue"
-                }`}
-              >
-                {x.title}
-              </button>
-            );
-          })}
+          {SERVICE_GROUPS.map((g, gi) => (
+            <div key={g} className={`flex flex-col gap-2 ${gi > 0 ? "mt-4" : ""}`} role="presentation">
+              <div className="text-[12px] font-bold tracking-[.14em] text-an-blue uppercase">{g}</div>
+              {SERVICES.map((x, i) => {
+              if (x.group !== g) return null;
+              const on = i === svc;
+              return (
+                <button
+                  key={x.title}
+                  type="button"
+                  role="tab"
+                  id={`svc-tab-${i}`}
+                  aria-selected={on}
+                  aria-controls="svc-panel"
+                  onClick={() => setSvc(i)}
+                  className={`min-h-12 scroll-mt-28 rounded-[12px] px-[18px] py-3.5 text-left text-[15px] font-semibold transition-colors ${
+                    on
+                      ? "bg-an-blue text-white shadow-[0_5px_0_var(--color-an-blue-deep)]"
+                      : "border border-an-line bg-an-surface text-an-navy hover:border-an-blue hover:text-an-blue"
+                  }`}
+                >
+                  {x.title}
+                </button>
+              );
+            })}
+            </div>
+          ))}
         </div>
 
         <div
           id="svc-panel"
+          style={{ scrollMarginTop: 96 }}
           role="tabpanel"
           aria-labelledby={`svc-tab-${svc}`}
           className="an-card flex flex-col gap-4 !rounded-[24px] p-7 shadow-[0_12px_0_var(--color-an-ledge),0_40px_60px_-30px_rgba(10,79,214,.4)] sm:p-9 lg:sticky lg:top-24 lg:[transform:perspective(1400px)_rotateY(-4deg)]"
@@ -84,10 +97,10 @@ export function Services() {
               </li>
             ))}
           </ul>
-          {s.isRcm && (
-            <a href="#rcm" className="text-[15px] font-bold text-an-blue underline-offset-4 hover:underline">
-              See the full RCM lifecycle ↓
-            </a>
+          {s.link && (
+            <Link href={s.link.href} className="text-[15px] font-bold text-an-blue underline-offset-4 hover:underline">
+              {s.link.label}
+            </Link>
           )}
         </div>
       </div>
