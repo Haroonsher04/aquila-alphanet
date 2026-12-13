@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { type MouseEvent, useEffect, useRef, useState } from "react";
 import { PRODUCTS, PRODUCT_INK, PRODUCT_LINKS, PRODUCT_LOGO } from "@/content/products";
-import { serviceSlug } from "@/content/home";
+import { RCM_HREF, serviceSlug } from "@/content/home";
 import { TECHNOLOGIES } from "@/content/technologies";
 import { AlphaNetWordmark, anBtnNavy } from "./an";
 import { btnInk } from "./form";
@@ -26,19 +26,32 @@ function activeKey(path: string): NavKey {
 
 const NAV_PRODUCTS = PRODUCT_LINKS.map((l) => ({ ...l, name: PRODUCTS[l.key].name, ink: PRODUCT_INK[l.key].ink, logo: PRODUCT_LOGO[l.key] }));
 
-const NAV_SERVICES = [
-  { name: "Healthcare Software & EHR/PM Solutions", icon: "health" },
-  { name: "End-to-End Revenue Cycle Management (RCM)", icon: "rcm" },
-  { name: "EHR/PM Deployment, Customization & Re-branding", icon: "deploy" },
-  { name: "Cloud & DevOps Services", icon: "cloud" },
-  { name: "API & System Integration", icon: "api" },
-  { name: "AI & Workflow Automation", icon: "ai" },
-  { name: "UI/UX Design & Product Modernization", icon: "uiux" },
-  { name: "Branding & Logo Design", icon: "branding" },
-  { name: "Software Support & Maintenance", icon: "support" },
-];
+const svc = (name: string) => `/#services-${serviceSlug(name)}`;
 
-const NAV_SERVICES_LINKS = NAV_SERVICES.map((x) => ({ ...x, href: `/#services-${serviceSlug(x.name)}` }));
+const NAV_SERVICE_GROUPS = [
+  {
+    title: "Software Services",
+    items: [
+      { name: "Custom Software Development", icon: "code", href: svc("Custom Software Development") },
+      { name: "Mobile App Development", icon: "mobile", href: svc("Web & Mobile Application Development") },
+      { name: "Web App Development", icon: "web", href: svc("Web & Mobile Application Development") },
+      { name: "API & System Integration", icon: "api", href: svc("API & System Integration") },
+      { name: "UI/UX Design & Product Modernization", icon: "uiux", href: svc("UI/UX Design & Product Modernization") },
+      { name: "Software Support & Maintenance", icon: "support", href: svc("Software Support & Maintenance") },
+      { name: "Cloud & DevOps Services", icon: "cloud", href: svc("Cloud & DevOps Services") },
+      { name: "AI & Workflow Automation", icon: "ai", href: svc("AI & Workflow Automation") },
+      { name: "Branding & Logo Design", icon: "branding", href: svc("Branding & Logo Design") },
+    ],
+  },
+  {
+    title: "HealthCare Services",
+    items: [
+      { name: "HealthCare Software Solution (EHR/PM)", icon: "health", href: svc("Healthcare Software & EHR/PM Solutions") },
+      { name: "Credentialing Management Software Solution (CMS)", icon: "cred", href: "/products/credentialing" },
+      { name: "End-To-End Revenue Cycle Management (RCM)", icon: "rcm", href: RCM_HREF },
+    ],
+  },
+];
 
 const NAV_TECH = TECHNOLOGIES.map((x) => ({ name: x.name, icon: x.icon, tag: x.items.join(", "), href: `/#technologies-${x.slug}` }));
 
@@ -225,20 +238,24 @@ export function SiteHeader() {
               <Caret on={open === "services"} />
             </button>
             {open === "services" && (
-              <div className={`absolute top-full z-50 w-[min(640px,92vw)] pt-3 left-1/2 -translate-x-1/2`}>
+              <div className={`absolute top-full z-50 w-[min(720px,94vw)] pt-3 left-1/2 -translate-x-1/2`}>
                 <div className={t.panel}>
-                  <div className={t.panelHead}>Services</div>
                   <div className="grid sm:grid-cols-2">
-                    {NAV_SERVICES_LINKS.map((sv, i) => (
-                      <a
-                        key={sv.name}
-                        href={sv.href}
-                        onClick={() => setOpen(null)}
-                        className={`flex items-center gap-3 px-4 py-3 ${t.panelItem} ${i % 2 === 0 ? "sm:border-r" : ""} ${i < NAV_SERVICES.length - 1 ? "border-b" : ""}`}
-                      >
-                        <NavIcon name={sv.icon} className={iconInk} />
-                        <span className={t.itemName}>{sv.name}</span>
-                      </a>
+                    {NAV_SERVICE_GROUPS.map((g, gi) => (
+                      <div key={g.title} className={gi === 0 ? `border-b sm:border-b-0 sm:border-r ${t.panelItem.split(" ")[0]}` : ""}>
+                        <div className={t.panelHead}>{g.title}</div>
+                        {g.items.map((sv, i) => (
+                          <a
+                            key={sv.name}
+                            href={sv.href}
+                            onClick={() => setOpen(null)}
+                            className={`flex items-center gap-3 px-4 py-2.5 ${t.panelItem} ${i < g.items.length - 1 ? "border-b" : ""}`}
+                          >
+                            <NavIcon name={sv.icon} className={iconInk} />
+                            <span className={t.itemName}>{sv.name}</span>
+                          </a>
+                        ))}
+                      </div>
                     ))}
                   </div>
                 </div>
@@ -346,11 +363,16 @@ export function SiteHeader() {
             <Caret on={sub === "services"} />
           </button>
           <div className={`border-b pb-2 ${isAquila ? "border-dashed border-form" : "border-an-line"} ${sub === "services" ? "" : "hidden"}`}>
-            {NAV_SERVICES_LINKS.map((sv) => (
-              <a key={sv.name} href={sv.href} onClick={() => setMobile(false)} className={`flex items-center gap-3 py-2.5 text-[16px] font-semibold ${isAquila ? "text-ink" : "text-an-navy"}`}>
-                <NavIcon name={sv.icon} className={iconInk} />
-                {sv.name}
-              </a>
+            {NAV_SERVICE_GROUPS.map((g) => (
+              <div key={g.title}>
+                <div className={t.mobileCaption}>{g.title}</div>
+                {g.items.map((sv) => (
+                  <a key={sv.name} href={sv.href} onClick={() => setMobile(false)} className={`flex items-center gap-3 py-2.5 text-[16px] font-semibold ${isAquila ? "text-ink" : "text-an-navy"}`}>
+                    <NavIcon name={sv.icon} className={iconInk} />
+                    {sv.name}
+                  </a>
+                ))}
+              </div>
             ))}
           </div>
           <button

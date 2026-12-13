@@ -2,7 +2,7 @@ import { H2, Section } from "@/components/an";
 import { RCM } from "@/content/home";
 
 /** The 16-step RCM lifecycle, set as raised tiles on navy with their EDI transaction codes. */
-export function Rcm() {
+export function Rcm({ title = "End-to-End Revenue Cycle Management (RCM)" }: { title?: string } = {}) {
   const rows = RCM.map((r) => r.split("|") as [string, string?]);
 
   return (
@@ -10,7 +10,7 @@ export function Rcm() {
       <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <div className="flex flex-col gap-5 lg:sticky lg:top-28">
           <div className="text-[13px] font-semibold tracking-[.14em] text-an-cyan-soft uppercase">Revenue Cycle</div>
-          <H2 className="!text-[clamp(28px,3.2vw,38px)]">End-to-End Revenue Cycle Management (RCM)</H2>
+          <H2 className="!text-[clamp(28px,3.2vw,38px)]">{title}</H2>
           <p className="m-0 text-[16px] leading-[1.7] text-an-mist">
             We provide comprehensive Revenue Cycle Management services designed to optimize the complete financial
             lifecycle of healthcare organizations—from patient registration and insurance verification to claim
