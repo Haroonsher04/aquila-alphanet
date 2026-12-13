@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { Box, Caption, Check, Heading, Part, Ruled, btnInk, btnOutline, btnPaper } from "@/components/form";
+import { COMPETITORS, compareHref } from "@/content/compare";
 import { PRODUCTS, PRODUCT_INK, PRODUCT_LINKS, PRODUCT_LOGO, type ProductKey } from "@/content/products";
 import { AlphaNetProductView } from "./AlphaNetProductView";
 
@@ -154,6 +155,30 @@ function ClaimProductView({ productKey }: { productKey: ProductKey }) {
             </Ruled>
           </div>
         ))}
+      </Part>
+
+      {/* Comparisons */}
+      <Part label="Compare" className="pb-16">
+        <Heading as="h2">Compare Aquila EHR</Heading>
+        <p className="mt-3 mb-0 max-w-[70ch] text-[16px] leading-[1.65] text-graphite">
+          See how Aquila EHR/PMS lines up with other EHR and practice management systems on features, billing and pricing
+          model.
+        </p>
+        <div className="mt-5 grid gap-4 sm:grid-cols-3">
+          {COMPETITORS.map((c) => (
+            <Link
+              key={c.id}
+              href={compareHref(c)}
+              className="group flex flex-col border-2 border-form bg-paper p-4 hover:bg-form-tint sm:p-5"
+            >
+              <Caption>Comparison</Caption>
+              <span className="mt-2 text-[19px] leading-tight font-extrabold text-ink stretch-head">Aquila EHR vs {c.name}</span>
+              <span className="mt-auto pt-4 text-[14.5px] font-bold text-form underline-offset-4 group-hover:underline">
+                See comparison →
+              </span>
+            </Link>
+          ))}
+        </div>
       </Part>
 
       {/* Closing statement */}
