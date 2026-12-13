@@ -57,3 +57,6 @@ export const HOME_PRODUCTS = [
 /** URL-safe id for a service tab, used by the header menu (e.g. /#services-cloud-devops-services). */
 export const serviceSlug = (title: string) =>
   title.toLowerCase().replace(/&/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+/** Stand-alone RCM services page. */
+export const RCM_HREF = "/services/revenue-cycle-management";
