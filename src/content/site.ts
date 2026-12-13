@@ -1,3 +1,5 @@
+import { RCM_HREF, SERVICES, SERVICE_GROUPS, serviceHref } from "@/content/home";
+
 export const CONTACT = {
   address: "1001 S Main ST STE 600, KALISPELL, MT 59901",
   email: "sales@alphanetssolutions.com",
@@ -10,21 +12,14 @@ export const CONTACT = {
   website: "https://alphanetssolutions.com/",
 };
 
-export const FOOTER_SERVICES: { label: string; href: string }[][] = [
-  [
-    { label: "Healthcare Software & EHR/PM Solutions", href: "/#services" },
-    { label: "EHR/PM Deployment, Customization & Re-branding", href: "/#services" },
-    { label: "Cloud & DevOps Services", href: "/#services" },
-    { label: "API & System Integration", href: "/#services" },
-    { label: "AI & Workflow Automation", href: "/#services" },
-  ],
-  [
-    { label: "UI/UX Design & Product Modernization", href: "/#services" },
-    { label: "Branding & Logo Design", href: "/#services" },
-    { label: "Software Support & Maintenance", href: "/#services" },
-    { label: "End-to-End Revenue Cycle Management (RCM)", href: "/services/revenue-cycle-management" },
-  ],
-];
+/** Footer services, in the same groups and order as the header menu and home page. */
+export const FOOTER_SERVICES: { title: string; links: { label: string; href: string }[] }[] = SERVICE_GROUPS.map((g) => ({
+  title: g,
+  links: SERVICES.filter((x) => x.group === g).map((x) => ({
+    label: x.title,
+    href: x.icon === "rcm" ? RCM_HREF : serviceHref(x.title),
+  })),
+}));
 
 export const USEFUL_LINKS = [
   { label: "About Us", href: "/about" },
