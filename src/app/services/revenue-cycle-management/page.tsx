@@ -67,7 +67,7 @@ export default function RcmPage() {
         </div>
       </section>
 
-      <Rcm title="Our RCM Services Include" />
+      <Rcm title="Our RCM Services Include" showIntro={false} />
 
       <section className="claim px-gutter py-16">
         <div className="sheet lg:px-14">

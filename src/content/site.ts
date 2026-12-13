@@ -22,7 +22,7 @@ export const FOOTER_SERVICES: { label: string; href: string }[][] = [
     { label: "UI/UX Design & Product Modernization", href: "/#services" },
     { label: "Branding & Logo Design", href: "/#services" },
     { label: "Software Support & Maintenance", href: "/#services" },
-    { label: "End-to-End Revenue Cycle Management (RCM)", href: "/#rcm" },
+    { label: "End-to-End Revenue Cycle Management (RCM)", href: "/services/revenue-cycle-management" },
   ],
 ];
 
