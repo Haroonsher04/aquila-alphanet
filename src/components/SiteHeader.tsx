@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { type MouseEvent, useEffect, useRef, useState } from "react";
 import { PRODUCTS, PRODUCT_INK, PRODUCT_LINKS, PRODUCT_LOGO } from "@/content/products";
-import { RCM_HREF, serviceSlug } from "@/content/home";
+import { SERVICES, SERVICE_GROUPS, serviceHref } from "@/content/home";
 import { TECHNOLOGIES } from "@/content/technologies";
 import { AlphaNetWordmark, anBtnNavy } from "./an";
 import { btnInk } from "./form";
@@ -26,32 +26,10 @@ function activeKey(path: string): NavKey {
 
 const NAV_PRODUCTS = PRODUCT_LINKS.map((l) => ({ ...l, name: PRODUCTS[l.key].name, ink: PRODUCT_INK[l.key].ink, logo: PRODUCT_LOGO[l.key] }));
 
-const svc = (name: string) => `/#services-${serviceSlug(name)}`;
-
-const NAV_SERVICE_GROUPS = [
-  {
-    title: "Software Services",
-    items: [
-      { name: "Custom Software Development", icon: "code", href: svc("Custom Software Development") },
-      { name: "Mobile App Development", icon: "mobile", href: svc("Web & Mobile Application Development") },
-      { name: "Web App Development", icon: "web", href: svc("Web & Mobile Application Development") },
-      { name: "API & System Integration", icon: "api", href: svc("API & System Integration") },
-      { name: "UI/UX Design & Product Modernization", icon: "uiux", href: svc("UI/UX Design & Product Modernization") },
-      { name: "Software Support & Maintenance", icon: "support", href: svc("Software Support & Maintenance") },
-      { name: "Cloud & DevOps Services", icon: "cloud", href: svc("Cloud & DevOps Services") },
-      { name: "AI & Workflow Automation", icon: "ai", href: svc("AI & Workflow Automation") },
-      { name: "Branding & Logo Design", icon: "branding", href: svc("Branding & Logo Design") },
-    ],
-  },
-  {
-    title: "HealthCare Services",
-    items: [
-      { name: "HealthCare Software Solution (EHR/PM)", icon: "health", href: svc("Healthcare Software & EHR/PM Solutions") },
-      { name: "Credentialing Management Software Solution (CMS)", icon: "cred", href: "/products/credentialing" },
-      { name: "End-To-End Revenue Cycle Management (RCM)", icon: "rcm", href: RCM_HREF },
-    ],
-  },
-];
+const NAV_SERVICE_GROUPS = SERVICE_GROUPS.map((g) => ({
+  title: g,
+  items: SERVICES.filter((x) => x.group === g).map((x) => ({ name: x.title, icon: x.icon, href: serviceHref(x.title) })),
+}));
 
 const NAV_TECH = TECHNOLOGIES.map((x) => ({ name: x.name, icon: x.icon, tag: x.items.join(", "), href: `/#technologies-${x.slug}` }));
 
