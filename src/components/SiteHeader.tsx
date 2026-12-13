@@ -11,7 +11,7 @@ import { AlphaNetWordmark, anBtnNavy } from "./an";
 import { btnInk } from "./form";
 import { NavIcon } from "./NavIcon";
 
-type NavKey = "home" | "products" | "specialties" | "integrations" | "partners" | "about" | "contact" | "none";
+type NavKey = "home" | "products" | "specialties" | "integrations" | "partners" | "pricing" | "about" | "contact" | "none";
 
 function activeKey(path: string): NavKey {
   if (path === "/") return "home";
@@ -19,6 +19,7 @@ function activeKey(path: string): NavKey {
   if (path.startsWith("/specialties")) return "specialties";
   if (path.startsWith("/integrations")) return "integrations";
   if (path.startsWith("/channel-partners")) return "partners";
+  if (path.startsWith("/pricing")) return "pricing";
   if (path.startsWith("/about")) return "about";
   if (path.startsWith("/contact")) return "contact";
   return "none";
@@ -42,7 +43,7 @@ const THEMES = {
   alphanet: {
     header: "sticky top-0 z-50 border-b border-an-line bg-[rgb(4_7_15/0.78)] backdrop-blur-[10px]",
     navItem: (on: boolean) =>
-      `relative rounded-[10px] px-3 py-2 text-[15px] font-medium hover:text-an-blue ${on ? "text-an-blue" : "text-an-navy"}`,
+      `relative rounded-[10px] whitespace-nowrap px-2 py-2 text-[14px] font-medium hover:text-an-blue min-[1240px]:px-3 min-[1240px]:text-[15px] ${on ? "text-an-blue" : "text-an-navy"}`,
     cta: `${anBtnNavy} ml-3 !px-5 !py-2.5`,
     panel: "an-card overflow-hidden !rounded-[18px] shadow-[0_18px_40px_rgba(11,31,75,.14)]",
     panelHead: "border-b border-an-line px-4 py-2.5 text-[12px] font-bold tracking-[.14em] text-an-blue uppercase",
@@ -60,8 +61,8 @@ const THEMES = {
   claim: {
     header: "claim sticky top-0 z-50 border-b-2 border-form bg-paper/95 backdrop-blur-[6px]",
     navItem: (on: boolean) =>
-      `relative px-3 py-2 text-[15px] font-semibold stretch-head text-ink hover:text-form ${
-        on ? "after:absolute after:inset-x-3 after:-bottom-[1px] after:h-[2px] after:bg-form" : ""
+      `relative whitespace-nowrap px-2 py-2 text-[14px] font-semibold stretch-head text-ink hover:text-form min-[1240px]:px-3 min-[1240px]:text-[15px] ${
+        on ? "after:absolute after:inset-x-2 min-[1240px]:after:inset-x-3 after:-bottom-[1px] after:h-[2px] after:bg-form" : ""
       }`,
     cta: `${btnInk} ml-3 !px-5 !py-2.5 !text-[15px]`,
     panel: "border-2 border-form bg-paper shadow-[0_18px_40px_rgba(23,35,63,.14)]",
@@ -281,6 +282,9 @@ export function SiteHeader() {
           <Link href="/channel-partners" className={navItem(active === "partners")}>
             Channel Partners
           </Link>
+          <Link href="/pricing" className={navItem(active === "pricing")}>
+            Pricing
+          </Link>
           <Link href="/about" className={navItem(active === "about")}>
             About Us
           </Link>
@@ -378,6 +382,9 @@ export function SiteHeader() {
           </Link>
           <Link href="/channel-partners" className={mobileLink}>
             Channel Partners
+          </Link>
+          <Link href="/pricing" className={mobileLink}>
+            Pricing
           </Link>
           <Link href="/about" className={mobileLink}>
             About Us

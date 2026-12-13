@@ -21,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page(RCM_HREF, 0.8),
     page("/integrations", 0.8),
     ...COMPETITORS.map((c) => page(compareHref(c), 0.7)),
+    page("/pricing", 0.8),
     page("/about", 0.6),
     page("/contact", 0.7),
     page("/channel-partners", 0.5),
