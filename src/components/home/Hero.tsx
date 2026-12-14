@@ -9,7 +9,7 @@ const STATS = [
   { v: "11+", l: "Years Exp", tone: "text-an-navy" },
   { v: "99.8%", l: "Client Retention", tone: "text-an-blue" },
   { v: "50+", l: "Enterprise Apps Delivered", tone: "text-an-cyan" },
-  { v: "3", l: "In-house Products", tone: "text-an-navy" },
+  { v: "4", l: "In-house Products", tone: "text-an-navy" },
 ];
 
 function Clock() {

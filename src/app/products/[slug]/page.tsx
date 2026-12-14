@@ -25,10 +25,15 @@ const PRODUCT_SEO: Record<string, { title: string; description: string }> = {
     description:
       "Provider credentialing software for credentials, payer enrollment, expiration tracking and compliance documentation, built by AlphaNets Solutions.",
   },
-  ticketing: {
-    title: "Ticketing Management System | Help Desk & Support Software",
+  salesforce: {
+    title: "Healthcare Salesforce Solutions | Ticketing, Scrum & Team Chat",
     description:
-      "Help desk and ticketing software for support teams: ticket routing, SLAs and escalation, customer responses and analytics, built by AlphaNets Solutions.",
+      "Log tickets, run Scrum workflows for software teams, chat as a team, assign work and track progress in one platform, built by AlphaNets Solutions.",
+  },
+  erp: {
+    title: "ERP Software for Every Business | AlphaNets Solutions",
+    description:
+      "Cloud ERP for businesses of any size: finance and accounting, HR and payroll, inventory, purchasing, sales and real-time reports in one system.",
   },
 };
 

@@ -1,7 +1,7 @@
 // Ported verbatim from design_handoff_alphanet_website/Product.dc.html (`P` object).
 export type FeatureGroup = { t: string; d: string; items: string[]; note: string };
 export type FeatureSection = { cat: string; d?: string; groups: FeatureGroup[] };
-export type ProductKey = "aquila" | "credentialing" | "ticketing";
+export type ProductKey = "aquila" | "credentialing" | "salesforce" | "erp";
 export type Product = {
   name: string;
   accent: string;
@@ -112,30 +112,59 @@ export const PRODUCTS: Record<ProductKey, Product> = {
       ]
     },
 
-    ticketing: {
-      name: 'Ticketing Management System', accent: '#4BE3A6', glow: 'rgba(75,227,166,.24)', spot: 'rgba(75,227,166,.12)',
-      tagline: 'Centralized support, service management, and issue resolution platform',
+    salesforce: {
+      name: 'Healthcare Salesforce Solutions', accent: '#4BE3A6', glow: 'rgba(75,227,166,.24)', spot: 'rgba(75,227,166,.12)',
+      tagline: 'Ticket logging, Scrum workflow and team communication in one platform',
       intro: [
-        'The Ticketing Management System is a centralized support and service-management platform designed to help organizations efficiently receive, organize, assign, track, prioritize, and resolve customer and internal support requests.',
-        'It provides complete visibility into support operations while improving communication, accountability, response times, and issue resolution across teams.'
+        'Healthcare Salesforce Solutions is one platform where your teams log tickets, run Scrum workflows for software development, talk through built-in chat, assign work and track progress from the first request to the final release.',
+        'Support requests, development tasks and team conversations stay together, so everyone can see what is being worked on, who owns it and how far along it is.'
       ],
-      badges: ['SLA monitoring', 'Automated routing', 'Support analytics'],
-      closingKicker: 'Ticketing Management System',
-      closing: ['The Ticketing Management System helps organizations deliver more organized, measurable, and responsive support while maintaining accountability across every customer and internal service request.'],
+      badges: ['Ticket logging', 'Scrum workflow', 'Team chat', 'Progress tracking'],
+      closingKicker: 'Healthcare Salesforce Solutions',
+      closing: ['Healthcare Salesforce Solutions keeps tickets, sprints and conversations in one place, so teams deliver faster with full visibility and clear ownership.'],
       sections: [
         { cat: 'Tickets', groups: [
-          G('Ticket Creation & Management', '', 'Ticket creation with unique ticket numbers|Ticket categorization and issue descriptions|File and document attachments|Priority assignment and status tracking|Department and support-agent assignment|Internal notes and customer responses|Complete ticket activity history'),
-          G('Ticket Assignment & Routing', '', 'Manual and automated ticket assignment|Department-based routing|Team and individual agent assignment|Ticket reassignment and ownership tracking|Escalation workflows for critical or overdue issues'),
-          G('Status & Priority Management', '', 'Configurable stages such as New, Open, In Progress, Pending, Waiting for Customer, Resolved, and Closed|Priority levels to identify urgent and business-critical requests|Clear ownership and progress visibility throughout the ticket lifecycle')
+          G('Ticket Logging', 'Log every request, issue or task in one place.', 'Create tickets with unique ticket numbers|Categories and issue descriptions|Priority levels|File and screenshot attachments|Tickets from support, clients or internal teams|Complete ticket history'),
+          G('Assignment & Ownership', 'Make sure every ticket has a clear owner.', 'Assign tickets to teams or individuals|Reassign and hand over work|Ownership tracking|Workload view by team member|Due dates')
         ]},
-        { cat: 'Communication & SLA', groups: [
-          G('Customer & Internal Communication', '', 'Customer replies and agent responses|Internal staff notes|File attachments and supporting evidence|Activity timeline and communication history|Email and in-system notifications|Status-change communication'),
-          G('SLA & Escalation Management', '', 'Response-time tracking|Resolution-time tracking|SLA monitoring|Escalation alerts|Overdue-ticket identification|Priority escalation and follow-up management')
+        { cat: 'Scrum Workflow', groups: [
+          G('Scrum for Software Teams', 'Run your software team’s Scrum flow right next to the tickets that drive it.', 'Product backlog|Sprint planning|Sprint boards|User stories and tasks|Convert tickets into sprint tasks|Sprint review'),
+          G('Progress Tracking', 'See where every ticket and task stands at a glance.', 'Configurable stages such as To Do, In Progress, In Review and Done|Progress tracking per ticket, task and sprint|Status-change history|Overdue and blocked items')
         ]},
-        { cat: 'Insight & Automation', groups: [
-          G('Dashboard & Analytics', '', 'Open, pending, resolved, and closed ticket dashboards|Tickets by department, category, priority, or agent|Average response and resolution times|High-priority and overdue ticket monitoring|SLA performance and support trend reporting|Agent and team productivity visibility'),
-          G('Knowledge & Issue Tracking', '', 'Identification of recurring product or operational issues|Known-issue tracking|Issue categorization and trend analysis|Support history for future troubleshooting|Insights that help improve product quality and reduce repeated requests'),
-          G('Notifications & Workflow Automation', '', 'Automatic ticket acknowledgments|Assignment notifications|Status-change notifications|Escalation alerts|Customer follow-up reminders|Resolution notifications|Overdue-ticket reminders')
+        { cat: 'Communication', groups: [
+          G('Team Chat', 'Talk to your team without leaving the platform.', 'Built-in team chat|One-to-one and group conversations|File sharing'),
+          G('Ticket Discussions & Updates', 'Keep every conversation attached to the work it is about.', 'Comments on tickets and tasks|Internal notes|Mentions|Notifications on assignment and status changes|Communication history')
+        ]},
+        { cat: 'Insight', groups: [
+          G('Dashboards & Reports', 'Track how your teams are performing.', 'Open, in-progress and closed tickets|Tickets by team, priority or assignee|Sprint progress|Response and resolution times')
+        ]}
+      ]
+    },
+    erp: {
+      name: 'ERP', accent: '#F5A524', glow: 'rgba(245,165,36,.24)', spot: 'rgba(245,165,36,.12)',
+      tagline: 'Enterprise resource planning for every kind of business',
+      intro: [
+        'Our ERP is an enterprise resource planning platform that brings finance, people, inventory, purchasing and sales into one connected system for businesses of any type and size.',
+        'It replaces scattered spreadsheets and separate tools with shared data, clear workflows and real-time reports, so teams work faster and leaders make better decisions.'
+      ],
+      badges: ['Finance & accounting', 'HR & payroll', 'Inventory', 'Reporting'],
+      closingKicker: 'ERP',
+      closing: ['Our ERP gives every department one source of truth, configured around how your business works.'],
+      sections: [
+        { cat: 'Finance & Sales', groups: [
+          G('Finance & Accounting', '', 'General ledger|Accounts payable|Accounts receivable|Invoicing and billing|Expense management|Bank reconciliation|Financial statements'),
+          G('Sales & Customers', '', 'Customer records|Quotes and sales orders|Invoices and payments|Sales tracking')
+        ]},
+        { cat: 'People', groups: [
+          G('HR & Payroll', '', 'Employee records|Attendance and leave|Payroll processing|Departments and roles')
+        ]},
+        { cat: 'Operations', groups: [
+          G('Inventory Management', '', 'Products and stock levels|Multiple warehouses|Stock movements|Low-stock alerts'),
+          G('Purchasing & Vendors', '', 'Vendor records|Purchase requests|Purchase orders|Goods receiving')
+        ]},
+        { cat: 'Insight & Control', groups: [
+          G('Dashboards & Reporting', '', 'Real-time dashboards|Financial reports|Sales, inventory and HR reports|Export to Excel and PDF'),
+          G('Users & Security', '', 'Role-based access|User management|Activity logs|Cloud-based access')
         ]}
       ]
     }
@@ -152,7 +181,8 @@ export type ProductLink = {
 export const PRODUCT_LINKS: ProductLink[] = [
   { key: "aquila", slug: "aquila-ehr", href: "/products/aquila-ehr", tag: "EHR, practice management, patient engagement, billing and RCM in one platform." },
   { key: "credentialing", slug: "credentialing", href: "/products/credentialing", tag: "Provider credentials, payer enrollment and compliance tracking." },
-  { key: "ticketing", slug: "ticketing", href: "/products/ticketing", tag: "Centralized support, service management and issue resolution." },
+  { key: "salesforce", slug: "healthcare-salesforce-solutions", href: "/products/healthcare-salesforce-solutions", tag: "Ticket logging, Scrum workflow, team chat and progress tracking." },
+  { key: "erp", slug: "erp", href: "/products/erp", tag: "Finance, HR, inventory, purchasing and sales in one system." },
 ];
 
 /** Product logos in /public/brand; products without one fall back to their ink swatch. */
@@ -169,5 +199,6 @@ export const productBySlug = (slug: string) => PRODUCT_LINKS.find((l) => l.slug 
 export const PRODUCT_INK: Record<ProductKey, { ink: string; tint: string }> = {
   aquila: { ink: "#D3343B", tint: "#FDF3F2" },
   credentialing: { ink: "#2F5D9E", tint: "#F1F5FB" },
-  ticketing: { ink: "#1D6E74", tint: "#EFF7F7" },
+  salesforce: { ink: "#1D6E74", tint: "#EFF7F7" },
+  erp: { ink: "#8A5A00", tint: "#FBF6EC" },
 };
