@@ -65,7 +65,8 @@ export const MARQUEE = ['HL7', 'FHIR', 'EDI', '837P · 837I · 837D', '999 · 27
 
 export const HOME_PRODUCTS = [
   { name: 'Credentialing Management System', tag: 'Centralized healthcare credentialing platform for provider credentials, enrollment and compliance documentation.', href: '/products/credentialing', accent: '#8B7CFF', spot: 'rgba(139,124,255,.15)', mods: ['Provider profiles', 'Payer enrollment', 'Expiration tracking'] },
-  { name: 'Ticketing Management System', tag: 'Centralized support, service management, and issue resolution platform.', href: '/products/ticketing', accent: '#4BE3A6', spot: 'rgba(75,227,166,.13)', mods: ['Routing', 'SLA & escalation', 'Analytics'] }
+  { name: 'Healthcare Salesforce Solutions', tag: 'Log tickets, run Scrum workflows, chat as a team and track progress in one platform.', href: '/products/healthcare-salesforce-solutions', accent: '#4BE3A6', spot: 'rgba(75,227,166,.13)', mods: ['Ticket logging', 'Scrum workflow', 'Team chat'] },
+  { name: 'ERP', tag: 'Enterprise resource planning for every kind of business: finance, HR, inventory, purchasing and sales.', href: '/products/erp', accent: '#F5A524', spot: 'rgba(245,165,36,.13)', mods: ['Finance', 'HR & payroll', 'Inventory'] }
 ];
 
 /** URL-safe id for a service tab, used by the header menu (e.g. /#services-cloud-devops-services). */
