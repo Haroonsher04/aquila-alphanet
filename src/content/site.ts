@@ -22,6 +22,9 @@ export const FOOTER_SERVICES: { title: string; links: { label: string; href: str
 }));
 
 export const USEFUL_LINKS = [
+  { label: "Specialties", href: "/specialties" },
+  { label: "Integrations", href: "/integrations" },
+  { label: "Pricing", href: "/pricing" },
   { label: "About Us", href: "/about" },
   { label: "Contact Us", href: "/contact" },
   { label: "Privacy Policy", href: "/privacy-policy" },
