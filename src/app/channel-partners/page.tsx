@@ -38,6 +38,11 @@ export default function ChannelPartnersPage() {
             </div>
             <Box caption={p.role}>
               <h2 className="m-0 mt-3 text-[clamp(34px,4vw,56px)] leading-[.95] font-black text-ink uppercase stretch-display">{p.name}</h2>
+              {(p.title || p.company) && (
+                <p className="mt-3 mb-0 text-[17px] font-bold text-form stretch-head">
+                  {[p.title, p.company].filter(Boolean).join(" · ")}
+                </p>
+              )}
               {p.bio.map((para, j) => (
                 <p key={j} className={`${j === 0 ? "mt-5" : "mt-4"} mb-0 max-w-[66ch] text-[16px] leading-[1.7] text-graphite`}>
                   {para}
