@@ -102,3 +102,32 @@ export const RCM_TIERS: { level: string; collections: string; fee: string }[] = 
   { level: "Level 2", collections: "$50,000 – $99,999", fee: "2.99%" },
   { level: "Level 3", collections: "$100,000+", fee: "1.99%" },
 ];
+
+/** Partner / billing-company pricing: discussed case by case on the services needed. */
+export const CUSTOM_PLANS: {
+  name: string;
+  summary: string;
+  points: string[];
+  cta: { label: string; href: string };
+  more?: { label: string; href: string };
+}[] = [
+  {
+    name: "Channel Partners",
+    summary: "Resell or refer Aquila EHR/PMS to practices in your network.",
+    points: [
+      "Partner pricing discussed on the practices you bring and the services they need",
+      "Help US medical practices adopt Aquila EHR/PMS",
+    ],
+    cta: { label: "Become a Partner", href: "/contact" },
+    more: { label: "Channel Partners", href: "/channel-partners" },
+  },
+  {
+    name: "Billing Companies",
+    summary: "Run your billing clients on Aquila EHR/PMS.",
+    points: [
+      "Pricing discussed on the number of practices, providers and modules you need",
+      "Claims, ERA posting, denial management and reports for your clients",
+    ],
+    cta: { label: "Discuss Pricing", href: "/contact" },
+  },
+];
