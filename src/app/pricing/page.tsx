@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Eyebrow, H2, Section, anBtnBlue, anBtnWhite } from "@/components/an";
 import { JsonLd } from "@/components/JsonLd";
-import { RCM_HREF } from "@/content/home";
-import { ADD_ONS, BUNDLE, PLANS, RCM_TIERS, SERVICES_FEES, type Plan } from "@/content/pricing";
+import { RCM_HREF, SERVICES, serviceHref } from "@/content/home";
+import { ADD_ONS, BUNDLE, CUSTOM_PLANS, PLANS, RCM_TIERS, SERVICES_FEES, type Plan } from "@/content/pricing";
 import { breadcrumbJsonLd, pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
@@ -172,6 +172,88 @@ export default function PricingPage() {
           <Link href={RCM_HREF} className={anBtnWhite}>
             See Our RCM Services
           </Link>
+        </div>
+      </Section>
+
+      <Section id="custom-pricing">
+        <div className="flex flex-col gap-3">
+          <Eyebrow>Partners & Billing Companies</Eyebrow>
+          <H2 className="text-an-navy">Custom Pricing Based on Your Needs</H2>
+          <p className="m-0 max-w-[70ch] text-[16px] leading-[1.65] text-an-slate">
+            Working with Aquila EHR/PMS as a partner or serving many practices? We put together a pricing plan around the
+            services you need.
+          </p>
+        </div>
+
+        <div className="mt-8 grid gap-5 md:grid-cols-2">
+          {CUSTOM_PLANS.map((c) => (
+            <div key={c.name} className="an-card flex flex-col !rounded-[20px] p-6 sm:p-7">
+              <h3 className="m-0 font-display text-[22px] font-extrabold text-an-navy">{c.name}</h3>
+              <p className="mt-2 mb-0 text-[15px] leading-[1.6] text-an-slate">{c.summary}</p>
+              <ul className="m-0 mt-4 flex list-none flex-col gap-2 p-0">
+                {c.points.map((pt) => (
+                  <li key={pt} className="flex gap-2 text-[14.5px] leading-[1.5] text-an-slate">
+                    <Check />
+                    <span>{pt}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-auto pt-6">
+                <div className="mb-4 font-display text-[24px] font-extrabold text-an-navy">Custom pricing</div>
+                <div className="flex flex-wrap gap-3">
+                  <Link href={c.cta.href} className={anBtnBlue}>
+                    {c.cta.label}
+                  </Link>
+                  {c.more && (
+                    <Link href={c.more.href} className={anBtnWhite}>
+                      {c.more.label}
+                    </Link>
+                  )}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      <Section id="software-services-pricing" tone="ice">
+        <div className="flex flex-col gap-3">
+          <Eyebrow>Software Services</Eyebrow>
+          <H2 className="text-an-navy">Software Development Services Pricing</H2>
+        </div>
+
+        <div className="an-card mt-8 grid gap-8 !rounded-[20px] p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+          <div>
+            <div className="font-display text-[28px] leading-tight font-extrabold text-an-navy">
+              Priced on your project scope and requirements
+            </div>
+            <p className="mt-3 mb-0 text-[16px] leading-[1.65] text-an-slate">
+              Every software project is different, so we price each one on what it needs: features, integrations,
+              platforms, timeline and ongoing support. Tell us about your project and we will send a written scope and
+              quote.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link href="/#estimate" className={anBtnBlue}>
+                Get a Project Estimate
+              </Link>
+              <Link href="/contact" className={anBtnWhite}>
+                Contact Us
+              </Link>
+            </div>
+          </div>
+          <div>
+            <div className="text-[12px] font-bold tracking-[.12em] text-an-blue uppercase">Services</div>
+            <ul className="m-0 mt-3 grid list-none gap-2 p-0 sm:grid-cols-2">
+              {SERVICES.filter((x) => x.group === "Software Services").map((x) => (
+                <li key={x.title}>
+                  <a href={serviceHref(x.title)} className="flex gap-2 text-[14.5px] leading-[1.5] text-an-slate hover:text-an-blue">
+                    <Check />
+                    <span>{x.title}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </Section>
     </main>
