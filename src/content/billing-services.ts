@@ -1,3 +1,5 @@
+import { lowerName } from "@/lib/text";
+
 /** Specialty billing service pages under /services/<slug> (outsourced billing by the RCM team). */
 export type BillingService = {
   slug: string;
@@ -147,10 +149,10 @@ const COST =
   "We charge a percentage of monthly collections: 3.99% up to $49,999, 2.99% from $50,000 to $99,999 and 1.99% from $100,000.";
 const std = (name: string, specific: { q: string; a: string }[]) => [
   {
-    q: `What does your ${name.toLowerCase()} service include?`,
+    q: `What does your ${lowerName(name)} service include?`,
     a: "Eligibility and benefits checks, coding, claim scrubbing and submission, payment posting, denial management, appeals, A/R follow-up and monthly reporting.",
   },
-  { q: `How much does outsourced ${name.toLowerCase()} cost?`, a: COST },
+  { q: `How much does outsourced ${lowerName(name)} cost?`, a: COST },
   ...specific,
 ];
 
