@@ -192,6 +192,192 @@ export const SPECIALTIES: Specialty[] = [
       "Cosmetic procedures handled as self-pay with clear patient estimates",
     ],
   },
+  {
+    id: "aba-therapy",
+    billingSlug: "aba-therapy-billing",
+    name: "ABA Therapy",
+    intro:
+      "ABA therapy runs on recurring sessions, treatment goals and authorizations, with services delivered by BCBAs, BCaBAs and RBTs.",
+    ehr: [
+      "Intake and assessment templates configured for ABA programs",
+      "Treatment plans with goals linked to session notes",
+      "Session notes by rendering provider (BCBA, BCaBA, RBT)",
+      "Recurring session scheduling and authorization tracking",
+    ],
+    billing: [
+      "Adaptive behavior codes (CPT 97151–97158) billed in 15-minute units",
+      "Authorization tracking by client, code, units and date range",
+      "Rendering provider rules matched to each payer",
+      "Medicaid, managed Medicaid and commercial claims",
+    ],
+  },
+  {
+    id: "dme",
+    billingSlug: "dme-billing",
+    name: "DME",
+    intro:
+      "Durable medical equipment suppliers depend on complete orders and documentation, and on recurring rental claims going out on time.",
+    ehr: [
+      "Patient and referring provider records",
+      "Document management for written orders, proof of delivery and medical-necessity records",
+      "Scheduling for deliveries, fittings and follow-ups",
+      "Configurable intake forms for each equipment type",
+    ],
+    billing: [
+      "HCPCS Level II coding with modifiers such as NU, RR and KX",
+      "Prior authorization where the payer requires it",
+      "Rental, capped rental and purchase billing",
+      "Medicare DME MAC, Medicaid and commercial claims",
+    ],
+  },
+  {
+    id: "chiropractic",
+    billingSlug: "chiropractic-billing",
+    name: "Chiropractic",
+    intro:
+      "Chiropractic care needs clear documentation of spinal regions treated and progress under an active treatment plan.",
+    ehr: [
+      "SOAP note templates by spinal region",
+      "Treatment plans with visit counts and re-exam dates",
+      "Progress tracking across visits",
+      "Personal injury and workers' compensation case documentation",
+    ],
+    billing: [
+      "Chiropractic manipulative treatment codes (CPT 98940–98942)",
+      "Medicare AT, GA and GZ modifiers for active versus maintenance care",
+      "Timed therapy codes under the 8-minute rule",
+      "Visit-limit and benefit tracking per patient",
+    ],
+  },
+  {
+    id: "home-health-hospice",
+    billingSlug: "home-health-hospice-billing",
+    name: "Home Health & Hospice",
+    intro:
+      "Home health and hospice care happens in the patient's home, with strict Medicare deadlines for notices, certifications and claims.",
+    ehr: [
+      "Referral intake and admission records",
+      "Care plans and visit notes",
+      "Document management for physician orders, certifications and recertifications",
+      "Visit scheduling for clinical staff",
+    ],
+    billing: [
+      "Home health NOA and hospice NOE filed within 5 calendar days",
+      "Home health 30-day PDGM periods and final claims",
+      "Hospice levels of care, benefit periods and recertifications",
+      "Institutional claims (UB-04 / 837I)",
+    ],
+  },
+  {
+    id: "dental",
+    billingSlug: "dental-billing",
+    name: "Dental",
+    intro: "Dental practices bill dental plans with CDT codes and attachments, and sometimes bill medical plans for dental procedures.",
+    ehr: [
+      "Patient intake and medical history",
+      "Treatment and procedure notes",
+      "Document management for X-rays, periodontal charts and narratives",
+      "Appointment scheduling and reminders",
+    ],
+    billing: [
+      "Insurance verification and benefits breakdowns",
+      "CDT coding and ADA claims",
+      "Pre-authorizations and claim attachments",
+      "Medical insurance billing for eligible dental procedures",
+    ],
+  },
+  {
+    id: "physical-therapy",
+    billingSlug: "physical-occupational-therapy-billing",
+    name: "Physical & Occupational Therapy",
+    intro: "Therapy practices document evaluations, plans of care and timed treatment minutes for every visit.",
+    ehr: [
+      "PT and OT evaluation templates",
+      "Plans of care with goals and certification dates",
+      "Daily notes with timed treatment minutes",
+      "Progress reports and re-evaluations",
+    ],
+    billing: [
+      "Evaluation codes (CPT 97161–97163, 97165–97167)",
+      "Timed codes billed under the 8-minute rule",
+      "GP, GO, CQ and CO modifiers",
+      "KX modifier at the Medicare therapy threshold",
+    ],
+  },
+  {
+    id: "asc-anesthesia",
+    billingSlug: "asc-anesthesia-billing",
+    name: "ASC & Anesthesia",
+    intro:
+      "Ambulatory surgery centers and anesthesia providers bill procedures, implants and anesthesia time, each under its own rules.",
+    ehr: [
+      "Pre-operative assessment templates",
+      "Procedure and operative notes",
+      "Anesthesia records with start and end times",
+      "Document management for consents and implant records",
+    ],
+    billing: [
+      "Anesthesia base, time and modifying units with ASA codes",
+      "Anesthesia modifiers (AA, QK, QX, QY, QZ) and physical status modifiers",
+      "ASC facility claims with multiple-procedure rules",
+      "Implants and supplies billed where payers allow",
+    ],
+  },
+  {
+    id: "ambulance-ems",
+    billingSlug: "ambulance-ems-billing",
+    name: "Ambulance & EMS",
+    intro:
+      "Ambulance services bill each transport by level of service and mileage, and need medical-necessity documentation for every trip.",
+    ehr: [
+      "Patient and trip records",
+      "Document management for run reports and physician certification statements",
+      "Facility and contract account records",
+      "Configurable intake forms for transport requests",
+    ],
+    billing: [
+      "Level-of-service codes (HCPCS A0426–A0429) and mileage (A0425)",
+      "Origin and destination modifiers",
+      "Physician certification statements for non-emergency transports",
+      "Medicare, Medicaid, facility and patient billing",
+    ],
+  },
+  {
+    id: "cardiology",
+    billingSlug: "cardiology-billing",
+    name: "Cardiology",
+    intro: "Cardiology combines office visits with diagnostic tests, procedures and device monitoring, many needing prior authorization.",
+    ehr: [
+      "Cardiac assessment and follow-up templates",
+      "Orders and results for echo, stress tests and Holter monitoring",
+      "Medication management and referrals",
+      "Device check and remote monitoring documentation",
+    ],
+    billing: [
+      "Echocardiography, stress test and Holter coding",
+      "Professional and technical components (modifiers 26 and TC)",
+      "Device interrogation and remote monitoring codes",
+      "Prior authorization for imaging and procedures",
+    ],
+  },
+  {
+    id: "lab-pathology",
+    billingSlug: "lab-pathology-billing",
+    name: "Lab & Pathology",
+    intro: "Labs bill many tests per order, each needing a valid diagnosis, the right CPT code and the lab's CLIA number.",
+    ehr: [
+      "Test order intake from referring providers",
+      "Patient and referring provider records",
+      "Document management for requisitions and results",
+      "Client account records",
+    ],
+    billing: [
+      "Lab and pathology CPT coding, including panels",
+      "CLIA number and QW modifier on claims",
+      "Medical-necessity checks against NCDs and LCDs, with ABNs",
+      "Professional and technical components (modifiers 26 and TC)",
+    ],
+  },
 ];
 
 /** Each specialty's own page, e.g. /specialties/wound-care-ehr. */
