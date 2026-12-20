@@ -5,13 +5,14 @@ export type Specialty = {
   intro: string;
   ehr: string[];
   billing: string[];
-  /** Search term for billing services when it differs from the name (e.g. "Mental Health"). */
-  billingTerm?: string;
+  /** Slug of the matching billing service page under /services/. */
+  billingSlug?: string;
 }
 
 export const SPECIALTIES: Specialty[] = [
   {
     id: "wound-care",
+    billingSlug: "wound-care-billing",
     name: "Wound Care",
     intro:
       "Wound care depends on precise, visit-by-visit documentation. Payers expect to see measurable progress before they pay for debridements and skin substitutes.",
@@ -30,8 +31,8 @@ export const SPECIALTIES: Specialty[] = [
   },
   {
     id: "behavioral-health",
+    billingSlug: "mental-health-billing",
     name: "Behavioral Health",
-    billingTerm: "Mental Health",
     intro:
       "Behavioral health runs on time-based sessions, treatment plans and authorizations, with extra care for the privacy of sensitive records.",
     ehr: [
@@ -49,6 +50,7 @@ export const SPECIALTIES: Specialty[] = [
   },
   {
     id: "urgent-care",
+    billingSlug: "urgent-care-billing",
     name: "Urgent Care",
     intro: "Urgent care needs speed: walk-in patients, short visits and high daily volume, with eligibility confirmed before the patient is seen.",
     ehr: [
@@ -66,6 +68,7 @@ export const SPECIALTIES: Specialty[] = [
   },
   {
     id: "family-medicine",
+    billingSlug: "primary-care-billing",
     name: "Family Medicine",
     intro: "Family medicine covers every age, from newborn visits to geriatric care, with a strong focus on prevention and long-term relationships.",
     ehr: [
@@ -83,6 +86,7 @@ export const SPECIALTIES: Specialty[] = [
   },
   {
     id: "internal-medicine",
+    billingSlug: "primary-care-billing",
     name: "Internal Medicine",
     intro: "Internal medicine manages complex adults with several chronic conditions, which means careful documentation and risk-adjusted coding.",
     ehr: [
@@ -100,6 +104,7 @@ export const SPECIALTIES: Specialty[] = [
   },
   {
     id: "podiatry",
+    billingSlug: "podiatry-billing",
     name: "Podiatry",
     intro: "Podiatry billing has its own rules for routine foot care, diabetic patients and orthotics, so documentation has to match them exactly.",
     ehr: [
@@ -117,6 +122,7 @@ export const SPECIALTIES: Specialty[] = [
   },
   {
     id: "psychiatry",
+    billingSlug: "psychiatry-billing",
     name: "Psychiatry",
     intro: "Psychiatry combines medical visits with psychotherapy and prescribing of controlled medications, and each part is documented and billed differently.",
     ehr: [
@@ -134,6 +140,7 @@ export const SPECIALTIES: Specialty[] = [
   },
   {
     id: "neurology",
+    billingSlug: "neurology-billing",
     name: "Neurology",
     intro: "Neurology relies on diagnostic testing and specialized procedures, many of which need prior authorization.",
     ehr: [
@@ -151,6 +158,7 @@ export const SPECIALTIES: Specialty[] = [
   },
   {
     id: "pain-management",
+    billingSlug: "pain-management-billing",
     name: "Pain Management",
     intro: "Pain management combines interventional procedures with careful oversight of controlled medications, both of which payers review closely.",
     ehr: [
@@ -168,6 +176,7 @@ export const SPECIALTIES: Specialty[] = [
   },
   {
     id: "dermatology",
+    billingSlug: "dermatology-billing",
     name: "Dermatology",
     intro: "Dermatology is procedure-heavy, with biopsies, excisions and Mohs surgery, alongside cosmetic services that are billed to the patient.",
     ehr: [

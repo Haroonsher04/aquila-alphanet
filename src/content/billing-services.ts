@@ -142,5 +142,288 @@ export const BILLING_SERVICES: BillingService[] = [
   },
 ];
 
+
+const COST =
+  "We charge a percentage of monthly collections: 3.99% up to $49,999, 2.99% from $50,000 to $99,999 and 1.99% from $100,000.";
+const std = (name: string, specific: { q: string; a: string }[]) => [
+  {
+    q: `What does your ${name.toLowerCase()} service include?`,
+    a: "Eligibility and benefits checks, coding, claim scrubbing and submission, payment posting, denial management, appeals, A/R follow-up and monthly reporting.",
+  },
+  { q: `How much does outsourced ${name.toLowerCase()} cost?`, a: COST },
+  ...specific,
+];
+
+BILLING_SERVICES.push(
+  {
+    slug: "mental-health-billing",
+    name: "Mental Health Billing",
+    seoTitle: "Mental Health Billing Services for Therapists",
+    description:
+      "Outsourced mental and behavioral health billing for therapists, counselors and group practices: psychotherapy codes, authorizations, telehealth, denials and A/R.",
+    intro:
+      "Mental health billing runs on time-based sessions, authorizations and payer rules that differ by license type. Our billing team bills every session correctly and follows up until it is paid, so clinicians can focus on clients.",
+    handles: [
+      "Psychotherapy codes matched to session length (CPT 90832, 90834, 90837) and diagnostic evaluations (90791)",
+      "Group and family therapy (CPT 90853, 90846, 90847)",
+      "Telehealth place of service (02, 10) and modifiers by payer",
+      "Authorization and session-limit tracking for each client",
+      "Behavioral health carve-out plans billed to the right payer",
+      "Billing for LCSW, LPC, LMFT, psychologist and other license types",
+    ],
+    whoFor: ["Therapists and counselors", "Mental health group practices", "Psychologists", "Behavioral health clinics"],
+    faqs: std("Mental Health Billing", [
+      {
+        q: "Do you work with solo therapists?",
+        a: "Yes. We work with solo therapists and counselors as well as group practices and clinics.",
+      },
+      {
+        q: "Can you handle credentialing with insurance panels?",
+        a: "Yes. Our team handles provider credentialing and payer enrollment along with billing.",
+      },
+    ]),
+  },
+  {
+    slug: "psychiatry-billing",
+    name: "Psychiatry Billing",
+    seoTitle: "Psychiatry Billing Services & Psychiatric Billing",
+    description:
+      "Outsourced psychiatry billing: E/M with psychotherapy add-on codes, psychiatric evaluations, telepsychiatry, collaborative care, denials and A/R follow-up.",
+    intro:
+      "Psychiatric visits often combine medication management with psychotherapy, which means E/M codes, add-on codes and strict documentation rules. Our billing team codes each visit correctly and follows up on every claim.",
+    handles: [
+      "E/M visits (CPT 99202–99215) with psychotherapy add-on codes (90833, 90836, 90838)",
+      "Psychiatric diagnostic evaluations with and without medical services (90791, 90792)",
+      "Interactive complexity (90785) where documentation supports it",
+      "Telepsychiatry place of service and modifiers by payer",
+      "Collaborative care management (99492–99494)",
+      "Prior authorization, denial management and A/R follow-up",
+    ],
+    whoFor: ["Psychiatrists", "Psychiatric nurse practitioners", "Psychiatry group practices"],
+    faqs: std("Psychiatry Billing", [
+      {
+        q: "Do you bill telepsychiatry visits?",
+        a: "Yes. We apply the correct place of service and modifiers for each payer's telehealth rules.",
+      },
+    ]),
+  },
+  {
+    slug: "dental-billing",
+    name: "Dental Billing",
+    seoTitle: "Dental Billing Services & Dental Billing Company",
+    description:
+      "Outsourced dental billing: insurance verification, CDT coding, pre-authorizations, claim attachments, medical billing for dental procedures, denials and A/R.",
+    intro:
+      "Dental billing needs clean CDT coding, complete attachments and close follow-up with dental plans. Our billing team verifies benefits before the visit and works every claim until it is paid.",
+    handles: [
+      "Insurance verification and benefits breakdowns before appointments",
+      "CDT coding and ADA claim submission",
+      "Pre-authorizations and predeterminations",
+      "Claim attachments: X-rays, periodontal charts and narratives",
+      "Medical insurance billing for dental procedures, such as oral surgery and sleep apnea appliances",
+      "Denial management, appeals and A/R follow-up",
+    ],
+    whoFor: ["General dentists", "Dental group practices", "Oral surgeons and specialists"],
+    faqs: std("Dental Billing", [
+      {
+        q: "Do you bill medical insurance for dental procedures?",
+        a: "Yes. We cross-code eligible dental procedures to medical codes and bill the patient's medical plan where it applies.",
+      },
+    ]),
+  },
+  {
+    slug: "physical-occupational-therapy-billing",
+    name: "Physical & Occupational Therapy Billing",
+    seoTitle: "Physical Therapy & OT Billing Services",
+    description:
+      "Outsourced physical and occupational therapy billing: evaluation and timed codes, 8-minute rule, GP/GO and KX modifiers, plans of care, denials and A/R.",
+    intro:
+      "Therapy claims depend on timed units, therapy modifiers and plan-of-care rules. Our billing team checks each visit against these rules before billing and follows up on every denial.",
+    handles: [
+      "PT and OT evaluation codes (CPT 97161–97163, 97165–97167)",
+      "Timed treatment codes billed under the 8-minute rule",
+      "GP and GO therapy modifiers, and CQ/CO for assistant services",
+      "KX modifier at the Medicare therapy threshold",
+      "Plan-of-care certification and progress report tracking",
+      "Denial management, appeals and A/R follow-up",
+    ],
+    whoFor: ["Physical therapy clinics", "Occupational therapy practices", "Rehab and multi-discipline clinics"],
+    faqs: std("Physical & Occupational Therapy Billing", [
+      {
+        q: "Do you track Medicare therapy thresholds?",
+        a: "Yes. We track each patient's therapy totals and apply the KX modifier when documentation supports medical necessity.",
+      },
+    ]),
+  },
+  {
+    slug: "urgent-care-billing",
+    name: "Urgent Care Billing",
+    seoTitle: "Urgent Care Billing Services",
+    description:
+      "Outsourced urgent care billing: real-time eligibility, E/M and procedure coding, POS 20, workers' compensation and self-pay, denials and A/R follow-up.",
+    intro:
+      "Urgent care sees high daily volume and many payer types. Our billing team keeps claims moving quickly, with eligibility confirmed up front and every visit coded correctly.",
+    handles: [
+      "Real-time insurance eligibility checks at check-in",
+      "E/M coding with procedures such as laceration repair and splinting, using modifier 25 correctly",
+      "Urgent-care codes (such as S9083 and S9088) where payers accept them, and place of service 20",
+      "Workers' compensation, occupational medicine and self-pay billing",
+      "In-house lab and X-ray billing",
+      "Denial management, appeals and A/R follow-up",
+    ],
+    whoFor: ["Urgent care centers", "Walk-in clinics", "Occupational medicine clinics"],
+    faqs: std("Urgent Care Billing", [
+      {
+        q: "Do you handle workers' compensation claims?",
+        a: "Yes. We bill workers' compensation and occupational medicine visits alongside commercial and government plans.",
+      },
+    ]),
+  },
+  {
+    slug: "wound-care-billing",
+    name: "Wound Care Billing",
+    seoTitle: "Wound Care Billing Services",
+    description:
+      "Outsourced wound care billing: debridement by depth and area, skin substitutes with HCPCS units, Medicare LCD checks, frequency limits, denials and A/R.",
+    intro:
+      "Wound care claims are reviewed closely, especially debridements and skin substitutes. Our billing team checks documentation against payer rules before billing and follows up on every claim.",
+    handles: [
+      "Debridement coding by depth and surface area (CPT 11042–11047, 97597–97598)",
+      "Skin substitute application (CPT 15271–15278) with the correct product HCPCS code and units",
+      "Documentation checks against Medicare LCD requirements",
+      "Frequency and medical-necessity checks on repeat procedures",
+      "Billing for office, hospital outpatient, nursing facility and home visits",
+      "Denial management, appeals and A/R follow-up",
+    ],
+    whoFor: ["Wound care clinics", "Mobile wound care providers", "Podiatry and surgical practices with wound services"],
+    faqs: std("Wound Care Billing", [
+      {
+        q: "Do you bill skin substitutes?",
+        a: "Yes. We bill the application code together with the product HCPCS code, units and wastage as the payer requires.",
+      },
+    ]),
+  },
+  {
+    slug: "primary-care-billing",
+    name: "Primary Care Billing",
+    seoTitle: "Family & Internal Medicine Billing Services",
+    description:
+      "Outsourced primary care billing for family and internal medicine: E/M and preventive visits, annual wellness visits, CCM and TCM, vaccines, denials and A/R.",
+    intro:
+      "Family and internal medicine practices bill a wide mix of visits and care management services. Our billing team captures every billable service and keeps claims moving with every payer.",
+    handles: [
+      "E/M visits (CPT 99202–99215) and preventive visits (99381–99397)",
+      "Medicare annual wellness visits (G0438, G0439)",
+      "Chronic care management (99490) and transitional care management (99495, 99496)",
+      "Vaccine and administration codes",
+      "Modifier 25 for problem visits on the same day as preventive care",
+      "Denial management, appeals and A/R follow-up",
+    ],
+    whoFor: ["Family medicine practices", "Internal medicine practices", "Primary care groups"],
+    faqs: std("Primary Care Billing", [
+      {
+        q: "Do you bill chronic care management?",
+        a: "Yes. We bill CCM and TCM services when time and documentation requirements are met.",
+      },
+    ]),
+  },
+  {
+    slug: "podiatry-billing",
+    name: "Podiatry Billing",
+    seoTitle: "Podiatry Billing Services",
+    description:
+      "Outsourced podiatry billing: routine foot care with Q modifiers, nail and callus debridement, diabetic shoes, surgery global periods, denials and A/R.",
+    intro:
+      "Podiatry billing has its own Medicare rules for routine foot care and diabetic supplies. Our billing team applies them on every claim and follows up until it is paid.",
+    handles: [
+      "Routine foot care with class-finding modifiers (Q7, Q8, Q9)",
+      "Nail debridement (CPT 11720, 11721) and callus paring (11055–11057)",
+      "Diabetic shoes and inserts (such as A5500) with required documentation",
+      "E/M visits with modifier 25 and surgery global periods",
+      "Orthotics and DME billing",
+      "Denial management, appeals and A/R follow-up",
+    ],
+    whoFor: ["Podiatrists", "Foot and ankle practices", "Podiatry groups"],
+    faqs: std("Podiatry Billing", [
+      {
+        q: "Do you bill routine foot care to Medicare?",
+        a: "Yes. We apply the class-finding modifiers and check documentation before billing.",
+      },
+    ]),
+  },
+  {
+    slug: "neurology-billing",
+    name: "Neurology Billing",
+    seoTitle: "Neurology Billing Services",
+    description:
+      "Outsourced neurology billing: EEG and long-term monitoring, EMG and nerve conduction studies, Botox chemodenervation, prior authorization, denials and A/R.",
+    intro:
+      "Neurology billing covers office visits plus diagnostic tests and injections, each with its own coding rules. Our billing team codes every service correctly and handles prior authorizations.",
+    handles: [
+      "EEG and long-term EEG monitoring codes",
+      "EMG and nerve conduction studies (CPT 95885–95887, 95907–95913)",
+      "Chemodenervation (such as 64615) billed with drug units (J0585)",
+      "Prior authorization for tests and injections",
+      "E/M visits with procedures on the same day",
+      "Denial management, appeals and A/R follow-up",
+    ],
+    whoFor: ["Neurologists", "Neurology group practices", "EEG and EMG labs"],
+    faqs: std("Neurology Billing", [
+      {
+        q: "Do you handle prior authorization for Botox?",
+        a: "Yes. We request and track prior authorizations and bill the procedure with the correct drug units.",
+      },
+    ]),
+  },
+  {
+    slug: "pain-management-billing",
+    name: "Pain Management Billing",
+    seoTitle: "Pain Management Billing Services",
+    description:
+      "Outsourced pain management billing: epidurals, facet injections, radiofrequency ablation, fluoroscopy, drug J-codes, prior authorization, denials and A/R.",
+    intro:
+      "Pain management procedures need prior authorization, LCD-compliant documentation and correct modifiers. Our billing team checks each procedure before billing and follows up on every claim.",
+    handles: [
+      "Epidural injections (such as CPT 62321, 62323) and facet joint injections (64490–64495)",
+      "Radiofrequency ablation (64633–64636)",
+      "Trigger point injections (20552, 20553) and drug J-codes",
+      "Bilateral, multiple-procedure and laterality modifiers",
+      "Prior authorization and Medicare LCD documentation checks",
+      "Denial management, appeals and A/R follow-up",
+    ],
+    whoFor: ["Interventional pain physicians", "Pain management clinics", "ASCs performing pain procedures"],
+    faqs: std("Pain Management Billing", [
+      {
+        q: "Do you handle prior authorizations for injections?",
+        a: "Yes. We request and track prior authorizations before procedures are scheduled.",
+      },
+    ]),
+  },
+  {
+    slug: "dermatology-billing",
+    name: "Dermatology Billing",
+    seoTitle: "Dermatology Billing Services",
+    description:
+      "Outsourced dermatology billing: biopsies, excisions by size, destructions, Mohs surgery, modifiers 25 and 59, cosmetic versus medical, denials and A/R.",
+    intro:
+      "Dermatology visits often include several procedures, each coded by size, location and method. Our billing team codes them correctly and separates cosmetic from covered services.",
+    handles: [
+      "Biopsies (CPT 11102–11107) and destructions (17000–17004, 17110)",
+      "Benign and malignant excisions coded by size",
+      "Mohs micrographic surgery (17311–17315)",
+      "Modifiers 25, 59 and XE/XS/XP/XU for same-day services",
+      "Cosmetic versus medically necessary services, with patient billing for non-covered care",
+      "Denial management, appeals and A/R follow-up",
+    ],
+    whoFor: ["Dermatologists", "Dermatology group practices", "Mohs surgeons"],
+    faqs: std("Dermatology Billing", [
+      {
+        q: "Do you bill Mohs surgery?",
+        a: "Yes. We bill Mohs stages and add-on codes with the related repairs.",
+      },
+    ]),
+  },
+);
+
 export const billingServiceHref = (b: BillingService) => `/services/${b.slug}`;
 export const billingServiceBySlug = (slug: string) => BILLING_SERVICES.find((b) => b.slug === slug);
