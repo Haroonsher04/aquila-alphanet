@@ -6,6 +6,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { BILLING_SERVICES, billingServiceBySlug, billingServiceHref } from "@/content/billing-services";
 import { RCM_HREF } from "@/content/home";
 import { RCM_TIERS } from "@/content/pricing";
+import { lowerName } from "@/lib/text";
 import { LEGAL_NAME, SITE_URL, breadcrumbJsonLd, pageMeta } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -96,7 +97,7 @@ export default async function BillingServicePage({ params }: Props) {
       </section>
 
       <Part label={b.name} className="pb-16">
-        <Heading as="h2">What our {b.name.toLowerCase()} team handles</Heading>
+        <Heading as="h2">What our {lowerName(b.name)} team handles</Heading>
         <Ruled className="mt-6 md:grid-cols-12">
           <Box caption="Services" className="md:col-span-8">
             <ul className="mt-3 mb-0 list-disc space-y-2 pl-5 text-[15px] leading-[1.6] text-graphite">
