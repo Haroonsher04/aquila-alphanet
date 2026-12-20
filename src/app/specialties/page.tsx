@@ -5,7 +5,7 @@ import Link from "next/link";
 import { SPECIALTIES, specialtyHref } from "@/content/specialties";
 
 export const metadata: Metadata = pageMeta({
-  title: "Specialty EHR & Billing Services for US Practices | Aquila EHR",
+  title: "Specialty EHR & Billing Software for US Practices | Aquila EHR",
   description:
     "Aquila EHR/PMS for wound care, behavioral health, urgent care, family and internal medicine, podiatry, psychiatry, neurology, pain management and dermatology practices.",
   path: "/specialties",
