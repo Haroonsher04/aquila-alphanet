@@ -29,7 +29,7 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "Which specialties do you provide billing services for?",
-    a: "We bill for mental and behavioral health, psychiatry, ABA therapy, DME, chiropractic, home health and hospice, urgent care, wound care, primary care and other specialties.",
+    a: "We bill for mental and behavioral health, psychiatry, ABA therapy, DME, chiropractic, home health and hospice, dental, physical and occupational therapy, urgent care, wound care, family and internal medicine, podiatry, neurology, pain management and dermatology.",
   },
   {
     q: "Do you offer credentialing along with billing?",
@@ -130,16 +130,13 @@ export default function RcmPage() {
 
       <Part label="Specialty billing" className="claim pb-16">
         <Heading as="h2">Specialty billing services</Heading>
-        <Ruled className="mt-6 sm:grid-cols-2 lg:grid-cols-4">
+        <nav aria-label="Specialty billing services" className="mt-6 flex flex-wrap gap-2">
           {BILLING_SERVICES.map((b) => (
-            <Box key={b.slug} caption="Billing">
-              <h3 className="m-0 mt-2 text-[20px] font-extrabold text-ink stretch-head">{b.name}</h3>
-              <Link href={billingServiceHref(b)} className="mt-3 inline-block text-[15px] font-bold text-form underline-offset-4 hover:underline">
-                See {b.name.toLowerCase()} →
-              </Link>
-            </Box>
+            <Link key={b.slug} href={billingServiceHref(b)} className="border border-form px-3 py-1.5 text-[14px] font-semibold text-form hover:bg-form-tint">
+              {b.name}
+            </Link>
           ))}
-        </Ruled>
+        </nav>
       </Part>
 
       <Part label="FAQ" className="claim pb-16">

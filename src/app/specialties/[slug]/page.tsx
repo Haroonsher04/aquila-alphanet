@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Box, Heading, Part, Ruled, btnInk, btnOutline } from "@/components/form";
 import { JsonLd } from "@/components/JsonLd";
+import { billingServiceBySlug, billingServiceHref } from "@/content/billing-services";
 import { RCM_HREF } from "@/content/home";
 import { SPECIALTIES, specialtyBySlug, specialtyHref, specialtySlug } from "@/content/specialties";
 import { breadcrumbJsonLd, pageMeta } from "@/lib/seo";
@@ -20,12 +21,9 @@ const clip = (t: string, n = 155) => (t.length <= n ? t : `${t.slice(0, t.lastIn
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const s = specialtyBySlug((await params).slug);
   if (!s) return {};
-  const term = s.billingTerm ?? s.name;
   return pageMeta({
-    title: s.billingTerm
-      ? `${term} Billing Services & ${s.name} EHR`
-      : `${s.name} Billing Services & EHR | Aquila EHR/PMS`,
-    description: clip(`Outsourced ${term.toLowerCase()} billing services and Aquila EHR/PMS for US practices. ${s.intro}`),
+    title: `${s.name} EHR & Billing Software | Aquila EHR/PMS`,
+    description: clip(`Aquila EHR/PMS for ${s.name.toLowerCase()} practices in the US. ${s.intro}`),
     path: specialtyHref(s),
   });
 }
@@ -44,6 +42,7 @@ export default async function SpecialtyPage({ params }: Props) {
   const s = specialtyBySlug((await params).slug);
   if (!s) notFound();
   const others = SPECIALTIES.filter((x) => x.id !== s.id);
+  const billingPage = s.billingSlug ? billingServiceBySlug(s.billingSlug) : undefined;
   return (
     <main className="claim">
       <JsonLd
@@ -102,15 +101,14 @@ export default async function SpecialtyPage({ params }: Props) {
       </Part>
 
       <Part label="Billing services" className="pb-16">
-        <Heading as="h2">{s.billingTerm ?? s.name} billing services</Heading>
+        <Heading as="h2">{billingPage?.name ?? `${s.name} Billing`} services</Heading>
         <p className="mt-4 mb-0 max-w-[72ch] text-[16px] leading-[1.7] text-graphite">
-          Prefer to outsource? Our billing team can run your {(s.billingTerm ?? s.name).toLowerCase()} billing end to
-          end: eligibility checks, coding, claim submission, payment posting, denial management and A/R follow-up. With
+          Prefer to outsource? Our billing team can run your {s.name.toLowerCase()} billing end to end: eligibility checks, coding, claim submission, payment posting, denial management and A/R follow-up. With
           our RCM services, Aquila EHR + PM is included at no software cost.
         </p>
         <div className="mt-5 flex flex-wrap gap-3">
-          <Link href={RCM_HREF} className={`${btnInk} !bg-form hover:!brightness-110`}>
-            Medical Billing Services
+          <Link href={billingPage ? billingServiceHref(billingPage) : RCM_HREF} className={`${btnInk} !bg-form hover:!brightness-110`}>
+            {billingPage ? `${billingPage.name} Services` : "Medical Billing Services"}
           </Link>
           <Link href="/pricing" className={btnOutline}>
             See Pricing
