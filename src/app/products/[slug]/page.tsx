@@ -16,14 +16,14 @@ export function generateStaticParams() {
 /** Search title and description per product; Aquila EHR/PMS targets US practices. */
 const PRODUCT_SEO: Record<string, { title: string; description: string }> = {
   aquila: {
-    title: "Aquila EHR/PMS | AI-Powered EHR & Practice Management Software",
+    title: "EHR, Practice Management & Medical Billing Software | Aquila",
     description:
-      "AI-powered EHR, practice management and medical billing for US clinics and hospitals: e-prescribing, claims, patient portal, telehealth and AI scribe.",
+      "Aquila EHR/PMS: AI-powered EHR, medical practice management and medical billing software for US practices, with e-prescribing, claims, patient portal and telehealth.",
   },
   credentialing: {
-    title: "Credentialing Management System | Provider Credentialing Software",
+    title: "Provider Credentialing Software & Credentialing Services",
     description:
-      "Provider credentialing software for credentials, payer enrollment, expiration tracking and compliance documentation, built by AlphaNets Solutions.",
+      "Provider credentialing software plus done-for-you credentialing services: payer enrollment, re-credentialing and expiration tracking for US practices.",
   },
   salesforce: {
     title: "Healthcare Salesforce Solutions | Ticketing, Scrum & Team Chat",

@@ -25,7 +25,7 @@ const G = (t: string, d: string, items: string, note?: string): FeatureGroup => 
 export const PRODUCTS: Record<ProductKey, Product> = {
     aquila: {
       name: 'Aquila EHR/PMS', accent: '#00F0FF', glow: 'rgba(0,240,255,.26)', spot: 'rgba(0,240,255,.13)',
-      tagline: 'Introduction to our AquilaEHR/PMS Software',
+      tagline: 'AI-powered EHR, practice management & medical billing software',
       intro: [
         'Aquila EHR / PMS is a comprehensive healthcare technology platform designed to help medical practices manage clinical care, administrative workflows, patient engagement, billing, and revenue cycle operations through a single integrated solution.',
         'The platform combines a powerful Electronic Health Record (EHR), Practice Management System (PMS), patient engagement tools, interoperability, billing capabilities, and intelligent AI-powered workflow automation to help healthcare organizations improve efficiency, reduce administrative workload, and deliver a better patient experience.',
@@ -87,10 +87,11 @@ export const PRODUCTS: Record<ProductKey, Product> = {
 
     credentialing: {
       name: 'Credentialing Management System', accent: '#8B7CFF', glow: 'rgba(139,124,255,.30)', spot: 'rgba(139,124,255,.15)',
-      tagline: 'Centralized healthcare credentialing platform',
+      tagline: 'Provider credentialing software & credentialing services',
       intro: [
         'The Credentialing Management System is a centralized healthcare credentialing platform designed to simplify and automate the process of managing provider credentials, enrollment activities, licenses, certifications, payer participation, and compliance documentation.',
-        'The system helps healthcare organizations reduce manual tracking, avoid credential expirations, improve provider onboarding, and maintain complete visibility across the credentialing lifecycle.'
+        'The system helps healthcare organizations reduce manual tracking, avoid credential expirations, improve provider onboarding, and maintain complete visibility across the credentialing lifecycle.',
+        'Prefer to hand it off? Our credentialing team also provides done-for-you provider credentialing and payer enrollment services, from applications and follow-ups to re-credentialing, and can pair them with our medical billing services.'
       ],
       badges: ['Provider credentials', 'Payer enrollment', 'Expiration alerts'],
       closingKicker: 'Credentialing Management System',
