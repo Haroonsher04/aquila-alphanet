@@ -7,9 +7,9 @@ import { ADD_ONS, BUNDLE, CUSTOM_PLANS, PLANS, RCM_TIERS, SERVICES_FEES, type Pl
 import { breadcrumbJsonLd, pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
-  title: "Pricing | Aquila EHR/PMS & RCM Services | AlphaNets Solutions",
+  title: "Pricing: EHR/PMS & Medical Billing Costs | AlphaNets Solutions",
   description:
-    "Aquila EHR/PMS pricing from $150 per provider a month; EHR + PM with AI for $500. Or get EHR + PM at no software cost with our RCM services from 1.99% of collections.",
+    "Medical billing costs from 1.99% of collections, with Aquila EHR + PM included at no software cost. Or Aquila EHR/PMS software from $150 per provider a month.",
   path: "/pricing",
 });
 

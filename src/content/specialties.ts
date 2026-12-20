@@ -1,5 +1,13 @@
 /** Specialties shown on /specialties: how Aquila EHR/PM supports each one on the clinical (EHR) and billing side. */
-export type Specialty = { id: string; name: string; intro: string; ehr: string[]; billing: string[] };
+export type Specialty = {
+  id: string;
+  name: string;
+  intro: string;
+  ehr: string[];
+  billing: string[];
+  /** Search term for billing services when it differs from the name (e.g. "Mental Health"). */
+  billingTerm?: string;
+}
 
 export const SPECIALTIES: Specialty[] = [
   {
@@ -23,6 +31,7 @@ export const SPECIALTIES: Specialty[] = [
   {
     id: "behavioral-health",
     name: "Behavioral Health",
+    billingTerm: "Mental Health",
     intro:
       "Behavioral health runs on time-based sessions, treatment plans and authorizations, with extra care for the privacy of sensitive records.",
     ehr: [
