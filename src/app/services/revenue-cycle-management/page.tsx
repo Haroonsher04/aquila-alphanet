@@ -4,6 +4,7 @@ import { Box, Heading, Part, Ruled, btnInk, btnOutline } from "@/components/form
 import { JsonLd } from "@/components/JsonLd";
 import { Rcm } from "@/components/home/Rcm";
 import { RCM_HREF } from "@/content/home";
+import { BILLING_SERVICES, billingServiceHref } from "@/content/billing-services";
 import { LEGAL_NAME, SITE_URL, breadcrumbJsonLd, pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
@@ -126,6 +127,20 @@ export default function RcmPage() {
           </Ruled>
         </div>
       </section>
+
+      <Part label="Specialty billing" className="claim pb-16">
+        <Heading as="h2">Specialty billing services</Heading>
+        <Ruled className="mt-6 sm:grid-cols-2 lg:grid-cols-4">
+          {BILLING_SERVICES.map((b) => (
+            <Box key={b.slug} caption="Billing">
+              <h3 className="m-0 mt-2 text-[20px] font-extrabold text-ink stretch-head">{b.name}</h3>
+              <Link href={billingServiceHref(b)} className="mt-3 inline-block text-[15px] font-bold text-form underline-offset-4 hover:underline">
+                See {b.name.toLowerCase()} →
+              </Link>
+            </Box>
+          ))}
+        </Ruled>
+      </Part>
 
       <Part label="FAQ" className="claim pb-16">
         <Heading as="h2">Medical billing services: frequently asked questions</Heading>
