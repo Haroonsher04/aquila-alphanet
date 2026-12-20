@@ -425,5 +425,104 @@ BILLING_SERVICES.push(
   },
 );
 
+BILLING_SERVICES.push(
+  {
+    slug: "asc-anesthesia-billing",
+    name: "ASC & Anesthesia Billing",
+    seoTitle: "ASC & Anesthesia Billing Services",
+    description:
+      "Outsourced ASC and anesthesia billing: anesthesia base and time units, ASA codes and modifiers, ASC facility claims, implants, denials and A/R follow-up.",
+    intro:
+      "Surgery centers and anesthesia groups bill under different rules: facility fees and implants on one side, anesthesia time and modifiers on the other. Our billing team handles both and follows up on every claim.",
+    handles: [
+      "Anesthesia base units, time units and modifying units with ASA codes (00100–01999)",
+      "Anesthesia modifiers (AA, QK, QX, QY, QZ) and physical status modifiers (P1–P6)",
+      "ASC facility claims with multiple-procedure and discontinued-procedure rules",
+      "Implants and supplies billed separately where payers allow",
+      "Prior authorization for scheduled procedures",
+      "Denial management, appeals and A/R follow-up",
+    ],
+    whoFor: ["Ambulatory surgery centers", "Anesthesia groups and CRNAs", "Surgical practices"],
+    faqs: std("ASC & Anesthesia Billing", [
+      {
+        q: "Do you bill both facility and anesthesia claims?",
+        a: "Yes. We bill ASC facility claims and anesthesia professional claims, each under its own payer rules.",
+      },
+    ]),
+  },
+  {
+    slug: "ambulance-ems-billing",
+    name: "Ambulance & EMS Billing",
+    seoTitle: "Ambulance & EMS Billing Services",
+    description:
+      "Outsourced ambulance and EMS billing: level-of-service and mileage codes, origin and destination modifiers, PCS forms, facility and patient billing, A/R.",
+    intro:
+      "Every transport is billed by level of service and mileage, and payers deny trips without clear medical necessity. Our billing team checks each run before billing and follows up until it is paid.",
+    handles: [
+      "Level-of-service codes (HCPCS A0426–A0429) and loaded mileage (A0425)",
+      "Origin and destination modifiers on every trip",
+      "Physician certification statements for non-emergency transports",
+      "Medical-necessity review of run reports before billing",
+      "Medicare, Medicaid, commercial, facility and patient billing",
+      "Denial management, appeals and A/R follow-up",
+    ],
+    whoFor: ["Private ambulance services", "Municipal and fire-based EMS", "Non-emergency medical transport providers"],
+    faqs: std("Ambulance & EMS Billing", [
+      {
+        q: "Do you bill facilities for contracted transports?",
+        a: "Yes. We bill facility accounts for contracted trips alongside insurance and patient billing.",
+      },
+    ]),
+  },
+  {
+    slug: "cardiology-billing",
+    name: "Cardiology Billing",
+    seoTitle: "Cardiology Billing Services",
+    description:
+      "Outsourced cardiology billing: echo, stress tests, Holter, cath procedures, device monitoring, modifiers 26 and TC, prior authorization, denials and A/R.",
+    intro:
+      "Cardiology billing covers office visits, diagnostic tests, procedures and device monitoring, often split into professional and technical parts. Our billing team codes each service correctly and handles prior authorizations.",
+    handles: [
+      "Echocardiography (such as CPT 93306) and stress tests (93015–93018)",
+      "Holter and event monitoring",
+      "Cardiac catheterization procedures (93451–93461)",
+      "Device interrogation and remote monitoring codes",
+      "Professional and technical components (modifiers 26 and TC)",
+      "Prior authorization, denial management and A/R follow-up",
+    ],
+    whoFor: ["Cardiologists", "Cardiology group practices", "Cardiac testing centers"],
+    faqs: std("Cardiology Billing", [
+      {
+        q: "Do you handle prior authorization for cardiac imaging?",
+        a: "Yes. We request and track prior authorizations before tests and procedures are scheduled.",
+      },
+    ]),
+  },
+  {
+    slug: "lab-pathology-billing",
+    name: "Lab & Pathology Billing",
+    seoTitle: "Lab & Pathology Billing Services",
+    description:
+      "Outsourced lab and pathology billing: CPT coding and panels, CLIA and QW modifier, medical-necessity checks and ABNs, client billing, denials and A/R.",
+    intro:
+      "Labs bill many tests per order, and each one needs a covered diagnosis and the right code. Our billing team checks orders before billing and follows up on every unpaid test.",
+    handles: [
+      "Lab and pathology CPT coding, including panels and unbundling rules",
+      "CLIA number and QW modifier for waived tests",
+      "Medical-necessity checks against NCDs and LCDs, with ABN handling",
+      "Professional and technical components (modifiers 26 and TC)",
+      "Insurance, client and patient billing",
+      "Denial management, appeals and A/R follow-up",
+    ],
+    whoFor: ["Clinical laboratories", "Pathology groups", "Physician office labs"],
+    faqs: std("Lab & Pathology Billing", [
+      {
+        q: "Do you handle client billing for referring practices?",
+        a: "Yes. We bill client accounts alongside insurance and patient billing.",
+      },
+    ]),
+  },
+);
+
 export const billingServiceHref = (b: BillingService) => `/services/${b.slug}`;
 export const billingServiceBySlug = (slug: string) => BILLING_SERVICES.find((b) => b.slug === slug);

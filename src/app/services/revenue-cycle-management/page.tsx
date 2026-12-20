@@ -29,7 +29,7 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "Which specialties do you provide billing services for?",
-    a: "We bill for mental and behavioral health, psychiatry, ABA therapy, DME, chiropractic, home health and hospice, dental, physical and occupational therapy, urgent care, wound care, family and internal medicine, podiatry, neurology, pain management and dermatology.",
+    a: "We bill for mental and behavioral health, psychiatry, ABA therapy, DME, chiropractic, home health and hospice, dental, physical and occupational therapy, urgent care, wound care, family and internal medicine, podiatry, neurology, pain management, dermatology, ASC and anesthesia, ambulance and EMS, cardiology, and lab and pathology.",
   },
   {
     q: "Do you offer credentialing along with billing?",
