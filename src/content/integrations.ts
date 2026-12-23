@@ -103,3 +103,46 @@ export const INTEGRATIONS: IntegrationGroup[] = [
     ],
   },
 ];
+
+/** HHAeXchange integration (home care & EVV), shown as its own section on /integrations. */
+export const HHAEXCHANGE = {
+  id: "hhaexchange",
+  label: "Home Care & EVV",
+  title: "Aquila EHR/PMS – HHAeXchange Integration",
+  subtitle: "Connecting Clinical Care, Home Care Management & Revenue Cycle Management",
+  url: "https://www.hhaexchange.com/",
+  status: "In Process",
+  intro: [
+    "Aquila EHR/PMS is designed to support seamless interoperability with HHAeXchange, connecting clinical, operational, and financial workflows within a unified healthcare ecosystem.",
+    "Our API-driven integration framework aims to empower healthcare providers and home care agencies through streamlined data exchange, automated workflows, reduced administrative effort, and improved operational efficiency.",
+  ],
+  capabilities: [
+    { name: "Patient Synchronization", body: "Streamlined patient demographics and profile exchange." },
+    { name: "Provider & Caregiver Management", body: "Connected practitioner and caregiver information." },
+    { name: "Visit Management", body: "Coordinated scheduling and home care visit workflows." },
+    { name: "Electronic Visit Verification", body: "EVV data submission and verification workflows." },
+    { name: "Clinical Documentation", body: "Connected clinical records and encounter information." },
+    { name: "Authorization Management", body: "Streamlined service authorization workflows." },
+    { name: "Billing & Claims", body: "Connected revenue cycle and claims management workflows." },
+    { name: "Payment & Reconciliation", body: "Streamlined financial and reimbursement workflows." },
+  ],
+  flow: [
+    { name: "Aquila EHR/PMS", body: "Clinical & Practice Management" },
+    { name: "Secure API Integration Framework", body: "REST API • FHIR • EDI • OAuth 2.0" },
+    { name: "HHAeXchange", body: "Home Care Management & EVV" },
+  ],
+  stakeholders: ["Healthcare Providers", "Home Care Agencies", "Caregivers", "Insurance Payers"],
+  benefits: [
+    "Automated data exchange",
+    "Reduced manual data entry",
+    "Connected clinical and financial workflows",
+    "Secure healthcare interoperability",
+    "Improved operational efficiency",
+    "Streamlined revenue cycle management",
+    "Scalable API-driven architecture",
+  ],
+  closingKicker: "One Connected Healthcare Ecosystem",
+  closingTitle: "Aquila EHR/PMS + HHAeXchange",
+  closing:
+    "Bridging the gap between electronic health records, home care operations, and revenue cycle management through intelligent healthcare interoperability.",
+};
