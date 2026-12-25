@@ -156,6 +156,7 @@ const TEAM: { i: string; name: string; role: string; group: Group; hidden?: bool
     name: "Usama Hassan",
     group: "Technology & Engineering",
     role: "Full Stack Developer",
+    photo: "/team/usama-hassan.jpg",
     bio: [
       "Usama Hassan is a Full Stack Developer based in Pakistan, specializing in the MERN stack — React, React Native, Node.js, Express, and MongoDB — with strong TypeScript and Redux Toolkit experience across web and mobile. Over the past 3+ years, he's shipped production applications spanning healthcare platforms, e-commerce portals, real estate listings, and business management systems, currently building healthcare products at BellMedex.",
       "He works end-to-end — from pixel-perfect UI and Micro Frontend architecture to REST API design, authentication, and backend logic — and is also familiar with Git, PHP, Python, and MySQL. He's actively expanding into AWS, Docker, GraphQL, and distributed system design, and uses AI-assisted tools like GitHub Copilot, ChatGPT, and Claude as part of his daily workflow.",
@@ -284,7 +285,9 @@ export default function AboutPage() {
           return (
             <div key={g}>
               <h3 className="m-0 mt-10 text-[22px] font-extrabold text-ink stretch-head">{g}</h3>
-              <Ruled className="mt-4 md:grid-cols-3">
+              <Ruled
+                className={`mt-4 ${members.length === 1 ? "" : members.length === 2 || members.length === 4 ? "md:grid-cols-2" : "md:grid-cols-2 lg:grid-cols-3"}`}
+              >
                 {members.map((m) => (
             <div key={`${m.name}-${m.role}`} className="p-4 sm:p-5">
               <div className="flex items-center gap-4">
@@ -308,7 +311,7 @@ export default function AboutPage() {
                     ))}
                   </ul>
                 ) : (
-                  <p key={idx} className="mt-3 mb-0 text-[14px] leading-[1.65] text-graphite">
+                  <p key={idx} className="mt-3 mb-0 max-w-[80ch] text-[14px] leading-[1.65] text-graphite">
                     {para}
                   </p>
                 ),
