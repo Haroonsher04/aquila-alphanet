@@ -38,11 +38,23 @@ const WHY = [
   },
 ];
 
-/** Order shown on the page. Set hidden: true to hide a member without deleting them. */
-const TEAM: { i: string; name: string; role: string; hidden?: boolean; bio?: (string | string[])[]; photo?: string }[] = [
+/** Team categories, in the order shown on the page (after Board & Executive Leadership). */
+const GROUPS = [
+  "Technology & Engineering",
+  "Product",
+  "Operations",
+  "Finance & Investment",
+  "Legal & Human Resources",
+  "Sales & Marketing",
+] as const;
+type Group = (typeof GROUPS)[number];
+
+/** Order within each group follows the list below. Set hidden to true to hide a member without deleting them. */
+const TEAM: { i: string; name: string; role: string; group: Group; hidden?: boolean; bio?: (string | string[])[]; photo?: string }[] = [
   {
     i: "RB",
     name: "Raeesa Babar",
+    group: "Operations",
     role: "Chief Operating Officer",
     photo: "/team/raeesa-babar.jpg",
     bio: [
@@ -56,6 +68,7 @@ const TEAM: { i: string; name: string; role: string; hidden?: boolean; bio?: (st
   {
     i: "AS",
     name: "Abdullah Sher",
+    group: "Finance & Investment",
     role: "Chief Financial Officer",
     photo: "/team/abdullah-sher.jpg",
     bio: [
@@ -65,6 +78,7 @@ const TEAM: { i: string; name: string; role: string; hidden?: boolean; bio?: (st
   {
     i: "AS",
     name: "Asadullah Sher",
+    group: "Finance & Investment",
     role: "Chief Investment Officer",
     photo: "/team/asadullah-sher.jpg",
     bio: [
@@ -75,6 +89,7 @@ const TEAM: { i: string; name: string; role: string; hidden?: boolean; bio?: (st
   {
     i: "AJ",
     name: "Ahmed Jehanzaib",
+    group: "Technology & Engineering",
     role: "Chief Technology Officer",
     bio: [
       "A highly skilled Senior Software Engineer with 13+ years of experience and extensive expertise in designing, developing, and delivering scalable, secure, and high-performance software solutions. His technical proficiency spans full-stack development, backend engineering, distributed systems, cloud infrastructure, and modern software architecture.",
@@ -96,6 +111,7 @@ const TEAM: { i: string; name: string; role: string; hidden?: boolean; bio?: (st
   {
     i: "FA",
     name: "Faizan Ahmad",
+    group: "Technology & Engineering",
     role: "Chief AI Officer",
     photo: "/team/faizan-ahmad.jpg",
     bio: [
@@ -105,7 +121,7 @@ const TEAM: { i: string; name: string; role: string; hidden?: boolean; bio?: (st
   {
     i: "BR",
     name: "Bilal Rashid",
-    hidden: true,
+    group: "Technology & Engineering",
     role: "Chief Innovation Officer",
     photo: "/team/bilal-rashid.jpg",
     bio: [
@@ -115,7 +131,7 @@ const TEAM: { i: string; name: string; role: string; hidden?: boolean; bio?: (st
   {
     i: "UM",
     name: "Umer Masood",
-    hidden: true,
+    group: "Product",
     role: "Chief Product Officer",
     photo: "/team/umer-masood.jpg",
     bio: [
@@ -124,17 +140,38 @@ const TEAM: { i: string; name: string; role: string; hidden?: boolean; bio?: (st
       "From clinical systems and AI-powered automation to payments and financial infrastructure, his focus is simple: build products that are scalable, compliant, and built to perform.",
     ],
   },
-  { i: "MA", name: "Muhammad Asif", hidden: true, role: "Chief Information Officer" },
+  { i: "MA", name: "Muhammad Asif", group: "Technology & Engineering", role: "Chief Information Officer" },
   {
     i: "UB",
     name: "Umer Bashir",
-    hidden: true,
+    group: "Technology & Engineering",
     role: "Senior Software Engineer",
     photo: "/team/umer-bashir.jpg",
     bio: [
       "A passionate Software Engineer and .NET Developer with over 4 years of experience in building modern, scalable software solutions. He specializes in .NET Core, C#, Web APIs, SQL Server, and healthcare technology, with strong expertise in backend development and system architecture. Umar brings technical knowledge, problem-solving skills, and a commitment to delivering reliable solutions that create real business value.",
     ],
   },
+  {
+    i: "UH",
+    name: "Usama Hassan",
+    group: "Technology & Engineering",
+    role: "Full Stack Developer",
+    bio: [
+      "Usama Hassan is a Full Stack Developer based in Pakistan, specializing in the MERN stack — React, React Native, Node.js, Express, and MongoDB — with strong TypeScript and Redux Toolkit experience across web and mobile. Over the past 3+ years, he's shipped production applications spanning healthcare platforms, e-commerce portals, real estate listings, and business management systems, currently building healthcare products at BellMedex.",
+      "He works end-to-end — from pixel-perfect UI and Micro Frontend architecture to REST API design, authentication, and backend logic — and is also familiar with Git, PHP, Python, and MySQL. He's actively expanding into AWS, Docker, GraphQL, and distributed system design, and uses AI-assisted tools like GitHub Copilot, ChatGPT, and Claude as part of his daily workflow.",
+      "Outside of client and employer work, he's built and shipped several independent full-stack projects, including a luxury transportation booking platform, a real-time chat app, and a Firebase-authenticated real estate marketplace.",
+    ],
+  },
+  {
+    i: "JI",
+    name: "Javed Iqbal",
+    group: "Legal & Human Resources",
+    role: "Chief Legal Officer",
+    bio: ["Oversees contracts and agreements, legal risk, regulatory compliance (including HIPAA) and corporate legal matters."],
+  },
+  { i: "TBD", name: "TBD", group: "Legal & Human Resources", role: "Chief Human Resources Officer (CHRO)" },
+  { i: "TBD", name: "TBD", group: "Sales & Marketing", role: "Chief Marketing/Sales Officer (CMSO)" },
+  { i: "TBD", name: "TBD", group: "Sales & Marketing", role: "Chief Revenue Officer (CRO)" },
 ];
 
 const link = "underline underline-offset-4 decoration-form hover:text-form";
@@ -207,7 +244,8 @@ export default function AboutPage() {
 
       <Part label="Our Team" className="pb-16">
         <Heading>Our Team</Heading>
-        <Ruled className="mt-6 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+        <h3 className="m-0 mt-8 text-[22px] font-extrabold text-ink stretch-head">Board &amp; Executive Leadership</h3>
+        <Ruled className="mt-4 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
           <div className="p-4 sm:p-5">
             <div className="relative mt-3 aspect-square w-full max-w-[340px] overflow-hidden border-2 border-form bg-form-tint">
               <Image
@@ -240,9 +278,15 @@ export default function AboutPage() {
             </p>
           </Box>
         </Ruled>
-        <Ruled className="!border-t-0 md:grid-cols-3">
-          {TEAM.filter((m) => !m.hidden).map((m) => (
-            <div key={m.name} className="p-4 sm:p-5">
+        {GROUPS.map((g) => {
+          const members = TEAM.filter((m) => m.group === g && !m.hidden);
+          if (!members.length) return null;
+          return (
+            <div key={g}>
+              <h3 className="m-0 mt-10 text-[22px] font-extrabold text-ink stretch-head">{g}</h3>
+              <Ruled className="mt-4 md:grid-cols-3">
+                {members.map((m) => (
+            <div key={`${m.name}-${m.role}`} className="p-4 sm:p-5">
               <div className="flex items-center gap-4">
                 {m.photo ? (
                   <span className="relative h-24 w-24 flex-none overflow-hidden border-2 border-form">
@@ -270,8 +314,11 @@ export default function AboutPage() {
                 ),
               )}
             </div>
-          ))}
-        </Ruled>
+                ))}
+              </Ruled>
+            </div>
+          );
+        })}
       </Part>
 
       <Part label="Company Info">
