@@ -49,8 +49,20 @@ const GROUPS = [
 ] as const;
 type Group = (typeof GROUPS)[number];
 
-/** Order within each group follows the list below. Set hidden to true to hide a member without deleting them. */
-const TEAM: { i: string; name: string; role: string; group: Group; hidden?: boolean; bio?: (string | string[])[]; photo?: string }[] = [
+/**
+ * Order within each group follows the list below. Set hidden to true to hide a member without deleting them.
+ * Set tbd to true to show "TBD" instead of the member's name and photo (role and bio stay); remove it to unhide.
+ */
+const TEAM: {
+  i: string;
+  name: string;
+  role: string;
+  group: Group;
+  hidden?: boolean;
+  tbd?: boolean;
+  bio?: (string | string[])[];
+  photo?: string;
+}[] = [
   {
     i: "RB",
     name: "Raeesa Babar",
@@ -121,6 +133,7 @@ const TEAM: { i: string; name: string; role: string; group: Group; hidden?: bool
   {
     i: "BR",
     name: "Bilal Rashid",
+    tbd: true,
     group: "Technology & Engineering",
     role: "Chief Innovation Officer",
     photo: "/team/bilal-rashid.jpg",
@@ -131,6 +144,7 @@ const TEAM: { i: string; name: string; role: string; group: Group; hidden?: bool
   {
     i: "UM",
     name: "Umer Masood",
+    tbd: true,
     group: "Product",
     role: "Chief Product Officer",
     photo: "/team/umer-masood.jpg",
@@ -140,25 +154,34 @@ const TEAM: { i: string; name: string; role: string; group: Group; hidden?: bool
       "From clinical systems and AI-powered automation to payments and financial infrastructure, his focus is simple: build products that are scalable, compliant, and built to perform.",
     ],
   },
-  { i: "MA", name: "Muhammad Asif", group: "Technology & Engineering", role: "Chief Information Officer" },
+  {
+    i: "MA",
+    name: "Muhammad Asif",
+    tbd: true,
+    group: "Technology & Engineering",
+    role: "Chief Information Officer",
+    bio: ["Oversees IT infrastructure, cybersecurity, data protection and information security."],
+  },
   {
     i: "UB",
     name: "Umer Bashir",
+    tbd: true,
     group: "Technology & Engineering",
     role: "Senior Software Engineer",
     photo: "/team/umer-bashir.jpg",
     bio: [
-      "A passionate Software Engineer and .NET Developer with over 4 years of experience in building modern, scalable software solutions. He specializes in .NET Core, C#, Web APIs, SQL Server, and healthcare technology, with strong expertise in backend development and system architecture. Umar brings technical knowledge, problem-solving skills, and a commitment to delivering reliable solutions that create real business value.",
+      "A passionate Software Engineer and .NET Developer with over 4 years of experience in building modern, scalable software solutions. He specializes in .NET Core, C#, Web APIs, SQL Server, and healthcare technology, with strong expertise in backend development and system architecture. He brings technical knowledge, problem-solving skills, and a commitment to delivering reliable solutions that create real business value.",
     ],
   },
   {
     i: "UH",
     name: "Usama Hassan",
+    tbd: true,
     group: "Technology & Engineering",
     role: "Full Stack Developer",
     photo: "/team/usama-hassan.jpg",
     bio: [
-      "Usama Hassan is a Full Stack Developer based in Pakistan, specializing in the MERN stack — React, React Native, Node.js, Express, and MongoDB — with strong TypeScript and Redux Toolkit experience across web and mobile. Over the past 3+ years, he's shipped production applications spanning healthcare platforms, e-commerce portals, real estate listings, and business management systems, currently building healthcare products at BellMedex.",
+      "A Full Stack Developer based in Pakistan, specializing in the MERN stack — React, React Native, Node.js, Express, and MongoDB — with strong TypeScript and Redux Toolkit experience across web and mobile. Over the past 3+ years, he's shipped production applications spanning healthcare platforms, e-commerce portals, real estate listings, and business management systems, currently building healthcare products at BellMedex.",
       "He works end-to-end — from pixel-perfect UI and Micro Frontend architecture to REST API design, authentication, and backend logic — and is also familiar with Git, PHP, Python, and MySQL. He's actively expanding into AWS, Docker, GraphQL, and distributed system design, and uses AI-assisted tools like GitHub Copilot, ChatGPT, and Claude as part of his daily workflow.",
       "Outside of client and employer work, he's built and shipped several independent full-stack projects, including a luxury transportation booking platform, a real-time chat app, and a Firebase-authenticated real estate marketplace.",
     ],
@@ -166,13 +189,32 @@ const TEAM: { i: string; name: string; role: string; group: Group; hidden?: bool
   {
     i: "JI",
     name: "Javed Iqbal",
+    tbd: true,
     group: "Legal & Human Resources",
     role: "Chief Legal Officer",
     bio: ["Oversees contracts and agreements, legal risk, regulatory compliance (including HIPAA) and corporate legal matters."],
   },
-  { i: "TBD", name: "TBD", group: "Legal & Human Resources", role: "Chief Human Resources Officer (CHRO)" },
-  { i: "TBD", name: "TBD", group: "Sales & Marketing", role: "Chief Marketing/Sales Officer (CMSO)" },
-  { i: "TBD", name: "TBD", group: "Sales & Marketing", role: "Chief Revenue Officer (CRO)" },
+  {
+    i: "TBD",
+    name: "TBD",
+    group: "Legal & Human Resources",
+    role: "Chief Human Resources Officer (CHRO)",
+    bio: ["Oversees recruitment, HR policies, performance management and employee relations."],
+  },
+  {
+    i: "TBD",
+    name: "TBD",
+    group: "Sales & Marketing",
+    role: "Chief Marketing/Sales Officer (CMSO)",
+    bio: ["Oversees marketing strategy, brand promotion, SEO, campaigns and lead generation."],
+  },
+  {
+    i: "TBD",
+    name: "TBD",
+    group: "Sales & Marketing",
+    role: "Chief Revenue Officer (CRO)",
+    bio: ["Oversees the sales team, sales targets, customer acquisition, pricing and revenue growth."],
+  },
 ];
 
 const link = "underline underline-offset-4 decoration-form hover:text-form";
@@ -288,18 +330,21 @@ export default function AboutPage() {
               <Ruled
                 className={`mt-4 ${members.length === 1 ? "" : members.length === 2 || members.length === 4 ? "md:grid-cols-2" : "md:grid-cols-2 lg:grid-cols-3"}`}
               >
-                {members.map((m) => (
+                {members.map((m) => {
+                  const name = m.tbd ? "TBD" : m.name;
+                  const photo = m.tbd ? undefined : m.photo;
+                  return (
             <div key={`${m.name}-${m.role}`} className="p-4 sm:p-5">
               <div className="flex items-center gap-4">
-                {m.photo ? (
+                {photo ? (
                   <span className="relative h-24 w-24 flex-none overflow-hidden border-2 border-form">
-                    <Image src={m.photo} alt={m.name} fill sizes="96px" className="object-cover" />
+                    <Image src={photo} alt={name} fill sizes="96px" className="object-cover" />
                   </span>
                 ) : (
-                  <span className="grid h-14 w-14 flex-none place-items-center border-2 border-form font-mono text-[18px] font-semibold text-ink">{m.i}</span>
+                  <span className="grid h-14 w-14 flex-none place-items-center border-2 border-form font-mono text-[18px] font-semibold text-ink">{m.tbd ? "TBD" : m.i}</span>
                 )}
                 <div>
-                  <div className="text-[20px] leading-tight font-extrabold text-ink stretch-head">{m.name}</div>
+                  <div className="text-[20px] leading-tight font-extrabold text-ink stretch-head">{name}</div>
                   <div className="mt-1 font-mono text-[13px] text-muted">{m.role}</div>
                 </div>
               </div>
@@ -317,7 +362,8 @@ export default function AboutPage() {
                 ),
               )}
             </div>
-                ))}
+                  );
+                })}
               </Ruled>
             </div>
           );
