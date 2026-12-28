@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { Archivo, IBM_Plex_Mono, Inter, Montserrat } from "next/font/google";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -25,11 +26,22 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
+/** Google tag (Google Analytics), container from analytics.google.com. */
+const GOOGLE_TAG_ID = "GTM-WWWP8NLP";
+
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#04070f" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" data-scroll-behavior="smooth" className={`${archivo.variable} ${plex.variable} ${inter.variable} ${montserrat.variable}`}>
+      <head>
+        <Script id="google-tag-src" src={`https://www.googletagmanager.com/gtm.js?id=${GOOGLE_TAG_ID}`} strategy="afterInteractive" />
+        <Script id="google-tag-init" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`}
+        </Script>
+      </head>
       <body>
         <JsonLd data={organizationJsonLd} />
         <JsonLd data={websiteJsonLd} />
