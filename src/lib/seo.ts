@@ -36,7 +36,7 @@ export const organizationJsonLd = {
     postalCode: "59901",
     addressCountry: "US",
   },
-  sameAs: ["https://www.linkedin.com/company/aplhanetsolutions", "https://www.instagram.com/alphanet_solutions/"],
+  sameAs: ["https://www.linkedin.com/company/alphanetsolutions", "https://www.instagram.com/alphanet_solutions/"],
   knowsAbout: [
     "Custom software development",
     "Web and mobile app development",

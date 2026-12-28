@@ -394,7 +394,7 @@ export default function AboutPage() {
                 Website: <a className={link} href={CONTACT.website}>alphanetssolutions.com</a>
               </div>
               <div>
-                LinkedIn: <a className={link} href={CONTACT.linkedin}>company/aplhanetsolutions</a>
+                LinkedIn: <a className={link} href={CONTACT.linkedin}>company/alphanetsolutions</a>
               </div>
               <div>
                 Instagram: <a className={link} href={CONTACT.instagram}>@alphanet_solutions</a>
