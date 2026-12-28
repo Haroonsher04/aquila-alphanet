@@ -7,7 +7,7 @@ export const CONTACT = {
   phoneHref: "tel:+19148989007",
   fax: "(914)898-9216",
   mapsUrl: "https://maps.google.com/?q=1001+S+Main+St+Ste+600+Kalispell+MT+59901",
-  linkedin: "https://www.linkedin.com/company/aplhanetsolutions",
+  linkedin: "https://www.linkedin.com/company/alphanetsolutions",
   instagram: "https://www.instagram.com/alphanet_solutions/",
   website: "https://alphanetssolutions.com/",
 };
