@@ -8,6 +8,34 @@ import { COMPETITORS, compareHref } from "@/content/compare";
 import { PRODUCTS, PRODUCT_INK, PRODUCT_LINKS, PRODUCT_LOGO, type ProductKey } from "@/content/products";
 import { AlphaNetProductView } from "./AlphaNetProductView";
 
+/** Safeguards in place today (confirmed by Haroon, Dec 2026). Add certifications here only once they are obtained. */
+const SECURITY: { name: string; body: string }[] = [
+  {
+    name: "Business Associate Agreements",
+    body: "We sign a HIPAA Business Associate Agreement (BAA) with every practice and billing company that uses Aquila.",
+  },
+  {
+    name: "Encryption",
+    body: "Patient data is encrypted both in transit and at rest.",
+  },
+  {
+    name: "Role-based access",
+    body: "Users see only what their role needs, with permissions managed by the practice.",
+  },
+  {
+    name: "Audit logs",
+    body: "User activity is logged, so practices can review who accessed or changed patient records.",
+  },
+  {
+    name: "EPCS through MDToolbox",
+    body: "Controlled substances are prescribed through MDToolbox, a Surescripts-connected, EPCS-certified e-prescribing solution, with identity proofing and two-factor authentication.",
+  },
+  {
+    name: "Secure cloud hosting",
+    body: "Aquila runs in secure cloud environments with backups and infrastructure monitoring.",
+  },
+];
+
 /** Aquila EHR/PMS keeps its claim-form page; every other product uses the AlphaNet template. */
 export function ProductView({ productKey }: { productKey: ProductKey }) {
   return productKey === "aquila" ? <ClaimProductView productKey={productKey} /> : <AlphaNetProductView productKey={productKey} />;
@@ -155,6 +183,23 @@ function ClaimProductView({ productKey }: { productKey: ProductKey }) {
             </Ruled>
           </div>
         ))}
+      </Part>
+
+      {/* Security & compliance: only safeguards that are in place today, no certification claims. */}
+      <Part id="security" label="Security & Compliance" className="pb-16">
+        <Heading as="h2">Security &amp; Compliance</Heading>
+        <p className="mt-3 mb-0 max-w-[70ch] text-[16px] leading-[1.65] text-graphite">
+          Aquila EHR/PMS is built to protect patient health information and to support the safeguards practices need under
+          HIPAA.
+        </p>
+        <Ruled className="mt-5 sm:grid-cols-2 lg:grid-cols-3">
+          {SECURITY.map((x) => (
+            <Box key={x.name}>
+              <h3 className="m-0 text-[18px] leading-tight font-extrabold text-ink stretch-head">{x.name}</h3>
+              <p className="mt-2 mb-0 text-[14.5px] leading-[1.6] text-graphite">{x.body}</p>
+            </Box>
+          ))}
+        </Ruled>
       </Part>
 
       {/* Comparisons */}
