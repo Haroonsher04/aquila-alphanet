@@ -10,7 +10,7 @@ import { AlphaNetProductView } from "./AlphaNetProductView";
 
 /**
  * Safeguards in place today (confirmed by Haroon, Dec 2026). Add certifications here only once they are obtained.
- * DigitalOcean's HIPAA-covered products do not include Managed Databases, so the database group makes no HIPAA claim.
+ * PostgreSQL runs on DigitalOcean Droplets (a HIPAA-covered product), covered by the signed BAA with DigitalOcean.
  */
 const SECURITY: { name: string; items: string[] }[] = [
   {
@@ -23,7 +23,7 @@ const SECURITY: { name: string; items: string[] }[] = [
   {
     name: "Hosting Infrastructure",
     items: [
-      "Aquila's application servers run on DigitalOcean's HIPAA-eligible cloud services.",
+      "Aquila's application and database servers run on DigitalOcean's HIPAA-eligible cloud services.",
       "Server access is restricted by IP address, so only approved networks can connect.",
       "Infrastructure is monitored on an ongoing basis.",
     ],
@@ -38,7 +38,8 @@ const SECURITY: { name: string; items: string[] }[] = [
   {
     name: "Database Security",
     items: [
-      "PostgreSQL database with access allowed only from approved IP addresses.",
+      "PostgreSQL database hosted on DigitalOcean's HIPAA-eligible infrastructure, covered by our BAA with DigitalOcean.",
+      "Database access is allowed only from approved IP addresses.",
       "Data is stored encrypted at rest and encrypted in transit.",
     ],
   },
