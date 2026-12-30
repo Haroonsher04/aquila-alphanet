@@ -8,31 +8,55 @@ import { COMPETITORS, compareHref } from "@/content/compare";
 import { PRODUCTS, PRODUCT_INK, PRODUCT_LINKS, PRODUCT_LOGO, type ProductKey } from "@/content/products";
 import { AlphaNetProductView } from "./AlphaNetProductView";
 
-/** Safeguards in place today (confirmed by Haroon, Dec 2026). Add certifications here only once they are obtained. */
-const SECURITY: { name: string; body: string }[] = [
+/**
+ * Safeguards in place today (confirmed by Haroon, Dec 2026). Add certifications here only once they are obtained.
+ * PostgreSQL runs on DigitalOcean Droplets (a HIPAA-covered product), covered by the signed BAA with DigitalOcean.
+ */
+const SECURITY: { name: string; items: string[] }[] = [
   {
-    name: "Business Associate Agreements",
-    body: "We sign a HIPAA Business Associate Agreement (BAA) with every practice and billing company that uses Aquila.",
+    name: "HIPAA & Agreements",
+    items: [
+      "We sign a HIPAA Business Associate Agreement (BAA) with every practice and billing company that uses Aquila.",
+      "Our hosting provider, DigitalOcean, has signed a Business Associate Agreement with us.",
+    ],
   },
   {
-    name: "Encryption",
-    body: "Patient data is encrypted both in transit and at rest.",
+    name: "Hosting Infrastructure",
+    items: [
+      "Aquila's application and database servers run on DigitalOcean's HIPAA-eligible cloud services.",
+      "Server access is restricted by IP address, so only approved networks can connect.",
+      "Infrastructure is monitored on an ongoing basis.",
+    ],
   },
   {
-    name: "Role-based access",
-    body: "Users see only what their role needs, with permissions managed by the practice.",
+    name: "Backup & Disaster Recovery",
+    items: [
+      "Data is backed up on a regular schedule.",
+      "A disaster recovery plan is in place to restore service and data if an outage or incident occurs.",
+    ],
   },
   {
-    name: "Audit logs",
-    body: "User activity is logged, so practices can review who accessed or changed patient records.",
+    name: "Database Security",
+    items: [
+      "PostgreSQL database hosted on DigitalOcean's HIPAA-eligible infrastructure, covered by our BAA with DigitalOcean.",
+      "Database access is allowed only from approved IP addresses.",
+      "Data is stored encrypted at rest and encrypted in transit.",
+    ],
   },
   {
-    name: "EPCS through MDToolbox",
-    body: "Controlled substances are prescribed through MDToolbox, a Surescripts-connected, EPCS-certified e-prescribing solution, with identity proofing and two-factor authentication.",
+    name: "Application Security",
+    items: [
+      "Complete role-based access control: each user sees only what their role needs.",
+      "Multi-factor authentication (MFA) for user sign-in.",
+      "IP-based access controls that practices can use to limit where users sign in from.",
+      "Audit logs record who accessed or changed patient records.",
+    ],
   },
   {
-    name: "Secure cloud hosting",
-    body: "Aquila runs in secure cloud environments with backups and infrastructure monitoring.",
+    name: "E-Prescribing (EPCS)",
+    items: [
+      "Controlled substances are prescribed through MDToolbox, a Surescripts-connected, EPCS-certified e-prescribing solution, with identity proofing and two-factor authentication.",
+    ],
   },
 ];
 
@@ -196,7 +220,14 @@ function ClaimProductView({ productKey }: { productKey: ProductKey }) {
           {SECURITY.map((x) => (
             <Box key={x.name}>
               <h3 className="m-0 text-[18px] leading-tight font-extrabold text-ink stretch-head">{x.name}</h3>
-              <p className="mt-2 mb-0 text-[14.5px] leading-[1.6] text-graphite">{x.body}</p>
+              <ul className="mt-2 mb-0 space-y-1.5 pl-0 list-none">
+                {x.items.map((it) => (
+                  <li key={it} className="flex gap-2 text-[14.5px] leading-[1.55] text-graphite">
+                    <Check on className="mt-[3px]" />
+                    <span>{it}</span>
+                  </li>
+                ))}
+              </ul>
             </Box>
           ))}
         </Ruled>
